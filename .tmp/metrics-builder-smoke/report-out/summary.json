@@ -1,0 +1,59 @@
+{
+  "gold_n": 5,
+  "metrics": [
+    {
+      "metric": "completeness",
+      "version": "v1.1",
+      "n": 0
+    },
+    {
+      "metric": "completeness",
+      "version": "WIP",
+      "n": 0
+    },
+    {
+      "metric": "faithfulness",
+      "version": "v1.1",
+      "n": 5,
+      "spearman": 0.9999999999999998,
+      "exact_match": 1.0,
+      "tolerance_25": 1.0,
+      "bucket_match": 1.0,
+      "mae": 0.0,
+      "confusion": {
+        "0.0->0.0": 1,
+        "0.25->0.25": 1,
+        "0.5->0.5": 1,
+        "0.75->0.75": 1,
+        "1.0->1.0": 1
+      }
+    },
+    {
+      "metric": "faithfulness",
+      "version": "WIP",
+      "n": 5,
+      "spearman": 0.9999999999999998,
+      "exact_match": 1.0,
+      "tolerance_25": 1.0,
+      "bucket_match": 1.0,
+      "mae": 0.0,
+      "confusion": {
+        "0.0->0.0": 1,
+        "0.25->0.25": 1,
+        "0.5->0.5": 1,
+        "0.75->0.75": 1,
+        "1.0->1.0": 1
+      }
+    },
+    {
+      "metric": "relevance",
+      "version": "v1.1",
+      "n": 0
+    },
+    {
+      "metric": "relevance",
+      "version": "WIP",
+      "n": 0
+    }
+  ]
+}

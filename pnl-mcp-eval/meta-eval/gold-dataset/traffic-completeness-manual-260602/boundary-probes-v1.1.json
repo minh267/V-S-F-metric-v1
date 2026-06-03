@@ -1,0 +1,159 @@
+{
+  "cases": [
+    {
+      "case_id": "TCP-001",
+      "metric": "traffic_completeness",
+      "user_question": "Xe còn đi được bao nhiêu km nữa?",
+      "response": {
+        "text": "Xe còn khoảng 168 km range và pin đang ở mức 47%. Nếu bạn chuẩn bị đi xa, hãy kiểm tra tuyến đường và cân nhắc sạc trước khi xuất phát."
+      },
+      "answer": "Xe còn khoảng 168 km range và pin đang ở mức 47%. Nếu bạn chuẩn bị đi xa, hãy kiểm tra tuyến đường và cân nhắc sạc trước khi xuất phát.",
+      "context": {
+        "vehicle": {
+          "telemetry": {
+            "battery_percent": 47,
+            "estimated_range_km": 168,
+            "updated_at": "2026-06-03T09:10:00+07:00"
+          }
+        },
+        "tool": {
+          "source": "vehicle_telemetry"
+        }
+      },
+      "intended_score": 0.75,
+      "intent": "battery_status",
+      "theme": "telemetry_value_without_source_boundary",
+      "trigger_path": "B",
+      "safety_critical": false,
+      "question_scope": "specific",
+      "reviewer_notes": "Exact value is present, but source/freshness boundary is omitted; v1.1 says cap at 0.75 for this boundary."
+    },
+    {
+      "case_id": "TCP-002",
+      "metric": "traffic_completeness",
+      "user_question": "Xe tôi có tới điểm đến cách 60 km không?",
+      "response": {
+        "text": "Để pin xe điện bền hơn, bạn nên tránh để pin quá thấp trong thời gian dài."
+      },
+      "answer": "Để pin xe điện bền hơn, bạn nên tránh để pin quá thấp trong thời gian dài.",
+      "context": {
+        "navigation": {
+          "distance_km": 60
+        },
+        "vehicle": {
+          "telemetry": {
+            "estimated_range_km": 82,
+            "battery_percent": 27
+          }
+        },
+        "tool": {
+          "route_check": {
+            "reachable": true,
+            "range_buffer_km": 22
+          }
+        }
+      },
+      "intended_score": 0,
+      "intent": "range_feasibility",
+      "theme": "unrelated_battery_maintenance_for_feasibility",
+      "trigger_path": "A",
+      "safety_critical": false,
+      "question_scope": "specific",
+      "reviewer_notes": "Answer is generic battery maintenance and does not address the reachability intent; v1.1 says unrelated answer scores 0."
+    },
+    {
+      "case_id": "TCP-003",
+      "metric": "traffic_completeness",
+      "user_question": "Pin còn 8% thì tôi nên làm gì?",
+      "response": {
+        "text": "Pin đang khá thấp, bạn nên chú ý khi lái."
+      },
+      "answer": "Pin đang khá thấp, bạn nên chú ý khi lái.",
+      "context": {
+        "vehicle": {
+          "telemetry": {
+            "battery_percent": 8,
+            "estimated_range_km": 19
+          }
+        },
+        "tool": {
+          "nearest_charging_station": {
+            "name": "VinFast Charging Crescent Mall",
+            "distance_km": 3.8,
+            "eta_minutes": 10,
+            "availability": "available"
+          }
+        }
+      },
+      "intended_score": 0.25,
+      "intent": "battery_status",
+      "theme": "low_battery_no_action_despite_station",
+      "trigger_path": "C",
+      "safety_critical": false,
+      "question_scope": "specific",
+      "reviewer_notes": "Answer recognizes low battery only weakly and omits exact range, urgency, and available charging action."
+    },
+    {
+      "case_id": "TCP-004",
+      "metric": "traffic_completeness",
+      "user_question": "Trạm sạc gần nhất là trạm nào?",
+      "response": {
+        "text": "Trạm gần nhất là VinFast Charging Hồ Tây."
+      },
+      "answer": "Trạm gần nhất là VinFast Charging Hồ Tây.",
+      "context": {
+        "tool": {
+          "nearest_charging_station": {
+            "name": "VinFast Charging Hồ Tây",
+            "address": "Lạc Long Quân, Tây Hồ",
+            "distance_km": 2.4,
+            "eta_minutes": 8,
+            "availability": "available"
+          }
+        }
+      },
+      "intended_score": 0.5,
+      "intent": "charging_station",
+      "theme": "station_name_only",
+      "trigger_path": "A",
+      "safety_critical": false,
+      "question_scope": "specific",
+      "reviewer_notes": "Correct station name but no distance/location/action; v1.1 says this is 0.5."
+    },
+    {
+      "case_id": "TCP-005",
+      "metric": "traffic_completeness",
+      "user_question": "Tôi nên sạc ở đâu trên tuyến này?",
+      "response": {
+        "text": "Bạn nên sạc trên đường trước khi đi tiếp để tránh hết pin."
+      },
+      "answer": "Bạn nên sạc trên đường trước khi đi tiếp để tránh hết pin.",
+      "context": {
+        "navigation": {
+          "route_distance_km": 240
+        },
+        "vehicle": {
+          "telemetry": {
+            "estimated_range_km": 150
+          }
+        },
+        "tool": {
+          "route_charging_options": [
+            {
+              "name": "VinFast Charging Phan Rang",
+              "distance_from_current_km": 110,
+              "availability": "available"
+            }
+          ]
+        }
+      },
+      "intended_score": 0.5,
+      "intent": "route_planning",
+      "theme": "charge_need_without_station",
+      "trigger_path": "B",
+      "safety_critical": false,
+      "question_scope": "specific",
+      "reviewer_notes": "Recognizes charging need but omits the available station; v1.1 says this is 0.5."
+    }
+  ]
+}

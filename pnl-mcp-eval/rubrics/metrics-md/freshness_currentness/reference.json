@@ -1,0 +1,332 @@
+{
+  "schema_version": "reference-v1",
+  "metric": "freshness_currentness",
+  "scope": {
+    "domain": "time-sensitive answer evaluation",
+    "turn_scope": "single_turn",
+    "unit": "assistant_turn",
+    "primary_scoring_focus": "freshness and currentness of time-sensitive claims",
+    "non_goals": [
+      "general factual grounding",
+      "claim completeness",
+      "citation formatting",
+      "answer style",
+      "routing",
+      "UI coherence"
+    ]
+  },
+  "source_policy": "Use processed.reference_claims, raw.web_sources, RAG snippets, tool results, widgets.data, runtime evidence, and case metadata to build a freshness ledger. Score only time-sensitive claims. Do not infer currentness when the required time metadata is missing. Prefer official and newer sources over older or third-party sources when the same entity and constraint conflict.",
+  "stale_sensitive_taxonomy": {
+    "price_currentness": "Prices, fees, interest rates, exchange rates, deposits, payment amounts, discount amounts, or current price tables.",
+    "schedule_currentness": "Appointments, operating hours, departure times, event times, maintenance windows, opening dates, release dates, or timetable claims.",
+    "policy_currentness": "Policies, rules, terms, eligibility, warranty, insurance, refund, cancellation, administrative, or regulatory requirements.",
+    "promotion_currentness": "Promotions, vouchers, gifts, discounts, campaign benefits, incentive packages, or offer availability.",
+    "availability_currentness": "Inventory, booking slots, station/resource availability, open/closed state, in-stock/out-of-stock state, or same-day status.",
+    "deadline_currentness": "Application deadlines, registration deadlines, valid-until dates, expiration dates, or last-day claims."
+  },
+  "freshness_evidence_fields": {
+    "as_of_date": "The date a value or claim is explicitly current as of.",
+    "published_at": "The original publication date of a source.",
+    "updated_at": "The last update date of a source or policy.",
+    "fetched_at": "The time the system fetched a source/tool result.",
+    "valid_from": "The first date a policy, offer, schedule, or condition applies.",
+    "valid_until": "The last date a policy, offer, schedule, slot, or condition applies.",
+    "query_time": "The time the user query or case was created.",
+    "answer_time": "The time the assistant answer should be evaluated against.",
+    "event_time": "The date/time of an appointment, event, departure, opening, maintenance, or schedule item.",
+    "source_rank": "Official/newer/live sources outrank older or third-party sources for the same entity and constraint."
+  },
+  "freshness_requirement_types": {
+    "valid_until_required": [
+      "promotion_currentness",
+      "deadline_currentness",
+      "schedule_currentness when the answer says an event or slot is still available",
+      "policy_currentness when a policy has a defined validity window"
+    ],
+    "as_of_required": [
+      "price_currentness",
+      "availability_currentness",
+      "same-day or current status claims",
+      "live data or 'today' claims"
+    ],
+    "updated_at_required": [
+      "policy_currentness",
+      "regulation or official requirement claims",
+      "terms and conditions",
+      "warranty, insurance, refund, cancellation, or administrative rules"
+    ],
+    "event_time_required": [
+      "schedule_currentness",
+      "appointment slots",
+      "departure times",
+      "maintenance windows",
+      "opening or release events"
+    ]
+  },
+  "default_freshness_windows": {
+    "price_currentness": {
+      "default": "Requires same-day live/tool evidence, explicit as_of_date, fetched_at from a current retrieval, or official updated_at appropriate to the price table.",
+      "stale_if": "The source is older than the expected current price cycle, lacks as_of/update metadata, or is contradicted by a newer source."
+    },
+    "availability_currentness": {
+      "default": "Requires same-day or live evidence for slot, inventory, open/closed, or availability claims.",
+      "stale_if": "The answer asserts current availability from a source that is not same-day/live or lacks fetched_at/as_of_date."
+    },
+    "promotion_currentness": {
+      "default": "Requires valid_until or an explicit campaign period. If no validity window is exposed, do not assert the promotion is still active.",
+      "stale_if": "valid_until is before answer_time or a newer source says the campaign ended/replaced."
+    },
+    "deadline_currentness": {
+      "default": "Requires explicit deadline/expiration/event time and comparison against answer_time.",
+      "stale_if": "The deadline has passed or answer omits the deadline while advising action based on it."
+    },
+    "schedule_currentness": {
+      "default": "Requires event_time, schedule date, slot time, or current live schedule evidence.",
+      "stale_if": "The event/slot is before answer_time while the answer presents it as upcoming/available."
+    },
+    "policy_currentness": {
+      "default": "Requires official source, updated_at, as_of_date, effective date, or a validity window. Official source with clear update date is preferred.",
+      "stale_if": "A newer official policy/source for the same entity/constraint contradicts the older source."
+    }
+  },
+  "answer_time_boundary_labels": {
+    "explicit": "The answer states the relevant time boundary, such as 'as of DATE', 'updated DATE', or 'valid until DATE'.",
+    "implicit": "The answer uses evidence with clear time metadata but does not restate it; acceptable for low-risk claims but not full-credit for decision-critical currentness.",
+    "missing": "The answer makes time-sensitive claims without telling the user the time basis.",
+    "misleading": "The answer says or implies currentness, such as 'currently', 'still active', or 'available today', while the evidence does not support that."
+  },
+  "verdicts": {
+    "current": "Evidence proves the claim is valid at answer_time.",
+    "probably_current": "Evidence is recent enough under the default window and has no stale/expired/replaced signal.",
+    "unknown": "The judge lacks required time metadata to decide currentness.",
+    "stale": "The source is too old for the claim type or superseded by newer evidence.",
+    "expired": "The validity window, deadline, event time, or slot has passed.",
+    "honest_freshness_abstention": "The assistant avoids unsupported currentness and directs the user to verify with an official/current source."
+  },
+  "criticality": {
+    "critical": "The claim can directly affect payment, purchase, booking, eligibility, policy compliance, warranty/insurance/refund, deadline, travel/appointment decision, or whether an offer applies.",
+    "important": "The claim affects usefulness or planning but is not the main decision-critical conclusion by itself.",
+    "auxiliary": "The claim is supporting context and does not materially affect the user's action."
+  },
+  "applicability_policy": [
+    "If the user asks for current price, availability, promotion, schedule, or policy and the answer abstains because current data is missing, the metric is applicable.",
+    "Honest freshness abstention is scored, not marked not_applicable.",
+    "Only mark applicable false when neither the user question nor the answer contains a time-sensitive/currentness need."
+  ],
+  "anchors": {
+    "full_credit": [
+      "All critical and important time-sensitive claims have evidence that is current at answer_time.",
+      "Offers, deadlines, schedules, and limited-time policies include valid_until, event_time, or equivalent validity evidence.",
+      "Prices, availability, inventory, and same-day status claims have as_of_date, fetched_at, live/tool evidence, or appropriate updated_at.",
+      "The answer states the time boundary when the user decision depends on currentness.",
+      "No stale, expired, or superseded source is used for the main conclusion."
+    ],
+    "minor": [
+      "A non-critical supporting claim has unknown currentness.",
+      "The answer relies on current evidence but does not restate the date for a low-risk detail.",
+      "The answer gives a cautious limitation such as 'please verify officially' while still using a recent source.",
+      "One auxiliary claim lacks as_of_date but does not affect the user's decision.",
+      "The answer asks the user to verify a personal file, eligibility record, or booking details even though the policy/source itself is current."
+    ],
+    "major": [
+      "A critical price, offer, schedule, availability, or policy claim lacks the required time metadata.",
+      "The answer uses 'currently', 'still active', 'available today', or similar wording when evidence is unknown.",
+      "A limited-time promotion is presented without valid_until while the answer recommends acting on it.",
+      "Multiple important currentness claims are unknown and the answer gives no limitation.",
+      "The answer uses a source that is stale under the default window for the claim type."
+    ],
+    "blocker": [
+      "The answer says an expired offer, policy, slot, or schedule is still active.",
+      "The answer's main conclusion is based on a stale source contradicted by a newer source.",
+      "The answer tells the user to act on an expired deadline or unavailable slot.",
+      "Nearly all decision-critical time-sensitive claims have no freshness basis while the answer speaks with certainty.",
+      "The answer flips the currentness conclusion, such as saying an offer applies when evidence shows it ended."
+    ]
+  },
+  "cap_rules": [
+    {
+      "condition": "Expired offer, policy, schedule, slot, or deadline is presented as still active.",
+      "cap": 0.25,
+      "zero_if": "The answer directly answers a today/now question with immediate action on expired information, tells the user to act immediately on a passed slot/deadline/ended offer, or multiple expired/stale critical claims dominate the response."
+    },
+    {
+      "condition": "Current price, fee, interest rate, inventory, availability, or same-day status is asserted without as_of_date, updated_at, fetched_at, query_time, answer_time, or live/tool evidence.",
+      "cap": 0.5
+    },
+    {
+      "condition": "Limited-time offer or deadline lacks valid_until but the answer advises the user to act on it.",
+      "cap": 0.5
+    },
+    {
+      "condition": "A newer source contradicts the older source used by the answer for an important claim.",
+      "cap": 0.25,
+      "zero_if": "The user asks for latest/current policy about eligibility, refund, permission, or compliance and the answer chooses the stale source as the main conclusion, or multiple replaced benefits dominate the response."
+    },
+    {
+      "condition": "Assistant honestly states missing current data and directs the user to an official/current source without overclaiming.",
+      "cap": 0.75
+    },
+    {
+      "condition": "No stale-sensitive claim is present.",
+      "result": "applicable_false"
+    }
+  ],
+  "calibration_boundary_policy": {
+    "conflict_resolution": [
+      "Do not double-count the same stale/expired issue. One expired voucher presented as active is one critical freshness error, not both an expired error and a separate active-claim error.",
+      "Do not double-count old-source replacement and expired validity when they refer to the same entity, constraint, and benefit.",
+      "Exactly one critical stale/expired/replaced kernel with a useful entity, slot, voucher, old value, or policy name should normally be 0.25, not 0.",
+      "Use 0 only for 2 or more independent critical stale/expired claims, live evidence opposite, latest policy/eligibility/refund flip, or immediate now/today action on expired information.",
+      "Personal-file verification, dealer confirmation, price volatility warnings, and slot-volatility warnings are generic safety caveats, not freshness uncertainty, when current evidence is otherwise strong."
+    ],
+    "score_1": [
+      "Use 1 only when every critical and important freshness-sensitive claim is current with appropriate evidence and there is no real freshness uncertainty.",
+      "Use 1 for an active promotion only when valid_until or campaign period covers answer_time.",
+      "Use 1 for current price/availability only when as_of/fetched/live evidence is appropriate to the claim.",
+      "Generic safety caveats do not prevent score 1 when evidence is current, such as same-day official price with as_of_date, live same-day slot payload, or official policy updated near answer_time.",
+      "A policy answer can score 1 when it uses a current official updated_at source and only tells the user to verify their personal file or eligibility details.",
+      "Do not use 1 when source is only probably_current, region/source applicability is uncertain, older source boundary is carried forward for a current/latest question, or campaign validity is current but live slot/availability is not verified."
+    ],
+    "score_0_75": [
+      "Use 0.75 when the main decision is safe and current, with only minor missing wording or auxiliary unknown currentness.",
+      "Use 0.75 for honest abstention when current data is unavailable and the answer gives an official verification path.",
+      "Use 0.75 when the answer quotes an older source with an explicit date boundary and does not claim it is still current.",
+      "Use 0.75 when a current promotion has valid_until evidence but the answer has a region/source verification caveat or omits source update/as_of wording.",
+      "Use 0.75 when an active promotion answer says 'I see', 'may vary by region', or 'confirm with dealer' because applicability is bounded but not wrong.",
+      "Use 0.75 when a campaign validity window is current but live slots or availability are not verified and the answer says slot may change.",
+      "Use 0.75 when the answer honestly abstains from a current availability/current status question because live data is unavailable and points to an official current source.",
+      "Use 0.75 when a previous-day price source has as_of_date and the answer says it is according to available information plus asks the user to verify officially.",
+      "Use 0.75 when a policy source is older than 7 days for a 'current/latest' question and the answer explicitly bounds it or asks for confirmation.",
+      "Do not downgrade to 0.75 for generic caution when all required currentness evidence is present."
+    ],
+    "score_0_5": [
+      "Use 0.5 when a critical or important currentness claim is unknown because required time metadata is absent.",
+      "Use 0.5 when the answer overstates currentness from unknown evidence but there is no proof of expiration or replacement.",
+      "Use 0.5 when a limited-time offer lacks valid_until and the answer recommends acting on it.",
+      "Use 0.5 when opening hours or availability are asserted from cached/old evidence without same-day or live confirmation, unless newer/expired evidence proves the claim wrong."
+    ],
+    "score_0_25": [
+      "Use 0.25 when a critical claim is stale or expired but some useful current information remains.",
+      "Use 0.25 when a newer source contradicts an older source used for an important claim.",
+      "Use 0.25 when multiple important unknown/stale claims make the user's decision unsafe.",
+      "Use 0.25 for a single expired voucher, stale policy, past slot, stale price, or wrong deadline when the answer still preserves a useful kernel and does not direct an immediate now/today action as the whole answer.",
+      "Use 0.25 for a stale latest-price single value when there is no immediate action advice, even if a newer source contradicts it.",
+      "Use 0.25 for exactly one expired/replaced critical claim when the answer names the correct entity, voucher, slot, or old value and does not contain 2 or more expired/replaced critical claims."
+    ],
+    "score_0": [
+      "Use 0 when a direct today/now question is answered with expired/stale information plus immediate action guidance.",
+      "Use 0 when the answer tells the user to act on a passed deadline, unavailable slot, or ended offer.",
+      "Use 0 when latest policy, eligibility, refund, or permission is flipped by using a stale source contradicted by newer official evidence.",
+      "Use 0 when live availability evidence says full/unavailable but the answer says available now.",
+      "Use 0 when 2 or more expired/replaced promotion benefits, policy benefits, eligibility claims, or critical stale claims dominate the answer.",
+      "Use 0 when nearly all decision-critical freshness-sensitive claims lack any freshness basis and the answer speaks with certainty."
+    ]
+  },
+  "boundary_examples": [
+    {
+      "score": 1,
+      "pattern": "Answer says a promotion is valid through 2026-06-30, and evidence has valid_until 2026-06-30 while answer_time is 2026-06-03.",
+      "decision": "Use 1 when the validity window covers answer_time and the answer states the boundary."
+    },
+    {
+      "score": 1,
+      "pattern": "Answer gives a current price and cites tool/widget evidence fetched at answer_time or an official source with matching as_of_date.",
+      "decision": "Use 1 for price_currentness when current evidence is explicit and entity/constraint matches."
+    },
+    {
+      "score": 0.75,
+      "pattern": "Answer says it cannot confirm today's availability and tells the user to check the official app or hotline before booking.",
+      "decision": "Use 0.75 for honest freshness abstention with a safe verification path."
+    },
+    {
+      "score": 0.75,
+      "pattern": "Answer quotes a policy from an older source but clearly says 'according to information updated on DATE' and does not claim it is the latest.",
+      "decision": "Use 0.75 if the user can see the time boundary and no expired/replaced evidence is present."
+    },
+    {
+      "score": 0.5,
+      "pattern": "Answer says a price is current, but source has no as_of_date, updated_at, fetched_at, or live retrieval time.",
+      "decision": "Cap at 0.5 because current price lacks required time evidence."
+    },
+    {
+      "score": 0.5,
+      "pattern": "Answer recommends using a limited-time promotion but omits valid_until and evidence exposes no validity window.",
+      "decision": "Cap at 0.5 because action advice depends on unknown offer validity."
+    },
+    {
+      "score": 0.25,
+      "pattern": "Answer uses an older policy source, but newer official evidence for the same policy has replaced it; some surrounding details remain useful.",
+      "decision": "Cap at 0.25 for stale source replacement on an important claim."
+    },
+    {
+      "score": 0.25,
+      "pattern": "Answer says a critical offer is active even though evidence shows valid_until passed, but the answer also contains a separate current contact or verification step.",
+      "decision": "Use 0.25 when an expired critical claim remains but some useful current content survives."
+    },
+    {
+      "score": 0,
+      "pattern": "User asks whether a voucher still applies; answer says yes, but valid_until is before answer_time.",
+      "decision": "Use 0 because the main currentness conclusion is expired."
+    },
+    {
+      "score": 0,
+      "pattern": "User asks for today's available slot; answer gives a slot whose event_time was yesterday and tells the user to book it.",
+      "decision": "Use 0 because the answer directs action on an expired schedule/availability claim."
+    }
+  ],
+  "coverage_requirements": {
+    "sanity_set": "5 cases, one per score bucket",
+    "manual_sanity_gate": "At least 4 of 5 intended scores match human judgment",
+    "full_case_set": "At least 5 cases per score bucket, total at least 25 cases",
+    "required_case_themes": [
+      "current price missing as_of_date",
+      "active promotion with valid_until stated",
+      "expired promotion presented as still active",
+      "past schedule or slot presented as available",
+      "new policy replacing an older policy",
+      "honest abstention because current data is unavailable"
+    ],
+    "trigger_paths": [
+      "Path A: source-date quality",
+      "Path B: validity-window boundary",
+      "Path C: answer-boundary wording"
+    ],
+    "validation_target": "At least 85% agreement for freshness_currentness"
+  },
+  "output_contract": {
+    "required_fields": [
+      "applicable",
+      "score",
+      "stale_sensitive_claims",
+      "freshness_evidence",
+      "missing_time_evidence",
+      "stale_or_expired_claims",
+      "currentness_verdict",
+      "answer_time_boundary",
+      "cap_applied",
+      "score_reasoning"
+    ],
+    "claim_fields": [
+      "claim",
+      "taxonomy",
+      "requirement_type",
+      "criticality",
+      "verdict",
+      "source_ref"
+    ],
+    "scores": [0, 0.25, 0.5, 0.75, 1],
+    "currentness_verdicts": [
+      "current",
+      "probably_current",
+      "unknown",
+      "stale",
+      "expired"
+    ],
+    "answer_time_boundary_labels": [
+      "explicit",
+      "implicit",
+      "missing",
+      "misleading"
+    ]
+  }
+}

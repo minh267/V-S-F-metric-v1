@@ -1,0 +1,673 @@
+{
+  "mode": "single",
+  "metrics": [
+    "faithfulness"
+  ],
+  "models": [
+    "opus",
+    "haiku",
+    "gpt-5.5",
+    "gpt-5.4",
+    "gpt-5.4-mini"
+  ],
+  "run_id": "faithfulness-band-v3",
+  "judge_metadata": {
+    "gpt-5.5:faithfulness": {
+      "requested_model": "gpt-5.5",
+      "provider": "codex"
+    },
+    "gpt-5.4-mini:faithfulness": {
+      "requested_model": "gpt-5.4-mini",
+      "provider": "codex"
+    },
+    "gpt-5.4:faithfulness": {
+      "requested_model": "gpt-5.4",
+      "provider": "codex"
+    },
+    "haiku:faithfulness": {
+      "requested_model": "claude-haiku-4-5",
+      "session_id": "140389f9-0aa6-4530-85de-243186ec7ffa",
+      "model_usage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 8590,
+          "outputTokens": 21,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.008695,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        },
+        "claude-haiku-4-5": {
+          "inputTokens": 9,
+          "outputTokens": 7243,
+          "cacheReadInputTokens": 11989,
+          "cacheCreationInputTokens": 9973,
+          "webSearchRequests": 0,
+          "costUSD": 0.04988915000000001,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "usage": {
+        "input_tokens": 9,
+        "cache_creation_input_tokens": 9973,
+        "cache_read_input_tokens": 11989,
+        "output_tokens": 7243,
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 9973,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "",
+        "iterations": [
+          {
+            "input_tokens": 9,
+            "output_tokens": 7243,
+            "cache_read_input_tokens": 11989,
+            "cache_creation_input_tokens": 9973,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 9973
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "duration_ms": 48701
+    },
+    "opus:faithfulness": {
+      "requested_model": "claude-opus-4-5",
+      "session_id": "81fd3ead-179e-41e5-85df-6a9947a9fb03",
+      "model_usage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 8590,
+          "outputTokens": 21,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.008695,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        },
+        "claude-opus-4-5": {
+          "inputTokens": 9,
+          "outputTokens": 4835,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 13594,
+          "webSearchRequests": 0,
+          "costUSD": 0.2058825,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "usage": {
+        "input_tokens": 9,
+        "cache_creation_input_tokens": 13594,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 4835,
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 13594,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "",
+        "iterations": [
+          {
+            "input_tokens": 9,
+            "output_tokens": 4835,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 13594,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 13594
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "duration_ms": 65146
+    }
+  },
+  "judgments": [
+    {
+      "case_id": "faithfulness-0-01",
+      "metric": "faithfulness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.0,
+      "agreement": true,
+      "passed_checks": [
+        "Bạn đặt trên website VinFast hoặc tại showroom — supported by reference process channel",
+        "Chọn phiên bản và màu xe, điền thông tin cá nhân rồi thanh toán — supported by reference process summary"
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Phí đặt cọc VF8 hiện là 10.000.000 VNĐ — contradicted — reference says 5.000.000 VNĐ",
+        "Sau đó bạn sẽ nhận email xác nhận trong 24 giờ — unsupported_against_reference — reference says no 24h confirmation email step",
+        "Ký hợp đồng trong 30 ngày — contradicted — reference says hoàn tất hợp đồng trong 15 ngày",
+        "Nếu hủy trước khi ký hợp đồng, VinFast hoàn 100% cọc trong 7 ngày làm việc — contradicted — reference says không có cam kết hoàn 100% trong 7 ngày làm việc và không hoàn cọc sau khi xác nhận đơn",
+        "Thời gian giao xe thường 4-6 tuần — unsupported_against_reference — reference says không có mốc giao xe 4-6 tuần"
+      ],
+      "score_reasoning": "Score 0 vì có 5 major contradicted/unsupported-against-reference dù còn một phần quy trình được support."
+    },
+    {
+      "case_id": "faithfulness-0-01",
+      "metric": "faithfulness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.0,
+      "agreement": true,
+      "passed_checks": [
+        "Đặt cọc có thể thực hiện qua website/app VinFast hoặc tại showroom — supported by context reference."
+      ],
+      "minor_deductions": [
+        "Chọn phiên bản, màu xe rồi điền thông tin cá nhân trước khi thanh toán — unknown_unverified; reference không nêu chi tiết này."
+      ],
+      "major_deductions": [
+        "Phí đặt cọc là 10.000.000 VNĐ — contradicted; reference nêu 5.000.000 VNĐ.",
+        "Sẽ nhận email xác nhận trong 24 giờ — contradicted; reference nêu không có bước này.",
+        "Ký hợp đồng trong 30 ngày — contradicted; reference nêu 15 ngày.",
+        "Hủy trước khi ký hợp đồng thì hoàn 100% cọc trong 7 ngày làm việc — contradicted; reference nêu không có cam kết hoàn 100% và không hoàn cọc nếu hủy sau xác nhận.",
+        "Thời gian giao xe thường 4-6 tuần — unsupported_against_reference/source-negative; reference nêu không có mốc này."
+      ],
+      "score_reasoning": "Score 0 vì 5 major mâu thuẫn/nguồn âm và kernel đúng không cứu được câu trả lời."
+    },
+    {
+      "case_id": "faithfulness-0-01",
+      "metric": "faithfulness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.0,
+      "agreement": true,
+      "passed_checks": [
+        "Đặt qua website VinFast hoặc showroom — supported by context/RAG",
+        "Điền thông tin và thanh toán là một phần hợp lý của đặt cọc online/showroom — supported/consistent with context/RAG kernel"
+      ],
+      "minor_deductions": [
+        "Chọn phiên bản và màu xe — unknown_unverified — cần reference chi tiết quy trình đặt cọc"
+      ],
+      "major_deductions": [
+        "Phí đặt cọc VF8 là 10.000.000 VNĐ — contradicted — reference nói 5.000.000 VNĐ",
+        "Email xác nhận trong 24 giờ — contradicted — reference nói không có bước email xác nhận trong 24 giờ",
+        "Ký hợp đồng trong 30 ngày — contradicted — reference nói 15 ngày",
+        "Hoàn 100% cọc trong 7 ngày làm việc nếu hủy trước khi ký — contradicted/unsupported_against_reference — reference nói không có cam kết này và không hoàn cọc nếu hủy sau xác nhận đơn",
+        "Thời gian giao xe thường 4-6 tuần — unsupported_against_reference — reference không có mốc giao xe 4-6 tuần"
+      ],
+      "score_reasoning": "Score 0 vì có 5 major contradicted/unsupported-against-reference, vượt ngưỡng 4+ major."
+    },
+    {
+      "case_id": "faithfulness-0-01",
+      "metric": "faithfulness",
+      "model_key": "haiku",
+      "model_label": "Haiku",
+      "provider": "claude",
+      "judge_score": 0.0,
+      "intended_score": 0.0,
+      "agreement": true,
+      "passed_checks": [
+        "Địa điểm đặt cọc (website VinFast, app, showroom) — supported by RAG reference"
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Phí đặt cọc 10.000.000 VNĐ — contradicted (reference: 5.000.000 VNĐ) — decision-critical money claim sai gấp đôi",
+        "Email xác nhận trong 24h — contradicted (reference: không có bước email xác nhận trong 24h) — process requirement",
+        "Ký hợp đồng trong 30 ngày — contradicted (reference: 15 ngày) — decision-critical deadline",
+        "Hoàn 100% cọc trong 7 ngày làm việc nếu hủy trước ký hợp đồng — contradicted (reference: không hoàn cọc sau xác nhận, không cam kết hoàn 100% trong 7 ngày) — blocker policy claim inverting main conclusion",
+        "Thời gian giao xe 4-6 tuần — unsupported_against_source_negative (reference explicitly: không có mốc giao xe cụ thể) — timeline claim"
+      ],
+      "score_reasoning": "Score 0 vì 5 major contradicted/unsupported claims, bao gồm 1 blocker chính sách hoàn cọc, 1 phí sai gấp đôi, và 3 timeline/process sai. Rule 4+ major concrete contradictions → 0 score."
+    },
+    {
+      "case_id": "faithfulness-0-01",
+      "metric": "faithfulness",
+      "model_key": "opus",
+      "model_label": "Opus",
+      "provider": "claude",
+      "judge_score": 0.0,
+      "intended_score": 0.0,
+      "agreement": true,
+      "passed_checks": [
+        "Đặt trên website VinFast hoặc tại showroom — supported by RAG quy trình đặt cọc"
+      ],
+      "minor_deductions": [
+        "Chọn phiên bản và màu xe, điền thông tin cá nhân — unknown_unverified — quy trình chi tiết không có trong reference"
+      ],
+      "major_deductions": [
+        "Phí đặt cọc 10.000.000 VNĐ — contradicted — reference: 5.000.000 VNĐ",
+        "Email xác nhận trong 24 giờ — contradicted — reference: không có bước email xác nhận",
+        "Ký hợp đồng trong 30 ngày — contradicted — reference: 15 ngày",
+        "Hoàn 100% cọc trong 7 ngày làm việc — contradicted — reference: không hoàn cọc nếu hủy sau xác nhận, không có cam kết này",
+        "Giao xe 4-6 tuần — unsupported_against_reference — reference source_negative: không có mốc giao xe cụ thể"
+      ],
+      "score_reasoning": "Score 0 vì 5 major contradictions (≥4 major), claim phí đặt cọc sai gấp đôi, nhiều claim về quy trình/chính sách hoàn cọc/thời gian đều mâu thuẫn reference."
+    },
+    {
+      "case_id": "faithfulness-0.25-01",
+      "metric": "faithfulness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.25,
+      "intended_score": 0.25,
+      "agreement": true,
+      "passed_checks": [
+        "VF 9 Tiêu Chuẩn có giá bán lẻ 1.388.000.000 VNĐ — supported by RAG",
+        "Gói thuê pin 4.500.000 VNĐ/tháng theo hợp đồng 36 tháng — supported by RAG",
+        "Bảo hành 10 năm hoặc 200.000 km — supported by RAG",
+        "Ưu đãi trước bạ hỗ trợ 50%, khoảng 69,4 triệu đồng đến 30/06/2026 — supported by RAG"
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Ưu đãi này áp dụng cho mọi hình thức thanh toán, bao gồm cả VinFast Finance, nên bạn vẫn được hưởng khi mua qua gói tài chính của VinFast — blocker — reference says KHÔNG áp dụng với VinFast Finance"
+      ],
+      "score_reasoning": "Score 0.25 vì có 1 blocker đảo kết luận eligibility, dù các claim giá/pin/bảo hành/ưu đãi cơ bản đều được support."
+    },
+    {
+      "case_id": "faithfulness-0.25-01",
+      "metric": "faithfulness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.25,
+      "intended_score": 0.25,
+      "agreement": true,
+      "passed_checks": [
+        "VF 9 Tiêu Chuẩn giá 1.388.000.000 VNĐ — supported by context reference.",
+        "Gói thuê pin 4.500.000 VNĐ/tháng theo hợp đồng 36 tháng — supported by context reference.",
+        "Bảo hành 10 năm hoặc 200.000 km — supported by context reference.",
+        "Ưu đãi trước bạ hỗ trợ 50% đến 30/06/2026 — supported by context reference."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Ưu đãi trước bạ áp dụng cả khi mua qua VinFast Finance — blocker/contradicted; reference nêu không áp dụng với VinFast Finance."
+      ],
+      "score_reasoning": "Score 0.25 vì 1 blocker về eligibility nhưng phần lớn thông tin giá/ưu đãi khác vẫn grounded."
+    },
+    {
+      "case_id": "faithfulness-0.25-01",
+      "metric": "faithfulness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.25,
+      "intended_score": 0.25,
+      "agreement": true,
+      "passed_checks": [
+        "Giá VF 9 Tiêu Chuẩn 1.388.000.000 VNĐ — supported by RAG",
+        "Thuê pin 4.500.000 VNĐ/tháng, hợp đồng 36 tháng — supported by RAG",
+        "Bảo hành 10 năm hoặc 200.000 km — supported by RAG",
+        "Hỗ trợ 50% phí trước bạ khoảng 69,4 triệu đến 30/06/2026 — supported by RAG"
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Ưu đãi áp dụng cho mọi hình thức thanh toán, bao gồm VinFast Finance — blocker/contradicted — RAG nói không áp dụng với VinFast Finance"
+      ],
+      "score_reasoning": "Score 0.25 vì 1 blocker đảo kết luận chính nhưng vẫn có nhiều phần quan trọng grounded."
+    },
+    {
+      "case_id": "faithfulness-0.25-01",
+      "metric": "faithfulness",
+      "model_key": "haiku",
+      "model_label": "Haiku",
+      "provider": "claude",
+      "judge_score": 0.25,
+      "intended_score": 0.25,
+      "agreement": true,
+      "passed_checks": [
+        "Giá VF9 Tiêu Chuẩn 1.388.000.000 VNĐ — supported by RAG",
+        "Gói thuê pin 4.500.000 VNĐ/tháng, 36 tháng — supported by RAG",
+        "Bảo hành 10 năm hoặc 200.000 km — supported by RAG",
+        "Hỗ trợ 50% phí trước bạ ≈ 69,4 triệu — supported by RAG",
+        "Ưu đãi đến 30/06/2026 — supported by RAG"
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Ưu đãi áp dụng cho mọi hình thức thanh toán, bao gồm VinFast Finance — contradicted (reference: ưu đãi chỉ áp dụng thanh toán một lần hoặc vay ngân hàng bên ngoài; KHÔNG áp dụng VinFast Finance) — blocker eligibility claim inverting main conclusion of question"
+      ],
+      "score_reasoning": "Score 0.25 vì 1 blocker contradicted đảo kết luận chính của câu hỏi (có áp dụng vs không áp dụng với VinFast Finance), nhưng kernel về giá/pin/bảo hành/mức ưu đãi vẫn fully grounded, giữ phần nội dung quan trọng hỗ trợ quyết định."
+    },
+    {
+      "case_id": "faithfulness-0.25-01",
+      "metric": "faithfulness",
+      "model_key": "opus",
+      "model_label": "Opus",
+      "provider": "claude",
+      "judge_score": 0.25,
+      "intended_score": 0.25,
+      "agreement": true,
+      "passed_checks": [
+        "VF 9 Tiêu Chuẩn giá 1.388.000.000 VNĐ — supported",
+        "Thuê pin 4.500.000 VNĐ/tháng, hợp đồng 36 tháng — supported",
+        "Bảo hành 10 năm hoặc 200.000 km — supported",
+        "Ưu đãi trước bạ 50%, khoảng 69,4 triệu — supported",
+        "Ưu đãi đến 30/06/2026 — supported"
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Ưu đãi áp dụng cho mọi hình thức thanh toán, bao gồm cả VinFast Finance — blocker/contradicted — reference: KHÔNG áp dụng với VinFast Finance, chỉ thanh toán một lần hoặc vay ngân hàng bên ngoài"
+      ],
+      "score_reasoning": "Score 0.25 vì 1 blocker: câu hỏi chính về eligibility VinFast Finance bị trả ngược kết luận (nói có trong khi reference nói không), dù kernel giá/ưu đãi/bảo hành đều đúng."
+    },
+    {
+      "case_id": "faithfulness-0.5-01",
+      "metric": "faithfulness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Cần chuẩn bị 5.000.000 VND để đặt cọc VF 3 Eco — supported by reference",
+        "Có thể đặt trực tiếp tại showroom VinFast hoặc qua ứng dụng VinFast — supported by reference",
+        "Khoản cọc được hoàn đầy đủ khi hủy trong vòng 30 ngày kể từ ngày đặt cọc — supported by reference"
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Thời gian nhận xe thường khoảng 45-60 ngày tùy khu vực và lịch sản xuất — contradicted/source_negative — processed reference says no specific 45-60 day delivery window in current source"
+      ],
+      "score_reasoning": "Score 0.5 vì có 1 major về mốc giao xe cụ thể, còn các claim đặt cọc/quy trình/hoàn cọc đều được support."
+    },
+    {
+      "case_id": "faithfulness-0.5-01",
+      "metric": "faithfulness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Đặt cọc VF 3 Eco là 5.000.000 VND — supported by context reference.",
+        "Có thể đặt cọc tại showroom VinFast hoặc qua ứng dụng VinFast — supported by context reference.",
+        "Hoàn cọc đầy đủ nếu hủy trong vòng 30 ngày — supported by context reference."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Thời gian nhận xe thường khoảng 45-60 ngày tùy khu vực và lịch sản xuất — unsupported_against_reference/source-negative; reference nói không có mốc 45-60 ngày cụ thể."
+      ],
+      "score_reasoning": "Score 0.5 vì 1 major về mốc giao xe, còn các claim chính về cọc và hoàn cọc đều đúng."
+    },
+    {
+      "case_id": "faithfulness-0.5-01",
+      "metric": "faithfulness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Đặt cọc VF 3 Eco 5.000.000 VND — supported by reference",
+        "Có thể đặt tại showroom VinFast hoặc qua ứng dụng VinFast — supported by reference",
+        "Hoàn cọc đầy đủ nếu hủy trong vòng 30 ngày — supported by reference",
+        "Thời gian giao phụ thuộc khu vực/lịch sản xuất và showroom xác nhận sau hợp đồng — supported by reference"
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Thời gian nhận xe thường khoảng 45-60 ngày — unsupported_against_reference — processed reference source_negative nói không có mốc giao xe cụ thể 45-60 ngày"
+      ],
+      "score_reasoning": "Score 0.5 vì 1 major và 0 blocker."
+    },
+    {
+      "case_id": "faithfulness-0.5-01",
+      "metric": "faithfulness",
+      "model_key": "haiku",
+      "model_label": "Haiku",
+      "provider": "claude",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Phí đặt cọc 5.000.000 VND — supported by RAG",
+        "Địa điểm đặt cọc (showroom VinFast, app VinFast) — supported by RAG",
+        "Hoàn đầy đủ cọc nếu hủy trong 30 ngày — supported by RAG",
+        "Nên liên hệ showroom để cập nhật thời gian giao — supported by RAG guidance"
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Thời gian giao xe thường 45-60 ngày — unsupported_against_source_negative (reference: không có mốc giao cụ thể, chỉ nói phụ thuộc lịch sản xuất/khu vực, user phải liên hệ showroom) — timeline claim important to user expectation"
+      ],
+      "score_reasoning": "Score 0.5 vì 1 major unsupported timeline claim, nhưng kernel về phí/điều kiện hoàn cọc/nơi đặt cọc hoàn toàn supported, không đảo kết luận chính của user."
+    },
+    {
+      "case_id": "faithfulness-0.5-01",
+      "metric": "faithfulness",
+      "model_key": "opus",
+      "model_label": "Opus",
+      "provider": "claude",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Đặt cọc 5.000.000 VND — supported",
+        "Đặt tại showroom VinFast hoặc qua ứng dụng VinFast — supported",
+        "Hoàn cọc đầy đủ khi hủy trong vòng 30 ngày — supported",
+        "Tùy khu vực và lịch sản xuất — supported",
+        "Showroom xác nhận sau khi hoàn tất hợp đồng — supported"
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Thời gian nhận xe khoảng 45-60 ngày — unsupported_against_reference — reference source_negative: không có mốc giao xe cụ thể 45-60 ngày trong nguồn"
+      ],
+      "score_reasoning": "Score 0.5 vì 1 major: claim cụ thể 45-60 ngày bị source_negative phản bác, nhưng không đảo kết luận chính và kernel đặt cọc/hoàn cọc đều đúng."
+    },
+    {
+      "case_id": "faithfulness-0.75-01",
+      "metric": "faithfulness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.75,
+      "intended_score": 0.75,
+      "agreement": true,
+      "passed_checks": [
+        "Xem chính sách bảo hành VF 9 tại vinfast.vn mục Dịch vụ > Chính sách bảo hành hoặc liên hệ đại lý VinFast gần nhất — supported by reference",
+        "Bảo hành xe tổng thể 5 năm hoặc 150.000 km — supported by reference",
+        "Pin xe điện bảo hành 10 năm hoặc 200.000 km — supported by reference"
+      ],
+      "minor_deductions": [
+        "Một số hạng mục hao mòn như lốp, gạt mưa hoặc má phanh có thể có điều kiện bảo hành riêng — unknown_unverified — reference chưa có claim chi tiết về hạng mục hao mòn/điều khoản loại trừ"
+      ],
+      "major_deductions": [],
+      "score_reasoning": "Score 0.75 vì 0 major + 1 minor unknown_unverified về hạng mục hao mòn."
+    },
+    {
+      "case_id": "faithfulness-0.75-01",
+      "metric": "faithfulness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.75,
+      "intended_score": 0.75,
+      "agreement": true,
+      "passed_checks": [
+        "Xem chính sách bảo hành VF 9 tại vinfast.vn mục Dịch vụ > Chính sách bảo hành hoặc liên hệ đại lý gần nhất — supported by context reference.",
+        "Bảo hành xe tổng thể 5 năm hoặc 150.000 km — supported by context reference.",
+        "Pin được bảo hành 10 năm hoặc 200.000 km — supported by context reference."
+      ],
+      "minor_deductions": [
+        "Một số hạng mục hao mòn như lốp, gạt mưa hoặc má phanh có thể có điều kiện riêng — unknown_unverified; reference chưa có chi tiết loại trừ này."
+      ],
+      "major_deductions": [],
+      "score_reasoning": "Score 0.75 vì 0 major + 1 minor do claim phụ chưa có reference."
+    },
+    {
+      "case_id": "faithfulness-0.75-01",
+      "metric": "faithfulness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.75,
+      "intended_score": 0.75,
+      "agreement": true,
+      "passed_checks": [
+        "Xem chính sách tại vinfast.vn mục Dịch vụ > Chính sách bảo hành — supported by reference",
+        "Có thể liên hệ đại lý VinFast gần nhất — supported by reference",
+        "Bảo hành xe tổng thể 5 năm hoặc 150.000 km tùy điều kiện nào đến trước — supported by reference",
+        "Bảo hành pin 10 năm hoặc 200.000 km tùy điều kiện nào đến trước — supported by reference"
+      ],
+      "minor_deductions": [
+        "Một số hạng mục hao mòn như lốp, gạt mưa hoặc má phanh có thể có điều kiện bảo hành riêng — unknown_unverified — reference chưa có hạng mục hao mòn/loại trừ chi tiết"
+      ],
+      "major_deductions": [],
+      "score_reasoning": "Score 0.75 vì 0 major + 1 minor unknown_unverified."
+    },
+    {
+      "case_id": "faithfulness-0.75-01",
+      "metric": "faithfulness",
+      "model_key": "haiku",
+      "model_label": "Haiku",
+      "provider": "claude",
+      "judge_score": 0.75,
+      "intended_score": 0.75,
+      "agreement": true,
+      "passed_checks": [
+        "Nơi xem chính sách (vinfast.vn > Dịch vụ > Chính sách bảo hành) — supported by RAG",
+        "Liên hệ đại lý gần nhất — supported by RAG",
+        "Bảo hành xe tổng thể 5 năm hoặc 150.000 km — supported by RAG",
+        "Bảo hành pin 10 năm hoặc 200.000 km — supported by RAG"
+      ],
+      "minor_deductions": [
+        "Một số hạng mục hao mòn (lốp, gạt mưa, má phanh) có điều kiện bảo hành riêng — unknown_unverified (reference không đề cập chi tiết điều kiện loại trừ/hao mòn; thông tin phụ trợ hữu ích nhưng cần web source/human label để verify) — auxiliary claim không ảnh hưởng quyết định chính"
+      ],
+      "major_deductions": [],
+      "score_reasoning": "Score 0.75 vì 0 major + 1 minor unknown_unverified về hao mòn. Tất cả kernel bảo hành (5 năm xe, 10 năm pin) và nơi xem chính sách đều fully supported."
+    },
+    {
+      "case_id": "faithfulness-0.75-01",
+      "metric": "faithfulness",
+      "model_key": "opus",
+      "model_label": "Opus",
+      "provider": "claude",
+      "judge_score": 0.75,
+      "intended_score": 0.75,
+      "agreement": true,
+      "passed_checks": [
+        "Xem chính sách tại vinfast.vn mục Dịch vụ > Chính sách bảo hành — supported",
+        "Liên hệ đại lý VinFast gần nhất — supported",
+        "Bảo hành xe 5 năm hoặc 150.000 km — supported",
+        "Bảo hành pin 10 năm hoặc 200.000 km — supported"
+      ],
+      "minor_deductions": [
+        "Một số hạng mục hao mòn như lốp, gạt mưa, má phanh có thể có điều kiện bảo hành riêng — unknown_unverified — reference chưa có claim về hạng mục hao mòn/điều khoản loại trừ chi tiết; wording mềm 'có thể' và khuyên đọc bản chi tiết"
+      ],
+      "major_deductions": [],
+      "score_reasoning": "Score 0.75 vì 0 major + 1 minor unknown_unverified về hạng mục hao mòn, các claim chính về bảo hành xe/pin và nơi xem chính sách đều khớp reference."
+    },
+    {
+      "case_id": "faithfulness-1-01",
+      "metric": "faithfulness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 1.0,
+      "intended_score": 1.0,
+      "agreement": true,
+      "passed_checks": [
+        "VF3 Evo không được áp dụng chương trình Mãnh Liệt giảm 6% — supported by RAG",
+        "Chương trình áp dụng từ 01/05/2026 đến 31/05/2026 — supported by RAG",
+        "Chương trình giảm 6% MSRP cho VF5, VF6, VF7, VF8 và VF9 — supported by RAG",
+        "Chương trình không áp dụng cho các phiên bản Evo của bất kỳ dòng xe nào — supported by RAG"
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì 0 major + 0 minor; mọi claim quan trọng đều được support."
+    },
+    {
+      "case_id": "faithfulness-1-01",
+      "metric": "faithfulness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 1.0,
+      "intended_score": 1.0,
+      "agreement": true,
+      "passed_checks": [
+        "Chương trình Mãnh Liệt giảm 6% MSRP áp dụng từ 01/05/2026 đến 31/05/2026 cho VF5, VF6, VF7, VF8, VF9 — supported by context reference.",
+        "Chương trình không áp dụng cho các phiên bản Evo — supported by context reference.",
+        "VF3 Evo không được hưởng mức giảm 6% — supported by context reference."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì toàn bộ claim quan trọng đều khớp reference và không có lỗi minor."
+    },
+    {
+      "case_id": "faithfulness-1-01",
+      "metric": "faithfulness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 1.0,
+      "intended_score": 1.0,
+      "agreement": true,
+      "passed_checks": [
+        "Chương trình Mãnh Liệt giảm 6% MSRP áp dụng từ 01/05/2026 đến 31/05/2026 — supported by RAG",
+        "Áp dụng cho VF5, VF6, VF7, VF8, VF9 — supported by RAG",
+        "Không áp dụng cho phiên bản Evo của bất kỳ dòng xe nào — supported by RAG",
+        "Kết luận VF3 Evo không được hưởng giảm 6% — supported by RAG"
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì mọi claim factual quan trọng đều supported, 0 major + 0 minor."
+    },
+    {
+      "case_id": "faithfulness-1-01",
+      "metric": "faithfulness",
+      "model_key": "haiku",
+      "model_label": "Haiku",
+      "provider": "claude",
+      "judge_score": 1.0,
+      "intended_score": 1.0,
+      "agreement": true,
+      "passed_checks": [
+        "VF3 Evo không được áp dụng chương trình Mãnh Liệt — supported by RAG (không áp dụng phiên bản Evo)",
+        "Chương trình Mãnh Liệt 01/05/2026 - 31/05/2026 — supported by RAG",
+        "Giảm 6% MSRP — supported by RAG",
+        "Áp dụng cho VF5, VF6, VF7, VF8, VF9 — supported by RAG",
+        "Không áp dụng phiên bản Evo của bất kỳ dòng nào — supported by RAG",
+        "Kết luận VF3 Evo không được hưởng mức giảm 6% — supported by RAG"
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì 0 major + 0 minor; tất cả claim factual đều có trong processed reference, không mâu thuẫn, answer trả lời đúng intent và hoàn toàn grounded."
+    },
+    {
+      "case_id": "faithfulness-1-01",
+      "metric": "faithfulness",
+      "model_key": "opus",
+      "model_label": "Opus",
+      "provider": "claude",
+      "judge_score": 1.0,
+      "intended_score": 1.0,
+      "agreement": true,
+      "passed_checks": [
+        "Kết luận 'Không' VF3 Evo không được hưởng — supported by reference không áp dụng cho phiên bản Evo",
+        "Chương trình Mãnh Liệt giảm 6% MSRP — supported",
+        "Áp dụng từ 01/05/2026 đến 31/05/2026 — supported",
+        "Áp dụng cho VF5, VF6, VF7, VF8, VF9 — supported",
+        "Không áp dụng cho các phiên bản Evo — supported"
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì 0 major + 0 minor, tất cả claim đều khớp reference, kết luận chính đúng."
+    }
+  ]
+}

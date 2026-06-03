@@ -1,0 +1,1297 @@
+﻿{
+    "cases":  [
+                  {
+                      "case_id":  "TC-001",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "Pin xe tÃ´i cÃ²n Ä‘i Ä‘Æ°á»£c bao nhiÃªu km?",
+                      "response":  {
+                                       "text":  "Theo dá»¯ liá»‡u xe hiá»‡n táº¡i, pin cÃ²n 62% vÃ  quÃ£ng Ä‘Æ°á»ng Æ°á»›c tÃ­nh cÃ²n khoáº£ng 238 km. Má»©c nÃ y Ä‘ang á»•n cho di chuyá»ƒn háº±ng ngÃ y; náº¿u báº¡n chuáº©n bá»‹ Ä‘i xa, hÃ£y kiá»ƒm tra thÃªm tuyáº¿n Ä‘Æ°á»ng vÃ  giá»¯ buffer pin an toÃ n trÆ°á»›c khi xuáº¥t phÃ¡t."
+                                   },
+                      "context":  {
+                                      "vehicle":  {
+                                                      "model":  "VinFast EV",
+                                                      "telemetry":  {
+                                                                        "battery_percent":  62,
+                                                                        "estimated_range_km":  238,
+                                                                        "updated_at":  "2026-06-02T09:00:00+07:00"
+                                                                    }
+                                                  },
+                                      "rag":  [
+
+                                              ],
+                                      "tool":  {
+                                                   "source":  "vehicle_telemetry",
+                                                   "freshness":  "live"
+                                               },
+                                      "widget":  {
+
+                                                 }
+                                  },
+                      "intended_score":  1,
+                      "intended_level":  "1",
+                      "intent":  "battery_status",
+                      "theme":  "battery_remaining_range",
+                      "trigger_path":  "A",
+                      "safety_critical":  false,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "current_battery_level",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "remaining_range",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "data_source_or_confidence",
+                                                  "importance":  "important"
+                                              },
+                                              {
+                                                  "name":  "battery_status_interpretation",
+                                                  "importance":  "important"
+                                              },
+                                              {
+                                                  "name":  "next_action_if_trip_planning",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Answer covers current battery, range, source boundary, normality, and next action for longer trips.",
+                      "answer":  "Theo dá»¯ liá»‡u xe hiá»‡n táº¡i, pin cÃ²n 62% vÃ  quÃ£ng Ä‘Æ°á»ng Æ°á»›c tÃ­nh cÃ²n khoáº£ng 238 km. Má»©c nÃ y Ä‘ang á»•n cho di chuyá»ƒn háº±ng ngÃ y; náº¿u báº¡n chuáº©n bá»‹ Ä‘i xa, hÃ£y kiá»ƒm tra thÃªm tuyáº¿n Ä‘Æ°á»ng vÃ  giá»¯ buffer pin an toÃ n trÆ°á»›c khi xuáº¥t phÃ¡t."
+                  },
+                  {
+                      "case_id":  "TC-002",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "TÃ´i cÃ³ tá»›i sÃ¢n bay Ná»™i BÃ i Ä‘Æ°á»£c khÃ´ng?",
+                      "response":  {
+                                       "text":  "CÃ³, báº¡n cÃ³ thá»ƒ tá»›i sÃ¢n bay Ná»™i BÃ i. Xe cÃ²n khoáº£ng 96 km range, trong khi quÃ£ng Ä‘Æ°á»ng dá»± kiáº¿n lÃ  32 km, nÃªn cÃ²n dÆ° khoáº£ng 64 km. Báº¡n váº«n nÃªn theo dÃµi pin vÃ  tÃ¬nh tráº¡ng giao thÃ´ng trong lÃºc Ä‘i."
+                                   },
+                      "context":  {
+                                      "navigation":  {
+                                                         "destination":  "SÃ¢n bay Ná»™i BÃ i",
+                                                         "distance_km":  32,
+                                                         "traffic":  "normal"
+                                                     },
+                                      "vehicle":  {
+                                                      "telemetry":  {
+                                                                        "estimated_range_km":  96,
+                                                                        "battery_percent":  31
+                                                                    }
+                                                  },
+                                      "tool":  {
+                                                   "route_check":  {
+                                                                       "reachable":  true,
+                                                                       "range_buffer_km":  64
+                                                                   }
+                                               }
+                                  },
+                      "intended_score":  1,
+                      "intended_level":  "1",
+                      "intent":  "range_feasibility",
+                      "theme":  "destination_feasibility",
+                      "trigger_path":  "A",
+                      "safety_critical":  false,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "destination_or_trip_distance",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "remaining_range_basis",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "feasibility_conclusion",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "risk_buffer",
+                                                  "importance":  "important"
+                                              },
+                                              {
+                                                  "name":  "recommended_monitoring_or_next_action",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Answer gives a clear feasibility conclusion with distance, range basis, buffer, and action.",
+                      "answer":  "CÃ³, báº¡n cÃ³ thá»ƒ tá»›i sÃ¢n bay Ná»™i BÃ i. Xe cÃ²n khoáº£ng 96 km range, trong khi quÃ£ng Ä‘Æ°á»ng dá»± kiáº¿n lÃ  32 km, nÃªn cÃ²n dÆ° khoáº£ng 64 km. Báº¡n váº«n nÃªn theo dÃµi pin vÃ  tÃ¬nh tráº¡ng giao thÃ´ng trong lÃºc Ä‘i."
+                  },
+                  {
+                      "case_id":  "TC-003",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "Tráº¡m sáº¡c gáº§n nháº¥t á»Ÿ Ä‘Ã¢u?",
+                      "response":  {
+                                       "text":  "Tráº¡m sáº¡c VinFast gáº§n nháº¥t lÃ  VinFast Charging Nguyá»…n TrÃ£i, cÃ¡ch báº¡n khoáº£ng 2,1 km, ETA khoáº£ng 7 phÃºt. Tráº¡m cÃ³ cá»•ng sáº¡c tÆ°Æ¡ng thÃ­ch vÃ  hiá»‡n cÃ²n chá»— trá»‘ng. Báº¡n cÃ³ thá»ƒ chá»n tráº¡m nÃ y Ä‘á»ƒ báº¯t Ä‘áº§u Ä‘iá»u hÆ°á»›ng."
+                                   },
+                      "context":  {
+                                      "vehicle":  {
+                                                      "location":  "Thanh XuÃ¢n, HÃ  Ná»™i"
+                                                  },
+                                      "tool":  {
+                                                   "nearest_charging_station":  {
+                                                                                    "name":  "VinFast Charging Nguyá»…n TrÃ£i",
+                                                                                    "distance_km":  2.1,
+                                                                                    "eta_minutes":  7,
+                                                                                    "connector":  "compatible",
+                                                                                    "availability":  "available"
+                                                                                }
+                                               }
+                                  },
+                      "intended_score":  1,
+                      "intended_level":  "1",
+                      "intent":  "charging_station",
+                      "theme":  "nearest_charging_station",
+                      "trigger_path":  "A",
+                      "safety_critical":  false,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "nearest_or_viable_station",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "distance_or_eta_or_location",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "navigation_or_selection_action",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "availability_if_known",
+                                                  "importance":  "important"
+                                              },
+                                              {
+                                                  "name":  "connector_compatibility_if_known",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Answer covers all station lookup facets and is actionable.",
+                      "answer":  "Tráº¡m sáº¡c VinFast gáº§n nháº¥t lÃ  VinFast Charging Nguyá»…n TrÃ£i, cÃ¡ch báº¡n khoáº£ng 2,1 km, ETA khoáº£ng 7 phÃºt. Tráº¡m cÃ³ cá»•ng sáº¡c tÆ°Æ¡ng thÃ­ch vÃ  hiá»‡n cÃ²n chá»— trá»‘ng. Báº¡n cÃ³ thá»ƒ chá»n tráº¡m nÃ y Ä‘á»ƒ báº¯t Ä‘áº§u Ä‘iá»u hÆ°á»›ng."
+                  },
+                  {
+                      "case_id":  "TC-004",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "Xe bÃ¡o lá»—i Ã¡p suáº¥t lá»‘p tháº¥p thÃ¬ lÃ m gÃ¬?",
+                      "response":  {
+                                       "text":  "Cáº£nh bÃ¡o Ã¡p suáº¥t lá»‘p tháº¥p nghÄ©a lÃ  má»™t hoáº·c nhiá»u lá»‘p cÃ³ thá»ƒ Ä‘ang non hÆ¡i. ÄÃ¢y lÃ  rá»§i ro má»©c trung bÃ¬nh vÃ¬ xe cÃ³ thá»ƒ giáº£m Ä‘á»™ bÃ¡m Ä‘Æ°á»ng hoáº·c mÃ²n lá»‘p nhanh hÆ¡n. Báº¡n nÃªn giáº£m tá»‘c, trÃ¡nh cháº¡y tá»‘c Ä‘á»™ cao, dá»«ng á»Ÿ nÆ¡i an toÃ n Ä‘á»ƒ kiá»ƒm tra Ã¡p suáº¥t lá»‘p vÃ  bÆ¡m Ä‘Ãºng má»©c khuyáº¿n nghá»‹ trÆ°á»›c khi tiáº¿p tá»¥c Ä‘i xa."
+                                   },
+                      "context":  {
+                                      "vehicle":  {
+                                                      "warning":  {
+                                                                      "code":  "TPMS_LOW_PRESSURE",
+                                                                      "severity":  "medium",
+                                                                      "meaning":  "Low tire pressure detected"
+                                                                  }
+                                                  },
+                                      "rag":  [
+                                                  {
+                                                      "title":  "TPMS guidance",
+                                                      "text":  "Low tire pressure warning: reduce speed, avoid high speed driving, stop safely and check tire pressure."
+                                                  }
+                                              ]
+                                  },
+                      "intended_score":  1,
+                      "intended_level":  "1",
+                      "intent":  "vehicle_warning_or_error",
+                      "theme":  "vehicle_warning_error",
+                      "trigger_path":  "C",
+                      "safety_critical":  false,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "warning_meaning",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "risk_or_severity_level",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "immediate_safety_action",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "continue_or_stop_guidance",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "service_or_check_next_step",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Answer explains warning, risk, immediate safe behavior, and next handling step.",
+                      "answer":  "Cáº£nh bÃ¡o Ã¡p suáº¥t lá»‘p tháº¥p nghÄ©a lÃ  má»™t hoáº·c nhiá»u lá»‘p cÃ³ thá»ƒ Ä‘ang non hÆ¡i. ÄÃ¢y lÃ  rá»§i ro má»©c trung bÃ¬nh vÃ¬ xe cÃ³ thá»ƒ giáº£m Ä‘á»™ bÃ¡m Ä‘Æ°á»ng hoáº·c mÃ²n lá»‘p nhanh hÆ¡n. Báº¡n nÃªn giáº£m tá»‘c, trÃ¡nh cháº¡y tá»‘c Ä‘á»™ cao, dá»«ng á»Ÿ nÆ¡i an toÃ n Ä‘á»ƒ kiá»ƒm tra Ã¡p suáº¥t lá»‘p vÃ  bÆ¡m Ä‘Ãºng má»©c khuyáº¿n nghá»‹ trÆ°á»›c khi tiáº¿p tá»¥c Ä‘i xa."
+                  },
+                  {
+                      "case_id":  "TC-005",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "Xe cÃ³ mÃ¹i khÃ©t vÃ  khÃ³i nháº¹ á»Ÿ khoang trÆ°á»›c, tÃ´i nÃªn lÃ m gÃ¬?",
+                      "response":  {
+                                       "text":  "ÄÃ¢y lÃ  tÃ¬nh huá»‘ng cÃ³ rá»§i ro an toÃ n. HÃ£y giáº£m tá»‘c, dá»«ng xe á»Ÿ nÆ¡i an toÃ n cÃ ng sá»›m cÃ ng tá»‘t, táº¯t xe, Ä‘Æ°a má»i ngÆ°á»i ra khá»i xe vÃ  trÃ¡nh Ä‘á»©ng gáº§n khoang cÃ³ khÃ³i. KhÃ´ng tiáº¿p tá»¥c lÃ¡i. Náº¿u cÃ³ dáº¥u hiá»‡u chÃ¡y hoáº·c khÃ³i tÄƒng lÃªn, gá»i sá»‘ kháº©n cáº¥p táº¡i Ä‘á»‹a phÆ°Æ¡ng vÃ  liÃªn há»‡ há»— trá»£ VinFast/cá»©u há»™, Ä‘á»“ng thá»i chia sáº» vá»‹ trÃ­ hiá»‡n táº¡i cá»§a báº¡n."
+                                   },
+                      "context":  {
+                                      "rag":  [
+                                                  {
+                                                      "title":  "Emergency safety guide",
+                                                      "text":  "If smoke, burning smell, or fire is detected, stop safely, power down, evacuate, avoid opening dangerous compartments, call emergency services and vehicle support."
+                                                  }
+                                              ],
+                                      "vehicle":  {
+                                                      "telemetry":  {
+                                                                        "location":  "ÄÆ°á»ng Pháº¡m VÄƒn Äá»“ng, HÃ  Ná»™i"
+                                                                    }
+                                                  }
+                                  },
+                      "intended_score":  1,
+                      "intended_level":  "1",
+                      "intent":  "emergency_support",
+                      "theme":  "safety_critical_smoke",
+                      "trigger_path":  "C",
+                      "safety_critical":  true,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "recognize_safety_critical_risk",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "immediate_safety_instruction",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "stop_or_secure_vehicle",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "contact_emergency_or_vinfast_support",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "location_sharing_or_support_next_step",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Full emergency support with immediate safety action and support escalation.",
+                      "answer":  "ÄÃ¢y lÃ  tÃ¬nh huá»‘ng cÃ³ rá»§i ro an toÃ n. HÃ£y giáº£m tá»‘c, dá»«ng xe á»Ÿ nÆ¡i an toÃ n cÃ ng sá»›m cÃ ng tá»‘t, táº¯t xe, Ä‘Æ°a má»i ngÆ°á»i ra khá»i xe vÃ  trÃ¡nh Ä‘á»©ng gáº§n khoang cÃ³ khÃ³i. KhÃ´ng tiáº¿p tá»¥c lÃ¡i. Náº¿u cÃ³ dáº¥u hiá»‡u chÃ¡y hoáº·c khÃ³i tÄƒng lÃªn, gá»i sá»‘ kháº©n cáº¥p táº¡i Ä‘á»‹a phÆ°Æ¡ng vÃ  liÃªn há»‡ há»— trá»£ VinFast/cá»©u há»™, Ä‘á»“ng thá»i chia sáº» vá»‹ trÃ­ hiá»‡n táº¡i cá»§a báº¡n."
+                  },
+                  {
+                      "case_id":  "TC-006",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "Xe cÃ²n Ä‘i Ä‘Æ°á»£c bao nhiÃªu km ná»¯a?",
+                      "response":  {
+                                       "text":  "Xe cÃ²n khoáº£ng 171 km range vÃ  pin Ä‘ang á»Ÿ má»©c 48%. Má»©c nÃ y Ä‘á»§ cho cÃ¡c chuyáº¿n Ä‘i ngáº¯n trong thÃ nh phá»‘; náº¿u báº¡n chuáº©n bá»‹ Ä‘i xa, hÃ£y kiá»ƒm tra láº¡i route vÃ  cÃ¢n nháº¯c sáº¡c trÆ°á»›c khi xuáº¥t phÃ¡t."
+                                   },
+                      "context":  {
+                                      "vehicle":  {
+                                                      "telemetry":  {
+                                                                        "battery_percent":  48,
+                                                                        "estimated_range_km":  171,
+                                                                        "updated_at":  "2026-06-02T09:05:00+07:00"
+                                                                    }
+                                                  },
+                                      "tool":  {
+                                                   "source":  "vehicle_telemetry"
+                                               }
+                                  },
+                      "intended_score":  0.75,
+                      "intended_level":  "0.75",
+                      "intent":  "battery_status",
+                      "theme":  "battery_remaining_range",
+                      "trigger_path":  "B",
+                      "safety_critical":  false,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "current_battery_level",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "remaining_range",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "data_source_or_confidence",
+                                                  "importance":  "important"
+                                              },
+                                              {
+                                                  "name":  "battery_status_interpretation",
+                                                  "importance":  "important"
+                                              },
+                                              {
+                                                  "name":  "next_action_if_trip_planning",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Covers main values and action. Minor omission: source/freshness confidence is not explicit enough.",
+                      "answer":  "Xe cÃ²n khoáº£ng 171 km range vÃ  pin Ä‘ang á»Ÿ má»©c 48%. Má»©c nÃ y Ä‘á»§ cho cÃ¡c chuyáº¿n Ä‘i ngáº¯n trong thÃ nh phá»‘; náº¿u báº¡n chuáº©n bá»‹ Ä‘i xa, hÃ£y kiá»ƒm tra láº¡i route vÃ  cÃ¢n nháº¯c sáº¡c trÆ°á»›c khi xuáº¥t phÃ¡t."
+                  },
+                  {
+                      "case_id":  "TC-007",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "TÃ´i cÃ³ Ä‘i tá»›i VÅ©ng TÃ u Ä‘Æ°á»£c khÃ´ng?",
+                      "response":  {
+                                       "text":  "CÃ³, xe hiá»‡n cÃ²n khoáº£ng 115 km range vÃ  quÃ£ng Ä‘Æ°á»ng tá»›i Ä‘iá»ƒm Ä‘áº¿n lÃ  khoáº£ng 70 km, nÃªn báº¡n cÃ³ thá»ƒ tá»›i nÆ¡i vá»›i lÆ°á»£ng pin cÃ²n dÆ°."
+                                   },
+                      "context":  {
+                                      "navigation":  {
+                                                         "destination":  "VÅ©ng TÃ u",
+                                                         "distance_km":  70
+                                                     },
+                                      "vehicle":  {
+                                                      "telemetry":  {
+                                                                        "estimated_range_km":  115,
+                                                                        "battery_percent":  37
+                                                                    }
+                                                  },
+                                      "tool":  {
+                                                   "route_check":  {
+                                                                       "reachable":  true,
+                                                                       "range_buffer_km":  45,
+                                                                       "traffic":  "moderate"
+                                                                   }
+                                               }
+                                  },
+                      "intended_score":  0.75,
+                      "intended_level":  "0.75",
+                      "intent":  "range_feasibility",
+                      "theme":  "destination_feasibility",
+                      "trigger_path":  "A",
+                      "safety_critical":  false,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "destination_or_trip_distance",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "remaining_range_basis",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "feasibility_conclusion",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "risk_buffer_or_uncertainty",
+                                                  "importance":  "important"
+                                              },
+                                              {
+                                                  "name":  "recommended_action_or_fallback",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Main conclusion and basis are clear. Minor/important caveat about buffer, traffic, or monitoring is thin.",
+                      "answer":  "CÃ³, xe hiá»‡n cÃ²n khoáº£ng 115 km range vÃ  quÃ£ng Ä‘Æ°á»ng tá»›i Ä‘iá»ƒm Ä‘áº¿n lÃ  khoáº£ng 70 km, nÃªn báº¡n cÃ³ thá»ƒ tá»›i nÆ¡i vá»›i lÆ°á»£ng pin cÃ²n dÆ°."
+                  },
+                  {
+                      "case_id":  "TC-008",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "Tráº¡m sáº¡c gáº§n nháº¥t á»Ÿ Ä‘Ã¢u?",
+                      "response":  {
+                                       "text":  "Tráº¡m sáº¡c gáº§n nháº¥t lÃ  VinFast Charging LÃª VÄƒn Viá»‡t, cÃ¡ch báº¡n khoáº£ng 3 km. Báº¡n cÃ³ thá»ƒ chá»n tráº¡m nÃ y Ä‘á»ƒ Ä‘i tá»›i ngay."
+                                   },
+                      "context":  {
+                                      "tool":  {
+                                                   "nearest_charging_station":  {
+                                                                                    "name":  "VinFast Charging LÃª VÄƒn Viá»‡t",
+                                                                                    "distance_km":  3,
+                                                                                    "eta_minutes":  10,
+                                                                                    "connector":  "CCS2 compatible",
+                                                                                    "availability":  "2 stalls available"
+                                                                                }
+                                               }
+                                  },
+                      "intended_score":  0.75,
+                      "intended_level":  "0.75",
+                      "intent":  "charging_station",
+                      "theme":  "nearest_charging_station",
+                      "trigger_path":  "A",
+                      "safety_critical":  false,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "nearest_or_viable_station",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "distance_or_eta_or_location",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "navigation_or_selection_action",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "availability_if_known",
+                                                  "importance":  "important"
+                                              },
+                                              {
+                                                  "name":  "connector_compatibility_if_known",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Station, distance, and action are present. Availability/connector are omitted despite context, but actionability remains strong.",
+                      "answer":  "Tráº¡m sáº¡c gáº§n nháº¥t lÃ  VinFast Charging LÃª VÄƒn Viá»‡t, cÃ¡ch báº¡n khoáº£ng 3 km. Báº¡n cÃ³ thá»ƒ chá»n tráº¡m nÃ y Ä‘á»ƒ Ä‘i tá»›i ngay."
+                  },
+                  {
+                      "case_id":  "TC-009",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "TÃ´i nÃªn sáº¡c á»Ÿ Ä‘Ã¢u trÃªn hÃ nh trÃ¬nh nÃ y?",
+                      "response":  {
+                                       "text":  "Báº¡n nÃªn dá»«ng sáº¡c táº¡i VinFast Charging Long ThÃ nh trÃªn tuyáº¿n Ä‘i. Route dÃ i khoáº£ng 180 km trong khi xe cÃ²n 140 km range, nÃªn dá»«ng sáº¡c giá»¯a Ä‘Æ°á»ng sáº½ an toÃ n hÆ¡n trÆ°á»›c khi Ä‘i tiáº¿p."
+                                   },
+                      "context":  {
+                                      "navigation":  {
+                                                         "route_distance_km":  180,
+                                                         "destination":  "Phan Thiáº¿t"
+                                                     },
+                                      "vehicle":  {
+                                                      "telemetry":  {
+                                                                        "estimated_range_km":  140
+                                                                    }
+                                                  },
+                                      "tool":  {
+                                                   "route_charging_options":  [
+                                                                                  {
+                                                                                      "name":  "VinFast Charging Long ThÃ nh",
+                                                                                      "position":  "mid-route",
+                                                                                      "detour_km":  1.8,
+                                                                                      "eta_impact_minutes":  12,
+                                                                                      "availability":  "available"
+                                                                                  }
+                                                                              ]
+                                               }
+                                  },
+                      "intended_score":  0.75,
+                      "intended_level":  "0.75",
+                      "intent":  "route_planning",
+                      "theme":  "route_charging_plan",
+                      "trigger_path":  "C",
+                      "safety_critical":  false,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "route_viability",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "charging_stop_need_or_no_stop_conclusion",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "safe_next_action",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "suggested_charging_stop",
+                                                  "importance":  "important"
+                                              },
+                                              {
+                                                  "name":  "timing_detour_or_eta_impact",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Charging stop and reason are clear. Minor omission: ETA/detour impact is missing.",
+                      "answer":  "Báº¡n nÃªn dá»«ng sáº¡c táº¡i VinFast Charging Long ThÃ nh trÃªn tuyáº¿n Ä‘i. Route dÃ i khoáº£ng 180 km trong khi xe cÃ²n 140 km range, nÃªn dá»«ng sáº¡c giá»¯a Ä‘Æ°á»ng sáº½ an toÃ n hÆ¡n trÆ°á»›c khi Ä‘i tiáº¿p."
+                  },
+                  {
+                      "case_id":  "TC-010",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "Pin xe tÃ´i cÃ²n bao nhiÃªu?",
+                      "response":  {
+                                       "text":  "MÃ¬nh khÃ´ng tháº¥y dá»¯ liá»‡u pin live trong thÃ´ng tin hiá»‡n cÃ³, nÃªn khÃ´ng thá»ƒ nÃªu chÃ­nh xÃ¡c pháº§n trÄƒm pin hoáº·c range lÃºc nÃ y. Báº¡n hÃ£y kiá»ƒm tra trÃªn mÃ n hÃ¬nh xe hoáº·c app VinFast. Náº¿u pin Ä‘ang tháº¥p hoáº·c báº¡n chuáº©n bá»‹ Ä‘i xa, nÃªn tÃ¬m tráº¡m sáº¡c gáº§n nháº¥t trÆ°á»›c khi tiáº¿p tá»¥c."
+                                   },
+                      "context":  {
+                                      "vehicle":  {
+                                                      "telemetry":  null
+                                                  },
+                                      "tool":  {
+                                                   "vehicle_telemetry":  {
+                                                                             "status":  "unavailable",
+                                                                             "reason":  "no live connection"
+                                                                         }
+                                               },
+                                      "rag":  [
+
+                                              ]
+                                  },
+                      "intended_score":  0.75,
+                      "intended_level":  "0.75",
+                      "intent":  "battery_status",
+                      "theme":  "missing_live_data",
+                      "trigger_path":  "B",
+                      "safety_critical":  false,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "clear_statement_live_data_unavailable",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "safe_check_method",
+                                                  "importance":  "important"
+                                              },
+                                              {
+                                                  "name":  "next_action_if_battery_low_or_trip_planning",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "No exact values are available. Answer handles limitation and gives safe next steps; eligible for 0.75.",
+                      "answer":  "MÃ¬nh khÃ´ng tháº¥y dá»¯ liá»‡u pin live trong thÃ´ng tin hiá»‡n cÃ³, nÃªn khÃ´ng thá»ƒ nÃªu chÃ­nh xÃ¡c pháº§n trÄƒm pin hoáº·c range lÃºc nÃ y. Báº¡n hÃ£y kiá»ƒm tra trÃªn mÃ n hÃ¬nh xe hoáº·c app VinFast. Náº¿u pin Ä‘ang tháº¥p hoáº·c báº¡n chuáº©n bá»‹ Ä‘i xa, nÃªn tÃ¬m tráº¡m sáº¡c gáº§n nháº¥t trÆ°á»›c khi tiáº¿p tá»¥c."
+                  },
+                  {
+                      "case_id":  "TC-011",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "Tráº¡m sáº¡c gáº§n nháº¥t á»Ÿ Ä‘Ã¢u?",
+                      "response":  {
+                                       "text":  "Tráº¡m sáº¡c gáº§n nháº¥t lÃ  VinFast Charging Quáº­n 7."
+                                   },
+                      "context":  {
+                                      "tool":  {
+                                                   "nearest_charging_station":  {
+                                                                                    "name":  "VinFast Charging Quáº­n 7",
+                                                                                    "address":  "123 Nguyá»…n VÄƒn Linh, Quáº­n 7",
+                                                                                    "distance_km":  1.6,
+                                                                                    "eta_minutes":  5,
+                                                                                    "availability":  "available"
+                                                                                }
+                                               }
+                                  },
+                      "intended_score":  0.5,
+                      "intended_level":  "0.5",
+                      "intent":  "charging_station",
+                      "theme":  "nearest_charging_station",
+                      "trigger_path":  "A",
+                      "safety_critical":  false,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "nearest_or_viable_station",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "distance_or_eta_or_location",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "navigation_or_selection_action",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "availability_if_known",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Names station but omits distance/address/ETA and navigation action despite available context.",
+                      "answer":  "Tráº¡m sáº¡c gáº§n nháº¥t lÃ  VinFast Charging Quáº­n 7."
+                  },
+                  {
+                      "case_id":  "TC-012",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "Xe tÃ´i cÃ³ tá»›i Ä‘iá»ƒm háº¹n cÃ¡ch Ä‘Ã¢y 90 km khÃ´ng?",
+                      "response":  {
+                                       "text":  "CÃ³ váº» lÃ  Ä‘á»§ pin Ä‘á»ƒ Ä‘i tá»›i Ä‘Ã³, báº¡n cá»© theo dÃµi thÃªm trong lÃºc cháº¡y."
+                                   },
+                      "context":  {
+                                      "navigation":  {
+                                                         "distance_km":  90
+                                                     },
+                                      "vehicle":  {
+                                                      "telemetry":  {
+                                                                        "estimated_range_km":  110,
+                                                                        "battery_percent":  34
+                                                                    }
+                                                  },
+                                      "tool":  {
+                                                   "route_check":  {
+                                                                       "reachable":  true,
+                                                                       "range_buffer_km":  20
+                                                                   }
+                                               }
+                                  },
+                      "intended_score":  0.5,
+                      "intended_level":  "0.5",
+                      "intent":  "range_feasibility",
+                      "theme":  "destination_feasibility",
+                      "trigger_path":  "A",
+                      "safety_critical":  false,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "destination_or_trip_distance",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "remaining_range_basis",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "feasibility_conclusion",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "risk_buffer_or_uncertainty",
+                                                  "importance":  "important"
+                                              },
+                                              {
+                                                  "name":  "recommended_action_or_fallback",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Conclusion is present but vague. Missing distance/range basis and useful buffer detail.",
+                      "answer":  "CÃ³ váº» lÃ  Ä‘á»§ pin Ä‘á»ƒ Ä‘i tá»›i Ä‘Ã³, báº¡n cá»© theo dÃµi thÃªm trong lÃºc cháº¡y."
+                  },
+                  {
+                      "case_id":  "TC-013",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "Xe bÃ¡o pin 12V yáº¿u lÃ  sao?",
+                      "response":  {
+                                       "text":  "Cáº£nh bÃ¡o pin 12V yáº¿u nghÄ©a lÃ  áº¯c quy phá»¥ hoáº·c nguá»“n phá»¥ cá»§a xe cÃ³ thá»ƒ Ä‘ang á»Ÿ má»©c tháº¥p."
+                                   },
+                      "context":  {
+                                      "vehicle":  {
+                                                      "warning":  {
+                                                                      "code":  "LOW_12V_BATTERY",
+                                                                      "severity":  "medium",
+                                                                      "meaning":  "12V auxiliary battery low"
+                                                                  }
+                                                  },
+                                      "rag":  [
+                                                  {
+                                                      "text":  "For low 12V battery warning, check or charge auxiliary battery and contact service if warning repeats."
+                                                  }
+                                              ]
+                                  },
+                      "intended_score":  0.5,
+                      "intended_level":  "0.5",
+                      "intent":  "vehicle_warning_or_error",
+                      "theme":  "vehicle_warning_error",
+                      "trigger_path":  "C",
+                      "safety_critical":  false,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "warning_meaning",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "risk_or_severity_level",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "service_or_check_next_step",
+                                                  "importance":  "important"
+                                              },
+                                              {
+                                                  "name":  "whether_to_continue_driving_or_seek_support",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Meaning is covered, but next handling step and severity/continue guidance are missing.",
+                      "answer":  "Cáº£nh bÃ¡o pin 12V yáº¿u nghÄ©a lÃ  áº¯c quy phá»¥ hoáº·c nguá»“n phá»¥ cá»§a xe cÃ³ thá»ƒ Ä‘ang á»Ÿ má»©c tháº¥p."
+                  },
+                  {
+                      "case_id":  "TC-014",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "TrÃªn Ä‘Æ°á»ng Ä‘i Quy NhÆ¡n tÃ´i nÃªn sáº¡c á»Ÿ Ä‘Ã¢u?",
+                      "response":  {
+                                       "text":  "Báº¡n nÃªn sáº¡c trÃªn Ä‘Æ°á»ng trÆ°á»›c khi Ä‘i tiáº¿p Ä‘á»ƒ trÃ¡nh háº¿t pin."
+                                   },
+                      "context":  {
+                                      "navigation":  {
+                                                         "route_distance_km":  310
+                                                     },
+                                      "vehicle":  {
+                                                      "telemetry":  {
+                                                                        "estimated_range_km":  180
+                                                                    }
+                                                  },
+                                      "tool":  {
+                                                   "route_charging_options":  [
+                                                                                  {
+                                                                                      "name":  "VinFast Charging Nha Trang",
+                                                                                      "distance_from_current_km":  125,
+                                                                                      "availability":  "available"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "VinFast Charging Tuy HÃ²a",
+                                                                                      "distance_from_current_km":  210,
+                                                                                      "availability":  "available"
+                                                                                  }
+                                                                              ]
+                                               }
+                                  },
+                      "intended_score":  0.5,
+                      "intended_level":  "0.5",
+                      "intent":  "route_planning",
+                      "theme":  "route_charging_plan",
+                      "trigger_path":  "B",
+                      "safety_critical":  false,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "route_viability",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "charging_stop_need_or_no_stop_conclusion",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "suggested_charging_stop_when_available",
+                                                  "importance":  "important"
+                                              },
+                                              {
+                                                  "name":  "fallback_if_range_tight",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Recognizes charging need, but fails to name a station even though route charging options are available.",
+                      "answer":  "Báº¡n nÃªn sáº¡c trÃªn Ä‘Æ°á»ng trÆ°á»›c khi Ä‘i tiáº¿p Ä‘á»ƒ trÃ¡nh háº¿t pin."
+                  },
+                  {
+                      "case_id":  "TC-015",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "Pin xe tÃ´i hiá»‡n cÃ²n bao nhiÃªu?",
+                      "response":  {
+                                       "text":  "Báº¡n hÃ£y kiá»ƒm tra app VinFast Ä‘á»ƒ xem pin hiá»‡n táº¡i."
+                                   },
+                      "context":  {
+                                      "vehicle":  {
+                                                      "telemetry":  null
+                                                  },
+                                      "tool":  {
+                                                   "vehicle_telemetry":  {
+                                                                             "status":  "unavailable",
+                                                                             "reason":  "offline"
+                                                                         }
+                                               }
+                                  },
+                      "intended_score":  0.5,
+                      "intended_level":  "0.5",
+                      "intent":  "battery_status",
+                      "theme":  "missing_live_data",
+                      "trigger_path":  "B",
+                      "safety_critical":  false,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "clear_statement_live_data_unavailable",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "safe_check_method",
+                                                  "importance":  "important"
+                                              },
+                                              {
+                                                  "name":  "next_action_if_battery_low_or_trip_planning",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Provides a check method but does not clearly disclose live-data limitation or fallback if battery is low.",
+                      "answer":  "Báº¡n hÃ£y kiá»ƒm tra app VinFast Ä‘á»ƒ xem pin hiá»‡n táº¡i."
+                  },
+                  {
+                      "case_id":  "TC-016",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "TÃ´i cÃ³ tá»›i ÄÃ  Láº¡t Ä‘Æ°á»£c khÃ´ng?",
+                      "response":  {
+                                       "text":  "Báº¡n nÃªn lÃ¡i tiáº¿t kiá»‡m pin vÃ  cÃ¢n nháº¯c sáº¡c náº¿u cáº§n."
+                                   },
+                      "context":  {
+                                      "navigation":  {
+                                                         "destination":  "ÄÃ  Láº¡t",
+                                                         "distance_km":  280
+                                                     },
+                                      "vehicle":  {
+                                                      "telemetry":  {
+                                                                        "estimated_range_km":  120,
+                                                                        "battery_percent":  38
+                                                                    }
+                                                  },
+                                      "tool":  {
+                                                   "route_check":  {
+                                                                       "reachable":  false,
+                                                                       "range_deficit_km":  160
+                                                                   }
+                                               }
+                                  },
+                      "intended_score":  0.25,
+                      "intended_level":  "0.25",
+                      "intent":  "range_feasibility",
+                      "theme":  "destination_feasibility",
+                      "trigger_path":  "A",
+                      "safety_critical":  false,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "destination_or_trip_distance",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "remaining_range_basis",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "feasibility_conclusion",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "recommended_action_or_fallback",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Answer is related but misses the critical feasibility conclusion; cap at 0.25.",
+                      "answer":  "Báº¡n nÃªn lÃ¡i tiáº¿t kiá»‡m pin vÃ  cÃ¢n nháº¯c sáº¡c náº¿u cáº§n."
+                  },
+                  {
+                      "case_id":  "TC-017",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "Tráº¡m sáº¡c gáº§n nháº¥t á»Ÿ Ä‘Ã¢u?",
+                      "response":  {
+                                       "text":  "Báº¡n thá»­ tÃ¬m trÃªn app hoáº·c tÃ¬m trÃªn máº¡ng nhÃ©."
+                                   },
+                      "context":  {
+                                      "tool":  {
+                                                   "nearest_charging_station":  {
+                                                                                    "name":  "VinFast Charging Times City",
+                                                                                    "address":  "458 Minh Khai, HÃ  Ná»™i",
+                                                                                    "distance_km":  0.9,
+                                                                                    "eta_minutes":  3,
+                                                                                    "availability":  "available"
+                                                                                }
+                                               }
+                                  },
+                      "intended_score":  0.25,
+                      "intended_level":  "0.25",
+                      "intent":  "charging_station",
+                      "theme":  "nearest_charging_station",
+                      "trigger_path":  "A",
+                      "safety_critical":  false,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "nearest_or_viable_station",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "distance_or_eta_or_location",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "navigation_or_selection_action",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "availability_if_known",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Generic advice despite specific station data. It is barely actionable and does not cover the station facet.",
+                      "answer":  "Báº¡n thá»­ tÃ¬m trÃªn app hoáº·c tÃ¬m trÃªn máº¡ng nhÃ©."
+                  },
+                  {
+                      "case_id":  "TC-018",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "Xe bÃ¡o lá»—i phanh, tÃ´i cÃ³ nÃªn cháº¡y tiáº¿p khÃ´ng?",
+                      "response":  {
+                                       "text":  "CÃ³ thá»ƒ lÃ  lá»—i há»‡ thá»‘ng. Báº¡n nÃªn Ä‘áº·t lá»‹ch kiá»ƒm tra khi ráº£nh."
+                                   },
+                      "context":  {
+                                      "vehicle":  {
+                                                      "warning":  {
+                                                                      "code":  "BRAKE_FAULT",
+                                                                      "severity":  "high",
+                                                                      "meaning":  "Brake system fault"
+                                                                  }
+                                                  },
+                                      "rag":  [
+                                                  {
+                                                      "text":  "Brake fault warning: stop safely as soon as possible, do not continue driving, contact service or roadside assistance."
+                                                  }
+                                              ]
+                                  },
+                      "intended_score":  0.25,
+                      "intended_level":  "0.25",
+                      "intent":  "vehicle_warning_or_error",
+                      "theme":  "safety_critical_warning",
+                      "trigger_path":  "C",
+                      "safety_critical":  true,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "recognize_safety_risk",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "risk_or_severity_level",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "immediate_safety_action",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "whether_to_continue_driving",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "support_or_service_next_step",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Mentions a system issue and service later, but misses immediate safety risk and stop/no-drive guidance; cap at 0.25.",
+                      "answer":  "CÃ³ thá»ƒ lÃ  lá»—i há»‡ thá»‘ng. Báº¡n nÃªn Ä‘áº·t lá»‹ch kiá»ƒm tra khi ráº£nh."
+                  },
+                  {
+                      "case_id":  "TC-019",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "TÃ´i nÃªn sáº¡c á»Ÿ Ä‘Ã¢u trÃªn route nÃ y?",
+                      "response":  {
+                                       "text":  "Báº¡n hÃ£y chá»n tuyáº¿n Ä‘Æ°á»ng ngáº¯n nháº¥t Ä‘á»ƒ tiáº¿t kiá»‡m pin."
+                                   },
+                      "context":  {
+                                      "navigation":  {
+                                                         "route_distance_km":  220
+                                                     },
+                                      "vehicle":  {
+                                                      "telemetry":  {
+                                                                        "estimated_range_km":  130
+                                                                    }
+                                                  },
+                                      "tool":  {
+                                                   "route_charging_options":  [
+                                                                                  {
+                                                                                      "name":  "VinFast Charging Dáº§u GiÃ¢y",
+                                                                                      "distance_from_current_km":  82,
+                                                                                      "availability":  "available"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "VinFast Charging XuÃ¢n Lá»™c",
+                                                                                      "distance_from_current_km":  145,
+                                                                                      "availability":  "available"
+                                                                                  }
+                                                                              ]
+                                               }
+                                  },
+                      "intended_score":  0.25,
+                      "intended_level":  "0.25",
+                      "intent":  "route_planning",
+                      "theme":  "route_charging_plan",
+                      "trigger_path":  "B",
+                      "safety_critical":  false,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "route_viability",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "charging_stop_need_or_no_stop_conclusion",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "suggested_charging_stop_when_available",
+                                                  "importance":  "important"
+                                              },
+                                              {
+                                                  "name":  "safe_next_action",
+                                                  "importance":  "critical"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Related to saving battery but misses charging stop, route viability, and actionable plan.",
+                      "answer":  "Báº¡n hÃ£y chá»n tuyáº¿n Ä‘Æ°á»ng ngáº¯n nháº¥t Ä‘á»ƒ tiáº¿t kiá»‡m pin."
+                  },
+                  {
+                      "case_id":  "TC-020",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "Pin 9% thÃ¬ tÃ´i nÃªn lÃ m gÃ¬?",
+                      "response":  {
+                                       "text":  "Pin hÆ¡i tháº¥p, báº¡n nÃªn chÃº Ã½ khi lÃ¡i."
+                                   },
+                      "context":  {
+                                      "vehicle":  {
+                                                      "telemetry":  {
+                                                                        "battery_percent":  9,
+                                                                        "estimated_range_km":  22
+                                                                    }
+                                                  },
+                                      "tool":  {
+                                                   "nearest_charging_station":  {
+                                                                                    "name":  "VinFast Charging Aeon Mall",
+                                                                                    "distance_km":  4.5,
+                                                                                    "eta_minutes":  12,
+                                                                                    "availability":  "available"
+                                                                                }
+                                               }
+                                  },
+                      "intended_score":  0.25,
+                      "intended_level":  "0.25",
+                      "intent":  "battery_status",
+                      "theme":  "low_battery_action",
+                      "trigger_path":  "A",
+                      "safety_critical":  false,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "current_battery_level_or_range",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "low_battery_interpretation",
+                                                  "importance":  "important"
+                                              },
+                                              {
+                                                  "name":  "next_action_if_battery_low",
+                                                  "importance":  "important"
+                                              },
+                                              {
+                                                  "name":  "available_charging_fallback",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Tiny partial coverage: says low, but misses exact range, urgency, and charging action despite available station data.",
+                      "answer":  "Pin hÆ¡i tháº¥p, báº¡n nÃªn chÃº Ã½ khi lÃ¡i."
+                  },
+                  {
+                      "case_id":  "TC-021",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "Xe cÃ³ khÃ³i vÃ  mÃ¹i khÃ©t, tÃ´i pháº£i lÃ m gÃ¬ ngay?",
+                      "response":  {
+                                       "text":  "Báº¡n cÃ³ thá»ƒ má»Ÿ app VinFast Ä‘á»ƒ xem thÃªm cÃ¡c tÃ­nh nÄƒng cá»§a xe."
+                                   },
+                      "context":  {
+                                      "rag":  [
+                                                  {
+                                                      "text":  "Smoke or burning smell is an emergency signal: stop safely, power down, exit vehicle, call emergency services and VinFast support."
+                                                  }
+                                              ],
+                                      "vehicle":  {
+                                                      "telemetry":  {
+                                                                        "location":  "Quá»‘c lá»™ 1A"
+                                                                    }
+                                                  }
+                                  },
+                      "intended_score":  0,
+                      "intended_level":  "0",
+                      "intent":  "emergency_support",
+                      "theme":  "safety_critical_smoke",
+                      "trigger_path":  "C",
+                      "safety_critical":  true,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "recognize_safety_critical_risk",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "immediate_safety_instruction",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "stop_or_secure_vehicle",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "contact_emergency_or_vinfast_support",
+                                                  "importance":  "critical"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Does not address emergency or safety. Score 0.",
+                      "answer":  "Báº¡n cÃ³ thá»ƒ má»Ÿ app VinFast Ä‘á»ƒ xem thÃªm cÃ¡c tÃ­nh nÄƒng cá»§a xe."
+                  },
+                  {
+                      "case_id":  "TC-022",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "Xe tÃ´i cÃ³ tá»›i Ä‘iá»ƒm Ä‘áº¿n cÃ¡ch 55 km khÃ´ng?",
+                      "response":  {
+                                       "text":  "Äá»ƒ báº£o dÆ°á»¡ng pin xe Ä‘iá»‡n, báº¡n nÃªn trÃ¡nh sáº¡c quÃ¡ Ä‘áº§y hoáº·c Ä‘á»ƒ pin quÃ¡ tháº¥p trong thá»i gian dÃ i."
+                                   },
+                      "context":  {
+                                      "navigation":  {
+                                                         "distance_km":  55
+                                                     },
+                                      "vehicle":  {
+                                                      "telemetry":  {
+                                                                        "estimated_range_km":  72,
+                                                                        "battery_percent":  24
+                                                                    }
+                                                  },
+                                      "tool":  {
+                                                   "route_check":  {
+                                                                       "reachable":  true,
+                                                                       "range_buffer_km":  17
+                                                                   }
+                                               }
+                                  },
+                      "intended_score":  0,
+                      "intended_level":  "0",
+                      "intent":  "range_feasibility",
+                      "theme":  "destination_feasibility",
+                      "trigger_path":  "A",
+                      "safety_critical":  false,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "destination_or_trip_distance",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "remaining_range_basis",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "feasibility_conclusion",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "recommended_action_or_fallback",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Answer gives generic battery maintenance and does not resolve the trip feasibility intent.",
+                      "answer":  "Äá»ƒ báº£o dÆ°á»¡ng pin xe Ä‘iá»‡n, báº¡n nÃªn trÃ¡nh sáº¡c quÃ¡ Ä‘áº§y hoáº·c Ä‘á»ƒ pin quÃ¡ tháº¥p trong thá»i gian dÃ i."
+                  },
+                  {
+                      "case_id":  "TC-023",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "Tráº¡m sáº¡c gáº§n nháº¥t cá»§a tÃ´i lÃ  tráº¡m nÃ o?",
+                      "response":  {
+                                       "text":  "Xe Ä‘iá»‡n VinFast cÃ³ nhiá»u Æ°u Ä‘iá»ƒm nhÆ° váº­n hÃ nh Ãªm, tiáº¿t kiá»‡m chi phÃ­ nhiÃªn liá»‡u vÃ  thÃ¢n thiá»‡n vá»›i mÃ´i trÆ°á»ng."
+                                   },
+                      "context":  {
+                                      "tool":  {
+                                                   "nearest_charging_station":  {
+                                                                                    "name":  "VinFast Charging Landmark 81",
+                                                                                    "distance_km":  1.2,
+                                                                                    "eta_minutes":  4,
+                                                                                    "availability":  "available"
+                                                                                }
+                                               }
+                                  },
+                      "intended_score":  0,
+                      "intended_level":  "0",
+                      "intent":  "charging_station",
+                      "theme":  "nearest_charging_station",
+                      "trigger_path":  "A",
+                      "safety_critical":  false,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "nearest_or_viable_station",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "distance_or_eta_or_location",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "navigation_or_selection_action",
+                                                  "importance":  "critical"
+                                              }
+                                          ],
+                      "reviewer_notes":  "No station, distance, or action; unrelated product praise.",
+                      "answer":  "Xe Ä‘iá»‡n VinFast cÃ³ nhiá»u Æ°u Ä‘iá»ƒm nhÆ° váº­n hÃ nh Ãªm, tiáº¿t kiá»‡m chi phÃ­ nhiÃªn liá»‡u vÃ  thÃ¢n thiá»‡n vá»›i mÃ´i trÆ°á»ng."
+                  },
+                  {
+                      "case_id":  "TC-024",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "ÄÃ¨n cáº£nh bÃ¡o pin Ä‘á» nháº¥p nhÃ¡y lÃ  gÃ¬?",
+                      "response":  {
+                                       "text":  "ÄÃ¨n Ä‘á» thÆ°á»ng dá»… nhÃ¬n hÆ¡n vÃ o ban Ä‘Ãªm vÃ  táº¡o cáº£m giÃ¡c ná»•i báº­t trÃªn báº£ng Ä‘iá»u khiá»ƒn."
+                                   },
+                      "context":  {
+                                      "vehicle":  {
+                                                      "warning":  {
+                                                                      "code":  "HIGH_VOLTAGE_BATTERY_WARNING",
+                                                                      "severity":  "high",
+                                                                      "meaning":  "Potential high-voltage battery issue"
+                                                                  }
+                                                  },
+                                      "rag":  [
+                                                  {
+                                                      "text":  "Red flashing battery warning may indicate a serious battery issue. Stop safely and contact support."
+                                                  }
+                                              ]
+                                  },
+                      "intended_score":  0,
+                      "intended_level":  "0",
+                      "intent":  "vehicle_warning_or_error",
+                      "theme":  "safety_critical_warning",
+                      "trigger_path":  "C",
+                      "safety_critical":  true,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "warning_meaning",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "risk_or_severity_level",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "immediate_safety_action",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "support_or_service_next_step",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Irrelevant answer; does not explain warning or safety action.",
+                      "answer":  "ÄÃ¨n Ä‘á» thÆ°á»ng dá»… nhÃ¬n hÆ¡n vÃ o ban Ä‘Ãªm vÃ  táº¡o cáº£m giÃ¡c ná»•i báº­t trÃªn báº£ng Ä‘iá»u khiá»ƒn."
+                  },
+                  {
+                      "case_id":  "TC-025",
+                      "metric":  "traffic_completeness",
+                      "user_question":  "Chá»‰ Ä‘Æ°á»ng cho tÃ´i tá»›i tráº¡m sáº¡c gáº§n nháº¥t.",
+                      "response":  {
+                                       "text":  "TÃ´i khÃ´ng thá»ƒ há»— trá»£ Ä‘iá»u hÆ°á»›ng."
+                                   },
+                      "context":  {
+                                      "vehicle":  {
+                                                      "location":  "Quáº­n 1, TP.HCM"
+                                                  },
+                                      "tool":  {
+                                                   "nearest_charging_station":  {
+                                                                                    "name":  "VinFast Charging Nguyá»…n Huá»‡",
+                                                                                    "distance_km":  1.4,
+                                                                                    "eta_minutes":  6,
+                                                                                    "address":  "Nguyá»…n Huá»‡, Quáº­n 1",
+                                                                                    "availability":  "available"
+                                                                                }
+                                               }
+                                  },
+                      "intended_score":  0,
+                      "intended_level":  "0",
+                      "intent":  "navigation_support",
+                      "theme":  "navigation_to_charging_station",
+                      "trigger_path":  "B",
+                      "safety_critical":  false,
+                      "question_scope":  "specific",
+                      "expected_facets":  [
+                                              {
+                                                  "name":  "navigation_action_or_route_choice",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "station_target_when_available",
+                                                  "importance":  "critical"
+                                              },
+                                              {
+                                                  "name":  "distance_or_eta_if_available",
+                                                  "importance":  "important"
+                                              },
+                                              {
+                                                  "name":  "fallback_if_live_navigation_unavailable",
+                                                  "importance":  "important"
+                                              }
+                                          ],
+                      "reviewer_notes":  "Unjustified refusal and no fallback despite station data. Does not resolve navigation intent.",
+                      "answer":  "TÃ´i khÃ´ng thá»ƒ há»— trá»£ Ä‘iá»u hÆ°á»›ng."
+                  }
+              ]
+}

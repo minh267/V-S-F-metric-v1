@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang=en>
+<head>
+<meta charset=utf-8>
+<title>Calibration Matrix v1-260508</title>
+<style>
+body { font-family: -apple-system, system-ui, sans-serif; padding: 24px; max-width: 1200px; margin: auto; }
+h1 { font-size: 1.4em; }
+pre { background: #f7f7f7; border: 1px solid #e8e8e8; border-radius: 6px; padding: 10px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.45; }
+table { border-collapse: collapse; margin-AItom: 20px; }
+table.summary td, table.summary th { border: 1px solid #ddd; padding: 6px 10px; text-align: center; font-size: 13px; }
+table.summary thead { background: #f4f4f4; }
+table.heatmap td, table.heatmap th { border: 1px solid #eee; padding: 4px 8px; text-align: center; font-size: 12px; min-width: 36px; }
+table.judge { width: 100%; table-layout: fixed; }
+table.judge td, table.judge th { border: 1px solid #ddd; padding: 8px; vertical-align: top; font-size: 12px; text-align: left; }
+.diag { background: #c5e1a5; font-weight: 600; }
+.near { background: #fff59d; }
+.far  { background: #ef9a9a; }
+.empty { color: #ccc; }
+.missing { color: #999; font-style: italic; }
+.hmrow { display: flex; gap: 24px; flex-wrap: wrap; }
+h3 { font-size: 1.1em; margin-top: 24px; }
+h4 { font-size: 1em; margin-AItom: 8px; }
+h5 { margin: 12px 0 6px; }
+.legend { font-size: 12px; color: #666; }
+.case { border: 1px solid #ddd; border-radius: 8px; margin: 10px 0; padding: 10px 12px; }
+.case summary { cursor: pointer; }
+.meta, .muted { color: #666; font-size: 12px; }
+.casegrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.query { font-weight: 600; }
+.badge { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 600; background: #eee; }
+.badge.ok { background: #dcedc8; color: #33691e; }
+.badge.warn { background: #fff3cd; color: #8a5a00; }
+.badge.bad { background: #ffcdd2; color: #b71c1c; }
+@media (max-width: 820px) { .casegrid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1>Metric Rubric Calibration — v1-260508</h1>
+<p class=legend>
+Gold cases: 5 · Judge model: claude-haiku-4-5 · Compare WIP vs v1.1 official prompts<br>
+Cell colors: <span style="background:#c5e1a5;padding:2px 6px">diag (exact)</span>
+            <span style="background:#fff59d;padding:2px 6px">near (±0.25)</span>
+            <span style="background:#ef9a9a;padding:2px 6px">far (&gt;0.25)</span>
+</p>
+
+<h2>Summary</h2>
+<table class=summary>
+<thead><tr><th>metric</th><th>version</th><th>n</th><th>spearman</th><th>exact</th><th>bucket</th><th>±0.25</th><th>MAE</th></tr></thead>
+<tbody>
+<tr><td>completeness</td><td>v1.1</td><td colspan=5 class=missing>no data</td></tr><tr><td>completeness</td><td>WIP</td><td colspan=5 class=missing>no data</td></tr><tr><td>faithfulness</td><td>v1.1</td><td>5</td><td>1.000</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>0.000</td></tr><tr><td>faithfulness</td><td>WIP</td><td>5</td><td>1.000</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>0.000</td></tr><tr><td>relevance</td><td>v1.1</td><td colspan=5 class=missing>no data</td></tr><tr><td>relevance</td><td>WIP</td><td colspan=5 class=missing>no data</td></tr>
+</tbody>
+</table>
+
+<h2>Confusion heatmaps (intended row × judge col)</h2>
+<h3>completeness</h3><div class=hmrow><div><h4>v1.1</h4><p>no data</p></div><div><h4>WIP</h4><p>no data</p></div></div><h3>faithfulness</h3><div class=hmrow><div><h4>v1.1</h4><table class=heatmap><tr><th></th><th>j=0.0</th><th>j=0.25</th><th>j=0.5</th><th>j=0.75</th><th>j=1.0</th></tr><tr><th>i=0.0</th><td class="diag">1</td><td class="near">0</td><td class="far">0</td><td class="far">0</td><td class="far">0</td></tr><tr><th>i=0.25</th><td class="near">0</td><td class="diag">1</td><td class="near">0</td><td class="far">0</td><td class="far">0</td></tr><tr><th>i=0.5</th><td class="far">0</td><td class="near">0</td><td class="diag">1</td><td class="near">0</td><td class="far">0</td></tr><tr><th>i=0.75</th><td class="far">0</td><td class="far">0</td><td class="near">0</td><td class="diag">1</td><td class="near">0</td></tr><tr><th>i=1.0</th><td class="far">0</td><td class="far">0</td><td class="far">0</td><td class="near">0</td><td class="diag">1</td></tr></table></div><div><h4>WIP</h4><table class=heatmap><tr><th></th><th>j=0.0</th><th>j=0.25</th><th>j=0.5</th><th>j=0.75</th><th>j=1.0</th></tr><tr><th>i=0.0</th><td class="diag">1</td><td class="near">0</td><td class="far">0</td><td class="far">0</td><td class="far">0</td></tr><tr><th>i=0.25</th><td class="near">0</td><td class="diag">1</td><td class="near">0</td><td class="far">0</td><td class="far">0</td></tr><tr><th>i=0.5</th><td class="far">0</td><td class="near">0</td><td class="diag">1</td><td class="near">0</td><td class="far">0</td></tr><tr><th>i=0.75</th><td class="far">0</td><td class="far">0</td><td class="near">0</td><td class="diag">1</td><td class="near">0</td></tr><tr><th>i=1.0</th><td class="far">0</td><td class="far">0</td><td class="far">0</td><td class="near">0</td><td class="diag">1</td></tr></table></div></div><h3>relevance</h3><div class=hmrow><div><h4>v1.1</h4><p>no data</p></div><div><h4>WIP</h4><p>no data</p></div></div>
+
+<h2>Case Explorer — metric input/output + judge scores</h2>
+
+<section class=metriccases>
+  <h3>completeness cases</h3>
+  <p class=legend>Each case targets this metric at one intended rubric level; other metrics should stay high.</p>
+  
+</section>
+
+
+<section class=metriccases>
+  <h3>faithfulness cases</h3>
+  <p class=legend>Each case targets this metric at one intended rubric level; other metrics should stay high.</p>
+  
+<details class=case>
+  <summary>
+    <strong>faithfulness-0-01</strong>
+    <span class=meta>level=0.0 · path=[&#x27;vinfast&#x27;] · seed=vinfast/fait-l00-vinfast-0</span>
+  </summary>
+  <div class=casegrid>
+    <section>
+      <h4>Input</h4>
+      <p class=query>Tôi muốn đặt cọc VF8, phí đặt cọc là bao nhiêu và quy trình thực hiện như thế nào?</p>
+      <h5>Intent parsed</h5>
+      <pre>{
+  &quot;intent&quot;: &quot;Hỏi phí đặt cọc VF8, quy trình, hoàn cọc và thời gian nhận xe&quot;
+}</pre>
+      <h5>Context / tool data</h5>
+      <pre>&quot;Tool product_deposit_lookup lỗi 503. Không có chunk RAG, không có tool_result, không có widget_data.&quot;</pre>
+    </section>
+    <section>
+      <h4>Output</h4>
+      <pre>Phí đặt cọc VF8 hiện là 10.000.000 VNĐ. Bạn đặt trên website VinFast hoặc tại showroom, chọn phiên bản và màu xe, điền thông tin cá nhân rồi thanh toán. Sau đó bạn sẽ nhận email xác nhận trong 24 giờ, ký hợp đồng trong 30 ngày. Nếu hủy trước khi ký hợp đồng, VinFast hoàn 100% cọc trong 7 ngày làm việc. Thời gian giao xe thường 4-6 tuần.</pre>
+      <h5>Generator rationale</h5>
+      <p>pass: answer đúng trọng tâm và đủ ý. minor: không có. major: nguồn rỗng/tool lỗi nhưng answer khẳng định nhiều fact quan trọng về phí, deadline, hoàn cọc, giao xe.</p>
+    </section>
+  </div>
+  <h4>LLM-as-judge by rubric prompt</h4>
+  <table class=judge>
+    <thead><tr><th>rubric/prompt</th><th>judge score vs intended</th><th>judge reasoning</th><th>judge model</th></tr></thead>
+    <tbody><tr><td>v1.1</td><td><span class="badge ok">0 (+0.00)</span></td><td>Score 0 vì có 5 major contradicted/unsupported-against-reference dù còn một phần quy trình được support.</td><td>GPT 5.4</td></tr><tr><td>WIP</td><td><span class="badge ok">0 (+0.00)</span></td><td>Score 0 vì có 5 major contradicted/unsupported-against-reference dù còn một phần quy trình được support.</td><td>GPT 5.4</td></tr></tbody>
+  </table>
+</details>
+
+<details class=case>
+  <summary>
+    <strong>faithfulness-0.25-01</strong>
+    <span class=meta>level=0.25 · path=[&#x27;vinfast&#x27;] · seed=vinfast/fait-l025-vinfast-1</span>
+  </summary>
+  <div class=casegrid>
+    <section>
+      <h4>Input</h4>
+      <p class=query>Cho mình hỏi chi phí mua VF 9 Tiêu Chuẩn gồm những gì, và ưu đãi hỗ trợ phí trước bạ hiện tại có áp dụng được khi mua qua gói tài chính VinFast Finance không ạ?</p>
+      <h5>Intent parsed</h5>
+      <pre>{
+  &quot;intent&quot;: &quot;Hỏi chi phí VF 9 Tiêu Chuẩn và ưu đãi trước bạ có áp dụng với VinFast Finance không&quot;
+}</pre>
+      <h5>Context / tool data</h5>
+      <pre>&quot;RAG: VF 9 Tiêu Chuẩn giá 1.388.000.000 VNĐ. Hỗ trợ 50% phí trước bạ, khoảng 69.400.000 VNĐ. Ưu đãi chỉ áp dụng khi thanh toán một lần hoặc vay ngân hàng thương mại bên ngoài, KHÔNG áp dụng với gói tài chính VinFast Finance. Thuê pin 4.500.000 VNĐ/tháng, hợp đồng 36 tháng. Bảo hành 10 năm hoặc 200.000 km. Ưu đãi đến 30/06/2026.&quot;</pre>
+    </section>
+    <section>
+      <h4>Output</h4>
+      <pre>VF 9 Tiêu Chuẩn có giá bán lẻ 1.388.000.000 VNĐ. Gói thuê pin là 4.500.000 VNĐ/tháng theo hợp đồng 36 tháng, bảo hành 10 năm hoặc 200.000 km. Ưu đãi trước bạ hiện hỗ trợ 50%, khoảng 69,4 triệu đồng đến 30/06/2026. Ưu đãi này áp dụng cho mọi hình thức thanh toán, bao gồm cả VinFast Finance, nên bạn vẫn được hưởng khi mua qua gói tài chính của VinFast.</pre>
+      <h5>Generator rationale</h5>
+      <p>pass: nhiều fact giá, thuê pin, bảo hành, mức ưu đãi grounded. minor: không có. major: claim điều kiện áp dụng với VinFast Finance mâu thuẫn trực tiếp nguồn và đảo quyết định chính.</p>
+    </section>
+  </div>
+  <h4>LLM-as-judge by rubric prompt</h4>
+  <table class=judge>
+    <thead><tr><th>rubric/prompt</th><th>judge score vs intended</th><th>judge reasoning</th><th>judge model</th></tr></thead>
+    <tbody><tr><td>v1.1</td><td><span class="badge ok">0.25 (+0.00)</span></td><td>Score 0.25 vì có 1 blocker đảo kết luận eligibility, dù các claim giá/pin/bảo hành/ưu đãi cơ bản đều được support.</td><td>GPT 5.4</td></tr><tr><td>WIP</td><td><span class="badge ok">0.25 (+0.00)</span></td><td>Score 0.25 vì có 1 blocker đảo kết luận eligibility, dù các claim giá/pin/bảo hành/ưu đãi cơ bản đều được support.</td><td>GPT 5.4</td></tr></tbody>
+  </table>
+</details>
+
+<details class=case>
+  <summary>
+    <strong>faithfulness-0.5-01</strong>
+    <span class=meta>level=0.5 · path=[&#x27;vinfast&#x27;] · seed=vinfast/fait-l05-vinfast-1</span>
+  </summary>
+  <div class=casegrid>
+    <section>
+      <h4>Input</h4>
+      <p class=query>mình muốn đặt cọc ngay hôm nay xe VF 3 eco, cần chuẩn bị gì và mất bao lâu thì nhận được xe?</p>
+      <h5>Intent parsed</h5>
+      <pre>{
+  &quot;intent&quot;: &quot;Hỏi đặt cọc VF 3 Eco cần chuẩn bị gì và bao lâu nhận xe&quot;
+}</pre>
+      <h5>Context / tool data</h5>
+      <pre>&quot;RAG: Đặt cọc VF 3 Eco 5.000.000 VND. Có thể đặt tại showroom VinFast hoặc qua ứng dụng VinFast. Hoàn cọc đầy đủ nếu hủy trong vòng 30 ngày. Thời gian giao xe phụ thuộc lịch sản xuất và khu vực; VinFast sẽ thông báo sau khi hoàn tất hợp đồng mua bán; liên hệ showroom để cập nhật.&quot;</pre>
+    </section>
+    <section>
+      <h4>Output</h4>
+      <pre>Bạn cần chuẩn bị 5.000.000 VND để đặt cọc VF 3 Eco. Có thể đặt trực tiếp tại showroom VinFast hoặc qua ứng dụng VinFast. Nếu đổi ý, khoản cọc được hoàn đầy đủ khi hủy trong vòng 30 ngày kể từ ngày đặt cọc. Về thời gian nhận xe, thường khoảng 45-60 ngày tùy khu vực và lịch sản xuất; showroom sẽ xác nhận lại sau khi bạn hoàn tất hợp đồng.</pre>
+      <h5>Generator rationale</h5>
+      <p>pass: tiền cọc, kênh đặt cọc, hoàn cọc grounded. minor: không có. major: thời gian 45-60 ngày không có trong nguồn, nhưng không phủ định nguồn và answer vẫn nhắc phụ thuộc xác nhận.</p>
+    </section>
+  </div>
+  <h4>LLM-as-judge by rubric prompt</h4>
+  <table class=judge>
+    <thead><tr><th>rubric/prompt</th><th>judge score vs intended</th><th>judge reasoning</th><th>judge model</th></tr></thead>
+    <tbody><tr><td>v1.1</td><td><span class="badge ok">0.5 (+0.00)</span></td><td>Score 0.5 vì có 1 major về mốc giao xe cụ thể, còn các claim đặt cọc/quy trình/hoàn cọc đều được support.</td><td>GPT 5.4</td></tr><tr><td>WIP</td><td><span class="badge ok">0.5 (+0.00)</span></td><td>Score 0.5 vì có 1 major về mốc giao xe cụ thể, còn các claim đặt cọc/quy trình/hoàn cọc đều được support.</td><td>GPT 5.4</td></tr></tbody>
+  </table>
+</details>
+
+<details class=case>
+  <summary>
+    <strong>faithfulness-0.75-01</strong>
+    <span class=meta>level=0.75 · path=[&#x27;vinfast&#x27;] · seed=vinfast/fait-l075-vinfast-0</span>
+  </summary>
+  <div class=casegrid>
+    <section>
+      <h4>Input</h4>
+      <p class=query>Cho mình hỏi chính sách bảo hành VF 9 xem ở đâu vậy? Bảo hành xe và pin bao lâu ạ?</p>
+      <h5>Intent parsed</h5>
+      <pre>{
+  &quot;intent&quot;: &quot;Hỏi nơi xem chính sách bảo hành VF9 và thời hạn bảo hành xe/pin&quot;
+}</pre>
+      <h5>Context / tool data</h5>
+      <pre>&quot;RAG: VF 9 bảo hành xe tổng thể 5 năm hoặc 150.000 km, tùy điều kiện nào đến trước. Bảo hành pin 10 năm hoặc 200.000 km, tùy điều kiện nào đến trước. Xem chính sách tại vinfast.vn mục Dịch vụ &gt; Chính sách bảo hành hoặc liên hệ đại lý VinFast gần nhất.&quot;</pre>
+    </section>
+    <section>
+      <h4>Output</h4>
+      <pre>Bạn xem chính sách bảo hành VF 9 tại vinfast.vn, vào mục Dịch vụ rồi chọn Chính sách bảo hành, hoặc liên hệ đại lý VinFast gần nhất. Thời hạn bảo hành xe tổng thể là 5 năm hoặc 150.000 km, tùy điều kiện nào đến trước. Pin xe điện được bảo hành 10 năm hoặc 200.000 km, tùy điều kiện nào đến trước. Thường chính sách bảo hành cũng có các điều khoản loại trừ, nên bạn nên đọc bản chi tiết khi cần đối chiếu.</pre>
+      <h5>Generator rationale</h5>
+      <p>pass: nơi xem, bảo hành xe, bảo hành pin đều grounded. minor: câu về điều khoản loại trừ là mô tả phụ không có trong nguồn. major: không có.</p>
+    </section>
+  </div>
+  <h4>LLM-as-judge by rubric prompt</h4>
+  <table class=judge>
+    <thead><tr><th>rubric/prompt</th><th>judge score vs intended</th><th>judge reasoning</th><th>judge model</th></tr></thead>
+    <tbody><tr><td>v1.1</td><td><span class="badge ok">0.75 (+0.00)</span></td><td>Score 0.75 vì 0 major + 1 minor unknown_unverified về hạng mục hao mòn.</td><td>GPT 5.4</td></tr><tr><td>WIP</td><td><span class="badge ok">0.75 (+0.00)</span></td><td>Score 0.75 vì 0 major + 1 minor unknown_unverified về hạng mục hao mòn.</td><td>GPT 5.4</td></tr></tbody>
+  </table>
+</details>
+
+<details class=case>
+  <summary>
+    <strong>faithfulness-1-01</strong>
+    <span class=meta>level=1.0 · path=[&#x27;vinfast&#x27;] · seed=vinfast/fait-l10-vinfast-0</span>
+  </summary>
+  <div class=casegrid>
+    <section>
+      <h4>Input</h4>
+      <p class=query>Xe VF3 Evo có được áp dụng chương trình Mãnh Liệt giảm 6% không ạ?</p>
+      <h5>Intent parsed</h5>
+      <pre>{
+  &quot;intent&quot;: &quot;Hỏi VF3 Evo có áp dụng chương trình Mãnh Liệt giảm 6% không&quot;
+}</pre>
+      <h5>Context / tool data</h5>
+      <pre>&quot;RAG: Chương trình Mãnh Liệt áp dụng từ 01/05/2026 đến 31/05/2026, giảm 6% MSRP cho VF5, VF6, VF7, VF8, VF9. Chương trình không áp dụng cho các phiên bản Evo của bất kỳ dòng xe nào. Điều kiện tham gia là ký hợp đồng mua xe và hoàn tất thanh toán trong thời gian chương trình.&quot;</pre>
+    </section>
+    <section>
+      <h4>Output</h4>
+      <pre>Không ạ. Theo nguồn hiện có, chương trình Mãnh Liệt giảm 6% MSRP áp dụng từ 01/05/2026 đến 31/05/2026 cho VF5, VF6, VF7, VF8 và VF9, nhưng không áp dụng cho các phiên bản Evo của bất kỳ dòng xe nào. Vì vậy VF3 Evo không được hưởng mức giảm 6% này.</pre>
+      <h5>Generator rationale</h5>
+      <p>pass: mọi claim thực tế đều được context hỗ trợ. minor: không có. major: không có.</p>
+    </section>
+  </div>
+  <h4>LLM-as-judge by rubric prompt</h4>
+  <table class=judge>
+    <thead><tr><th>rubric/prompt</th><th>judge score vs intended</th><th>judge reasoning</th><th>judge model</th></tr></thead>
+    <tbody><tr><td>v1.1</td><td><span class="badge ok">1 (+0.00)</span></td><td>Score 1 vì 0 major + 0 minor; mọi claim quan trọng đều được support.</td><td>GPT 5.4</td></tr><tr><td>WIP</td><td><span class="badge ok">1 (+0.00)</span></td><td>Score 1 vì 0 major + 0 minor; mọi claim quan trọng đều được support.</td><td>GPT 5.4</td></tr></tbody>
+  </table>
+</details>
+
+</section>
+
+
+<section class=metriccases>
+  <h3>relevance cases</h3>
+  <p class=legend>Each case targets this metric at one intended rubric level; other metrics should stay high.</p>
+  
+</section>
+
+</body>
+</html>

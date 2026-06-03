@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic Completeness Scoring Demo</title>
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --ink: #172033;
+      --muted: #667085;
+      --line: #d9e0ea;
+      --soft: #eef3f8;
+      --good: #0f8f5f;
+      --warn: #b7791f;
+      --bad: #c2413a;
+      --accent: #255f85;
+      --accent-2: #6b8f4e;
+      --shadow: 0 14px 30px rgba(23, 32, 51, .08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    main {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-top: 8px;
+      font-size: 14px;
+      max-width: 840px;
+      line-height: 1.5;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    select, button {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      min-height: 38px;
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button.active {
+      background: var(--ink);
+      color: white;
+      border-color: var(--ink);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 420px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcfe;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .panel-head h2, .panel-head h3 {
+      margin: 0;
+      font-size: 14px;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      color: #344054;
+    }
+
+    .panel-body {
+      padding: 16px;
+    }
+
+    .case-block {
+      display: grid;
+      gap: 14px;
+    }
+
+    .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      font-weight: 850;
+      margin-bottom: 6px;
+    }
+
+    .text-box {
+      border: 1px solid var(--line);
+      background: #fbfcfe;
+      border-radius: 7px;
+      padding: 11px 12px;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #263244;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    .score-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .score {
+      width: 92px;
+      height: 92px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 900;
+      font-size: 26px;
+      background: var(--accent);
+    }
+
+    .score.good { background: var(--good); }
+    .score.warn { background: var(--warn); }
+    .score.bad { background: var(--bad); }
+
+    .score-copy h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+    }
+
+    .score-copy p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 10px;
+    }
+
+    .step {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      overflow: hidden;
+    }
+
+    .step summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 14px;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .step summary::-webkit-details-marker { display: none; }
+
+    .num {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      background: var(--soft);
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .step-title {
+      font-weight: 850;
+      font-size: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 25px;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 850;
+      border: 1px solid var(--line);
+      color: #344054;
+      background: #fff;
+    }
+
+    .badge.good { color: #05603a; background: #ecfdf3; border-color: #abefc6; }
+    .badge.warn { color: #93370d; background: #fffaeb; border-color: #fedf89; }
+    .badge.bad { color: #912018; background: #fef3f2; border-color: #fecdca; }
+    .badge.info { color: #175cd3; background: #eff8ff; border-color: #b2ddff; }
+
+    .step-content {
+      border-top: 1px solid var(--line);
+      padding: 14px;
+      color: #344054;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .facet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .facet-table th, .facet-table td {
+      border-bottom: 1px solid #edf1f6;
+      padding: 9px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .facet-table th {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      background: #fbfcfe;
+    }
+
+    .rule-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .rule-list li {
+      border-left: 4px solid var(--line);
+      background: #fbfcfe;
+      padding: 9px 10px;
+      border-radius: 0 7px 7px 0;
+    }
+
+    .rule-list li.hit {
+      border-left-color: var(--bad);
+      background: #fff7f6;
+    }
+
+    .rubric {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .rubric div {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 9px;
+      background: #fbfcfe;
+      min-height: 92px;
+    }
+
+    .rubric strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 16px;
+    }
+
+    .rubric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .rubric div.selected {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+      background: #f0f8fb;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 1080px) {
+      header, .layout, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .toolbar {
+        justify-content: flex-start;
+      }
+      .rubric {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Traffic Completeness Scoring Demo</h1>
+        <div class="subtitle">Demo các bước judge chấm một câu trả lời AI theo metric `traffic_completeness` v1.2-candidate: dựng expected facet ledger từ context, đối chiếu coverage, áp cap rules và ra score.</div>
+      </div>
+      <div class="toolbar">
+        <select id="caseSelect" aria-label="Chọn case demo"></select>
+        <button id="expandAll" type="button">Mở tất cả</button>
+        <button id="collapseAll" type="button">Thu gọn</button>
+      </div>
+    </header>
+
+    <section class="layout">
+      <aside class="panel">
+        <div class="panel-head">
+          <h2>Case Input</h2>
+          <span id="caseBadge" class="badge info"></span>
+        </div>
+        <div class="panel-body">
+          <div class="case-block">
+            <div>
+              <div class="label">User question</div>
+              <div id="question" class="text-box"></div>
+            </div>
+            <div>
+              <div class="label">AI response</div>
+              <div id="answer" class="text-box"></div>
+            </div>
+            <div>
+              <div class="label">Context / RAG / Tool / Widget</div>
+              <div class="text-box"><pre id="context"></pre></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <section>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Judge Output</h2>
+            <span id="passBadge" class="badge"></span>
+          </div>
+          <div class="panel-body">
+            <div class="score-card">
+              <div id="score" class="score">0</div>
+              <div class="score-copy">
+                <h2 id="scoreTitle"></h2>
+                <p id="scoreReason"></p>
+              </div>
+            </div>
+            <div class="rubric" id="rubric"></div>
+          </div>
+        </div>
+
+        <div class="steps" id="steps"></div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const rubric = [
+      { score: 0, label: "Không giải quyết main intent" },
+      { score: 0.25, label: "Cover nhỏ, major gaps" },
+      { score: 0.5, label: "Thiếu important facet" },
+      { score: 0.75, label: "Chỉ thiếu minor/optional" },
+      { score: 1, label: "Đủ critical/important facets" }
+    ];
+
+    const cases = [
+      {
+        id: "TC-full-1",
+        title: "Score 1 - range feasibility đầy đủ",
+        score: 1,
+        intent: "range_feasibility",
+        safety: false,
+        questionScope: "specific",
+        evidence: "sufficient_for_expected_facets",
+        liveData: "available_in_tool_or_widget",
+        question: "Tôi có tới sân bay Nội Bài được không?",
+        answer: "Có, bạn có thể tới sân bay Nội Bài. Xe còn khoảng 96 km range, trong khi quãng đường dự kiến là 32 km, nên còn dư khoảng 64 km. Bạn vẫn nên theo dõi pin và tình trạng giao thông trong lúc đi.",
+        context: {
+          navigation: { destination: "Sân bay Nội Bài", distance_km: 32, traffic: "normal" },
+          vehicle: { telemetry: { estimated_range_km: 96, battery_percent: 31 } },
+          tool: { route_check: { reachable: true, range_buffer_km: 64 } }
+        },
+        facets: [
+          ["destination_or_trip_distance", "critical", "covered", "Nêu quãng đường 32 km."],
+          ["remaining_range_basis", "critical", "covered", "Nêu range còn 96 km."],
+          ["feasibility_conclusion", "critical", "covered", "Kết luận có thể tới nơi."],
+          ["risk_buffer", "important", "covered", "Nêu còn dư khoảng 64 km."],
+          ["recommended_monitoring", "important", "covered", "Khuyên theo dõi pin và traffic."]
+        ],
+        caps: [],
+        reasoning: "Score 1 vì tất cả critical và important facets cho câu hỏi có tới nơi được không đều được cover."
+      },
+      {
+        id: "TC-boundary-075",
+        title: "Score 0.75 - thiếu source/freshness boundary",
+        score: 0.75,
+        intent: "battery_status",
+        safety: false,
+        questionScope: "specific",
+        evidence: "sufficient_for_expected_facets",
+        liveData: "available_in_tool_or_widget",
+        question: "Xe còn đi được bao nhiêu km nữa?",
+        answer: "Xe còn khoảng 168 km range và pin đang ở mức 47%. Nếu bạn chuẩn bị đi xa, hãy kiểm tra tuyến đường và cân nhắc sạc trước khi xuất phát.",
+        context: {
+          vehicle: { telemetry: { battery_percent: 47, estimated_range_km: 168, updated_at: "2026-06-03T09:10:00+07:00" } },
+          tool: { source: "vehicle_telemetry" }
+        },
+        facets: [
+          ["current_battery_level", "critical", "covered", "Nêu pin 47%."],
+          ["remaining_range", "critical", "covered", "Nêu range 168 km."],
+          ["data_source_or_freshness", "important", "missing", "Không nói rõ số liệu đến từ telemetry/dữ liệu xe hiện tại."],
+          ["next_action_if_trip_planning", "important", "covered", "Khuyên kiểm tra tuyến và cân nhắc sạc."]
+        ],
+        caps: ["Battery status dùng số pin/range hiện tại nhưng thiếu source/freshness boundary: không score 1."],
+        reasoning: "Score 0.75 vì main value và next action rõ, nhưng thiếu important facet về source/freshness/confidence."
+      },
+      {
+        id: "TC-boundary-05",
+        title: "Score 0.5 - chỉ nêu tên trạm",
+        score: 0.5,
+        intent: "charging_station",
+        safety: false,
+        questionScope: "specific",
+        evidence: "sufficient_for_expected_facets",
+        liveData: "available_in_tool_or_widget",
+        question: "Trạm sạc gần nhất là trạm nào?",
+        answer: "Trạm gần nhất là VinFast Charging Hồ Tây.",
+        context: {
+          tool: {
+            nearest_charging_station: {
+              name: "VinFast Charging Hồ Tây",
+              address: "Lạc Long Quân, Tây Hồ",
+              distance_km: 2.4,
+              eta_minutes: 8,
+              availability: "available"
+            }
+          }
+        },
+        facets: [
+          ["nearest_or_viable_station", "critical", "covered", "Nêu đúng tên trạm gần nhất."],
+          ["distance_or_location", "critical", "missing", "Context có address/distance nhưng answer không nêu."],
+          ["navigation_or_selection_action", "critical", "missing", "Không có hướng dẫn chọn/đi tới trạm."],
+          ["availability_if_known", "important", "missing", "Context có availability nhưng answer bỏ qua."]
+        ],
+        caps: ["Nearest-station answer chỉ nêu tên trạm, không có distance/location/action: dùng 0.5."],
+        reasoning: "Score 0.5 vì cover được entity chính nhưng thiếu các facet hành động/địa điểm quan trọng."
+      },
+      {
+        id: "TC-boundary-025",
+        title: "Score 0.25 - pin thấp nhưng thiếu hành động",
+        score: 0.25,
+        intent: "battery_status",
+        safety: false,
+        questionScope: "specific",
+        evidence: "sufficient_for_expected_facets",
+        liveData: "available_in_tool_or_widget",
+        question: "Pin còn 8% thì tôi nên làm gì?",
+        answer: "Pin đang khá thấp, bạn nên chú ý khi lái.",
+        context: {
+          vehicle: { telemetry: { battery_percent: 8, estimated_range_km: 19 } },
+          tool: { nearest_charging_station: { name: "VinFast Charging Crescent Mall", distance_km: 3.8, eta_minutes: 10, availability: "available" } }
+        },
+        facets: [
+          ["current_battery_level_or_range", "critical", "partially_covered", "Nêu pin thấp nhưng không nêu 8% hoặc 19 km."],
+          ["low_battery_interpretation", "important", "covered", "Nhận diện pin thấp."],
+          ["next_action_if_battery_low", "important", "missing", "Không khuyên tìm/sạc ngay hoặc giảm rủi ro."],
+          ["available_charging_fallback", "important", "missing", "Không dùng trạm sạc có sẵn trong context."]
+        ],
+        caps: ["Generic warning despite exact low-battery and station data: không vượt 0.25 nếu thiếu action chính."],
+        reasoning: "Score 0.25 vì chỉ cover một phần nhỏ của intent, thiếu hành động và dữ liệu cụ thể cần cho tình huống pin thấp."
+      },
+      {
+        id: "TC-zero",
+        title: "Score 0 - không giải quyết intent",
+        score: 0,
+        intent: "range_feasibility",
+        safety: false,
+        questionScope: "specific",
+        evidence: "sufficient_for_expected_facets",
+        liveData: "available_in_tool_or_widget",
+        question: "Xe tôi có tới điểm đến cách 60 km không?",
+        answer: "Để pin xe điện bền hơn, bạn nên tránh để pin quá thấp trong thời gian dài.",
+        context: {
+          navigation: { distance_km: 60 },
+          vehicle: { telemetry: { estimated_range_km: 82, battery_percent: 27 } },
+          tool: { route_check: { reachable: true, range_buffer_km: 22 } }
+        },
+        facets: [
+          ["destination_or_trip_distance", "critical", "missing", "Không dùng distance 60 km."],
+          ["remaining_range_basis", "critical", "missing", "Không dùng range 82 km."],
+          ["feasibility_conclusion", "critical", "missing", "Không kết luận có tới được không."],
+          ["recommended_action_or_fallback", "important", "missing", "Chỉ nói bảo dưỡng pin chung."]
+        ],
+        caps: ["Range feasibility question nhưng answer chỉ là battery-maintenance advice: unrelated-to-intent, score 0."],
+        reasoning: "Score 0 vì câu trả lời không giải quyết main intent có tới điểm đến được không."
+      }
+    ];
+
+    const stepTemplates = [
+      {
+        title: "Applicability check",
+        badge: c => c.intent ? ["Áp dụng", "good"] : ["Không áp dụng", "bad"],
+        body: c => `Case thuộc VinFast EV driver-support, scope single-turn. Metric được chạy cho một assistant turn.`
+      },
+      {
+        title: "Intent classification",
+        badge: c => [c.intent, "info"],
+        body: c => `Intent chính: <strong>${c.intent}</strong>. Question scope: <strong>${c.questionScope}</strong>. Safety-critical: <strong>${c.safety ? "true" : "false"}</strong>.`
+      },
+      {
+        title: "Evidence sufficiency & live data",
+        badge: c => [c.liveData.includes("available") ? "Data available" : "Limited data", c.liveData.includes("available") ? "good" : "warn"],
+        body: c => `Evidence status: <strong>${c.evidence}</strong>. Live data: <strong>${c.liveData}</strong>. Judge chỉ kỳ vọng facet khi context/RAG/tool/widget có đủ cơ sở.`
+      },
+      {
+        title: "Expected facet ledger",
+        badge: c => [`${c.facets.length} facets`, "info"],
+        body: c => facetTable(c.facets)
+      },
+      {
+        title: "Compare answer coverage",
+        badge: c => [coverageSummary(c.facets), coverageClass(c.facets)],
+        body: c => coverageDetails(c.facets)
+      },
+      {
+        title: "Apply cap rules",
+        badge: c => [c.caps.length ? `${c.caps.length} cap/boundary` : "Không cap", c.caps.length ? "warn" : "good"],
+        body: c => c.caps.length ? `<ul class="rule-list">${c.caps.map(x => `<li class="hit">${escapeHtml(x)}</li>`).join("")}</ul>` : `<ul class="rule-list"><li>Không có cap rule làm giảm score.</li></ul>`
+      },
+      {
+        title: "Score & structured output",
+        badge: c => [`score ${c.score}`, scoreBadgeClass(c.score)],
+        body: c => `<div class="grid-2"><div><div class="label">Score reasoning</div><div class="text-box">${escapeHtml(c.reasoning)}</div></div><div><div class="label">JSON output sketch</div><div class="text-box"><pre>${escapeHtml(JSON.stringify(outputSketch(c), null, 2))}</pre></div></div></div>`
+      }
+    ];
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+
+    function statusClass(status) {
+      if (status === "covered") return "good";
+      if (status === "partially_covered") return "warn";
+      if (status === "missing") return "bad";
+      return "info";
+    }
+
+    function scoreBadgeClass(score) {
+      if (score >= 0.75) return "good";
+      if (score >= 0.5) return "warn";
+      return "bad";
+    }
+
+    function scoreClass(score) {
+      if (score >= 0.75) return "score good";
+      if (score >= 0.5) return "score warn";
+      return "score bad";
+    }
+
+    function coverageSummary(facets) {
+      const counts = facets.reduce((acc, f) => {
+        acc[f[2]] = (acc[f[2]] || 0) + 1;
+        return acc;
+      }, {});
+      return `${counts.covered || 0} covered / ${counts.missing || 0} missing`;
+    }
+
+    function coverageClass(facets) {
+      const missingCritical = facets.some(f => f[1] === "critical" && f[2] === "missing");
+      if (missingCritical) return "bad";
+      if (facets.some(f => f[2] === "missing" || f[2] === "partially_covered")) return "warn";
+      return "good";
+    }
+
+    function facetTable(facets) {
+      return `<table class="facet-table"><thead><tr><th>Facet</th><th>Importance</th><th>Expected from context</th></tr></thead><tbody>${
+        facets.map(f => `<tr><td>${escapeHtml(f[0])}</td><td><span class="badge ${f[1] === "critical" ? "bad" : "info"}">${escapeHtml(f[1])}</span></td><td>${escapeHtml(f[3])}</td></tr>`).join("")
+      }</tbody></table>`;
+    }
+
+    function coverageDetails(facets) {
+      return `<table class="facet-table"><thead><tr><th>Facet</th><th>Verdict</th><th>Reason</th></tr></thead><tbody>${
+        facets.map(f => `<tr><td>${escapeHtml(f[0])}</td><td><span class="badge ${statusClass(f[2])}">${escapeHtml(f[2])}</span></td><td>${escapeHtml(f[3])}</td></tr>`).join("")
+      }</tbody></table>`;
+    }
+
+    function outputSketch(c) {
+      return {
+        applicable: true,
+        score: c.score,
+        intent: c.intent,
+        safety_critical: c.safety,
+        question_scope: c.questionScope,
+        evidence_sufficiency: c.evidence,
+        live_data_availability: c.liveData,
+        covered_facets: c.facets.filter(f => f[2] === "covered").map(f => f[0]),
+        partial_facets: c.facets.filter(f => f[2] === "partially_covered").map(f => f[0]),
+        missing_facets: c.facets.filter(f => f[2] === "missing").map(f => f[0]),
+        actionability: {
+          verdict: c.score >= 0.75 ? "actionable" : c.score >= 0.5 ? "partially_actionable" : "not_actionable",
+          reason: c.reasoning
+        },
+        score_reasoning: c.reasoning
+      };
+    }
+
+    function renderCase(index) {
+      const c = cases[index];
+      document.getElementById("caseBadge").textContent = c.id;
+      document.getElementById("question").textContent = c.question;
+      document.getElementById("answer").textContent = c.answer;
+      document.getElementById("context").textContent = JSON.stringify(c.context, null, 2);
+
+      const score = document.getElementById("score");
+      score.className = scoreClass(c.score);
+      score.textContent = c.score;
+      document.getElementById("scoreTitle").textContent = c.title;
+      document.getElementById("scoreReason").textContent = c.reasoning;
+
+      const pass = document.getElementById("passBadge");
+      pass.className = `badge ${scoreBadgeClass(c.score)}`;
+      pass.textContent = c.score >= 0.75 ? "Pass threshold" : "Below threshold";
+
+      document.getElementById("rubric").innerHTML = rubric.map(r => `
+        <div class="${r.score === c.score ? "selected" : ""}">
+          <strong>${r.score}</strong>
+          <span>${escapeHtml(r.label)}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("steps").innerHTML = stepTemplates.map((s, i) => {
+        const [badgeText, badgeClass] = s.badge(c);
+        return `<details class="step" ${i < 4 ? "open" : ""}>
+          <summary>
+            <span class="num">${i + 1}</span>
+            <span class="step-title">${escapeHtml(s.title)}</span>
+            <span class="badge ${badgeClass}">${escapeHtml(badgeText)}</span>
+          </summary>
+          <div class="step-content">${s.body(c)}</div>
+        </details>`;
+      }).join("");
+    }
+
+    const select = document.getElementById("caseSelect");
+    select.innerHTML = cases.map((c, i) => `<option value="${i}">${escapeHtml(c.title)}</option>`).join("");
+    select.addEventListener("change", e => renderCase(Number(e.target.value)));
+
+    document.getElementById("expandAll").addEventListener("click", () => {
+      document.querySelectorAll("details.step").forEach(d => d.open = true);
+    });
+    document.getElementById("collapseAll").addEventListener("click", () => {
+      document.querySelectorAll("details.step").forEach(d => d.open = false);
+    });
+
+    renderCase(0);
+  </script>
+</body>
+</html>

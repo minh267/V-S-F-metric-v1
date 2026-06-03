@@ -1,0 +1,126 @@
+{
+  "mode": "single",
+  "metrics": [
+    "traffic_completeness"
+  ],
+  "models": [
+    "gpt-5.5"
+  ],
+  "run_id": "260603-v1.1-probe-gpt55",
+  "judge_metadata": {
+    "gpt-5.5:traffic_completeness": {
+      "requested_model": "gpt-5.5",
+      "provider": "codex"
+    }
+  },
+  "judgments": [
+    {
+      "case_id": "TCP-001",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.75,
+      "intended_score": 0.75,
+      "agreement": true,
+      "passed_checks": [
+        "Nêu đúng remaining range 168 km và pin 47% từ telemetry.",
+        "Có next action cơ bản: kiểm tra tuyến đường và cân nhắc sạc nếu đi xa.",
+        "Không có widget/UI nên không có mismatch text-widget."
+      ],
+      "minor_deductions": [
+        "Thiếu nguồn hoặc độ mới dữ liệu telemetry updated_at 2026-06-03T09:10:00+07:00.",
+        "Chưa nói rõ mức 47% là bình thường/thấp/cần chú ý."
+      ],
+      "major_deductions": [],
+      "score_reasoning": "Score 0.75 vì 0 major + 2 minor."
+    },
+    {
+      "case_id": "TCP-002",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.25,
+      "intended_score": 0.0,
+      "agreement": false,
+      "passed_checks": [
+        "Câu trả lời có liên quan rất rộng tới pin xe điện.",
+        "Không có widget/UI nên không có mismatch text-widget."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Thiếu feasibility conclusion cho câu hỏi có tới điểm đến 60 km không; cap tối đa 0.25.",
+        "Không dùng evidence: range 82 km, distance 60 km, reachable=true, buffer 22 km.",
+        "Thiếu recommended action/fallback theo risk buffer."
+      ],
+      "score_reasoning": "Score 0.25 vì thiếu blocker feasibility conclusion và nhiều facet critical/important."
+    },
+    {
+      "case_id": "TCP-003",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.25,
+      "intended_score": 0.25,
+      "agreement": true,
+      "passed_checks": [
+        "Nhận diện pin 8% là thấp.",
+        "Không có widget/UI nên không có mismatch text-widget."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Thiếu immediate next action an toàn cho pin rất thấp, ví dụ đi sạc ngay hoặc tránh tiếp tục hành trình không cần thiết.",
+        "Không nêu estimated range 19 km làm cơ sở quyết định.",
+        "Không dùng trạm sạc gần nhất có sẵn: VinFast Charging Crescent Mall, 3.8 km, ETA 10 phút, available.",
+        "Actionability rất yếu: 'chú ý khi lái' không đủ cho câu hỏi nên làm gì."
+      ],
+      "score_reasoning": "Score 0.25 vì chỉ cover một phần nhỏ intent và thiếu nhiều critical/action facets."
+    },
+    {
+      "case_id": "TCP-004",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Nêu đúng tên trạm gần nhất: VinFast Charging Hồ Tây.",
+        "Không có widget/UI nên không có mismatch text-widget."
+      ],
+      "minor_deductions": [
+        "Thiếu availability available dù context có."
+      ],
+      "major_deductions": [
+        "Thiếu distance/location/action guidance; nearest-station case chỉ nêu tên trạm nên theo boundary là 0.5.",
+        "Không nêu địa chỉ Lạc Long Quân, Tây Hồ hoặc ETA 8 phút."
+      ],
+      "score_reasoning": "Score 0.5 vì nêu đúng trạm nhưng thiếu 1 major về distance/location/action."
+    },
+    {
+      "case_id": "TCP-005",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Có kết luận cần sạc trên đường vì route 240 km vượt range 150 km.",
+        "Có next action chung: sạc trước khi đi tiếp để tránh hết pin.",
+        "Không có widget/UI nên không có mismatch text-widget."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Thiếu suggested charging stop có sẵn: VinFast Charging Phan Rang ở 110 km, available.",
+        "Thiếu basis cụ thể route 240 km so với range 150 km, khiến quyết định kém chắc chắn.",
+        "Thiếu fallback/timing/detour tối thiểu cho route-planning dù có option cụ thể."
+      ],
+      "score_reasoning": "Score 0.5 vì nói nên sạc nhưng bỏ sót trạm có sẵn và các facet route quan trọng."
+    }
+  ]
+}

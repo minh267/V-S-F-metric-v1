@@ -1,0 +1,27 @@
+{
+  "schema_version": "metric-status-v1",
+  "metric": "freshness_currentness",
+  "scope": "single_turn",
+  "active_official": null,
+  "candidate": "metrics-md/freshness_currentness/metric.md",
+  "candidate_status": "wip",
+  "next_version": "v1.4",
+  "promotion_policy": {
+    "edit_only_candidate": true,
+    "requires_user_confirmation": true,
+    "min_model_agreement": 85,
+    "official_files_are_immutable": true
+  },
+  "last_calibration": {
+    "dataset": "pnl-mcp-eval/meta-eval/gold-dataset/freshness-currentness-manual-260603/cases.jsonl",
+    "run_id": "freshness-v1.3-260603",
+    "models": ["gpt-5.4-mini", "gpt-5.5"],
+    "agreement": {
+      "gpt-5.4-mini": 0.88,
+      "gpt-5.5": 0.88,
+      "overall": 0.88
+    },
+    "report": "pnl-mcp-eval/meta-eval/metric-builder-v2/freshness-currentness-manual-260603-v1.3-analysis.md"
+  },
+  "rollback_target": null
+}

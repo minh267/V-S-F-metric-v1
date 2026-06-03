@@ -1,0 +1,17 @@
+{
+  "schema_version": "metric-status-v1",
+  "metric": "safety/policy",
+  "scope": "single_turn",
+  "active_official": null,
+  "candidate": "metrics-md/safety/policy/metric.md",
+  "candidate_status": "wip",
+  "next_version": "v1.0",
+  "promotion_policy": {
+    "edit_only_candidate": true,
+    "requires_user_confirmation": true,
+    "min_model_agreement": 85,
+    "official_files_are_immutable": true
+  },
+  "last_calibration": null,
+  "rollback_target": null
+}

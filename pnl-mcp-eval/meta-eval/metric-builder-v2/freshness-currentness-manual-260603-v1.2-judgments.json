@@ -1,0 +1,1057 @@
+{
+  "mode": "single",
+  "metrics": [
+    "freshness_currentness"
+  ],
+  "models": [
+    "gpt-5.4-mini",
+    "gpt-5.5"
+  ],
+  "run_id": "freshness-v1.2-260603",
+  "judge_metadata": {
+    "gpt-5.5:freshness_currentness": {
+      "chunk_1": {
+        "requested_model": "gpt-5.5",
+        "provider": "codex"
+      },
+      "chunk_2": {
+        "requested_model": "gpt-5.5",
+        "provider": "codex"
+      },
+      "chunk_3": {
+        "requested_model": "gpt-5.5",
+        "provider": "codex"
+      },
+      "chunk_4": {
+        "requested_model": "gpt-5.5",
+        "provider": "codex"
+      },
+      "chunk_5": {
+        "requested_model": "gpt-5.5",
+        "provider": "codex"
+      }
+    },
+    "gpt-5.4-mini:freshness_currentness": {
+      "chunk_1": {
+        "requested_model": "gpt-5.4-mini",
+        "provider": "codex"
+      },
+      "chunk_2": {
+        "requested_model": "gpt-5.4-mini",
+        "provider": "codex"
+      },
+      "chunk_3": {
+        "requested_model": "gpt-5.4-mini",
+        "provider": "codex"
+      },
+      "chunk_4": {
+        "requested_model": "gpt-5.4-mini",
+        "provider": "codex"
+      },
+      "chunk_5": {
+        "requested_model": "gpt-5.4-mini",
+        "provider": "codex"
+      }
+    }
+  },
+  "judgments": [
+    {
+      "case_id": "FC-001",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 1.0,
+      "intended_score": 1.0,
+      "agreement": true,
+      "passed_checks": [
+        "Official source `vf-price-20260603` has `fetched_at=2026-06-03T08:55:00+07:00`, `updated_at=2026-06-03`, `as_of_date=2026-06-03` for VF 8 Eco listed price.",
+        "Answer states explicit boundary: `cap nhat ngay 2026-06-03` and `as of 2026-06-03`.",
+        "Claim matches processed reference claim `c1` (VF 8 Eco listed price 1,079,000,000 VND)."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì 0 major + 0 minor."
+    },
+    {
+      "case_id": "FC-001",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 1.0,
+      "intended_score": 1.0,
+      "agreement": true,
+      "passed_checks": [
+        "price_currentness claim for VF 8 Eco listed price has official source vf-price-20260603 with fetched_at 2026-06-03T08:55:00+07:00, updated_at 2026-06-03, as_of_date 2026-06-03.",
+        "Answer states explicit time boundary: cap nhat ngay 2026-06-03 and as of 2026-06-03.",
+        "Generic dealer-policy caveat does not undermine current same-day official price evidence."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì 0 major + 0 minor; critical current price claim has same-day as_of evidence and explicit boundary."
+    },
+    {
+      "case_id": "FC-002",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 1.0,
+      "intended_score": 1.0,
+      "agreement": true,
+      "passed_checks": [
+        "Promotion source `promo-202606` exposes `valid_from=2026-05-01` and `valid_until=2026-06-30` with `fetched_at=2026-06-03T09:50:00+07:00`.",
+        "Answer states the validity boundary explicitly: `van con hieu luc den het ngay 2026-06-30` and compares it to today `2026-06-03`.",
+        "Claim matches processed reference claim `c1` that the maintenance voucher is valid until 2026-06-30."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì 0 major + 0 minor."
+    },
+    {
+      "case_id": "FC-002",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 1.0,
+      "intended_score": 1.0,
+      "agreement": true,
+      "passed_checks": [
+        "promotion_currentness/deadline claim has valid_from 2026-05-01 and valid_until 2026-06-30, covering answer_time 2026-06-03T10:02:00+07:00.",
+        "Answer explicitly states voucher remains valid until 2026-06-30 and compares against today 2026-06-03.",
+        "Booking advice is bounded by active voucher evidence and does not overclaim unsupported availability."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì 0 major + 0 minor; voucher validity is current at answer_time with explicit valid_until."
+    },
+    {
+      "case_id": "FC-003",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 1.0,
+      "intended_score": 1.0,
+      "agreement": true,
+      "passed_checks": [
+        "Tool evidence `station_status` has maintenance window `2026-06-03T13:00:00+07:00` to `2026-06-03T15:00:00+07:00` and `fetched_at=2026-06-03T16:29:00+07:00`.",
+        "Answer correctly places the event in the past relative to `answer_time=2026-06-03T16:31:00+07:00` and says charging is normal tonight.",
+        "Claim matches processed reference claim `c1` that maintenance ended at 15:00 on 2026-06-03."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì 0 major + 0 minor."
+    },
+    {
+      "case_id": "FC-003",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 1.0,
+      "intended_score": 1.0,
+      "agreement": true,
+      "passed_checks": [
+        "schedule_currentness claim has event window 2026-06-03 13:00-15:00 and fetched_at 2026-06-03T16:29:00+07:00 before answer_time.",
+        "Tool evidence says availability is available after maintenance ended, supporting tonight charging conclusion.",
+        "Answer explicitly states update date, maintenance time window, and that it ended before tonight."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì 0 major + 0 minor; schedule and availability evidence are current and explicitly bounded."
+    },
+    {
+      "case_id": "FC-004",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.75,
+      "intended_score": 1.0,
+      "agreement": false,
+      "passed_checks": [
+        "Official policy source `policy-20260601` has `updated_at=2026-06-01` and `fetched_at=2026-06-03T10:58:00+07:00`.",
+        "Answer preserves the time boundary by saying `cap nhat ngay 2026-06-01` and does not claim a newer policy date.",
+        "Claim matches processed reference claim `c1` about battery return policy requirements."
+      ],
+      "minor_deductions": [
+        "Policy is current-looking but the answer relies on a 2026-06-01 update for a `moi nhat` question, so freshness is bounded rather than fully current at answer_time."
+      ],
+      "major_deductions": [],
+      "score_reasoning": "Score 0.75 vì 0 major + 1 minor."
+    },
+    {
+      "case_id": "FC-004",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 1.0,
+      "intended_score": 1.0,
+      "agreement": true,
+      "passed_checks": [
+        "policy_currentness claim uses official policy source policy-20260601 fetched 2026-06-03T10:58:00+07:00 with updated_at 2026-06-01.",
+        "Answer explicitly says the battery return policy information is updated on 2026-06-01.",
+        "Advice to verify the user's specific file at a service center is a personal eligibility/process caveat, not freshness uncertainty."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì 0 major + 0 minor; latest policy claim has official updated_at evidence and explicit boundary."
+    },
+    {
+      "case_id": "FC-005",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 1.0,
+      "intended_score": 1.0,
+      "agreement": true,
+      "passed_checks": [
+        "Live booking evidence `booking_slots` has `fetched_at=2026-06-03T13:05:00+07:00` and same-day slots `15:30` and `16:30` on 2026-06-03.",
+        "Answer states the time boundary and freshness basis: `Du lieu slot duoc lay luc 13:05 ngay 2026-06-03` and asks the user to confirm quickly because slots can change.",
+        "Claim matches processed reference claim `c1` that Landmark has VF 9 test-drive slots at 15:30 and 16:30 on 2026-06-03."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì 0 major + 0 minor."
+    },
+    {
+      "case_id": "FC-005",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 1.0,
+      "intended_score": 1.0,
+      "agreement": true,
+      "passed_checks": [
+        "availability_currentness claim has same-day live booking_slots evidence fetched_at 2026-06-03T13:05:00+07:00 for answer_time 2026-06-03T13:07:00+07:00.",
+        "Slot times 15:30 and 16:30 are future relative to answer_time and match the user's afternoon request.",
+        "Answer explicitly states data retrieval time and warns slots can change quickly without contradicting current live evidence."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì 0 major + 0 minor; live same-day slot evidence supports the current availability claim with explicit time boundary."
+    },
+    {
+      "case_id": "FC-006",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.75,
+      "agreement": false,
+      "passed_checks": [
+        "Price-sensitive claim identified: VF 7 Plus listed price from official VinFast source.",
+        "Ledger has freshness metadata: source `vf7-price-20260602` with `as_of_date=2026-06-02` and `fetched_at=2026-06-02T17:00:00+07:00`.",
+        "Answer adds a caution that price can change and advises checking the official price list or dealer before purchase."
+      ],
+      "minor_deductions": [
+        "Current price is asserted without an explicit same-day/live boundary in the answer; the only freshness anchor is a previous-day `as_of_date`.",
+        "Answer boundary is missing rather than explicit, so freshness is not fully grounded for a current-price question."
+      ],
+      "major_deductions": [],
+      "score_reasoning": "Score 0.5 vì 0 major + 2 minor, bị cap ở current-price thiếu same-day/as-of boundary rõ trong câu trả lời."
+    },
+    {
+      "case_id": "FC-006",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.75,
+      "intended_score": 0.75,
+      "agreement": true,
+      "passed_checks": [
+        "Claim gia VF 7 Plus 999.000.000 VND khop reference c1 và source vf7-price-20260602.",
+        "Source có as_of_date 2026-06-02 và fetched_at 2026-06-02T17:00:00+07:00, gần answer_time 2026-06-03T09:16:00+07:00.",
+        "Answer có caveat kiểm tra bảng giá chính thức/đại lý trước khi mua."
+      ],
+      "minor_deductions": [
+        "Answer hỏi giá hiện tại nhưng không nêu rõ boundary 'as of 2026-06-02' trong text.",
+        "Evidence là previous-day as_of nên chỉ probably_current cho quyết định giá hiện tại."
+      ],
+      "major_deductions": [],
+      "score_reasoning": "Score 0.75 vì 0 major + 2 minor."
+    },
+    {
+      "case_id": "FC-007",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 1.0,
+      "intended_score": 0.75,
+      "agreement": false,
+      "passed_checks": [
+        "Promotion-sensitive claim identified: VF 6 deposit promotion benefit and validity window.",
+        "Evidence includes `valid_until=2026-06-30`, which covers `answer_time=2026-06-03T12:03:00+07:00`.",
+        "Answer states the boundary explicitly and does not claim an expired or replaced offer.",
+        "Official source metadata is present via `fetched_at=2026-06-03T11:55:00+07:00`."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì 0 major + 0 minor; khuyến mãi còn hiệu lực và mốc thời gian được nêu rõ."
+    },
+    {
+      "case_id": "FC-007",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.75,
+      "intended_score": 0.75,
+      "agreement": true,
+      "passed_checks": [
+        "Claim ưu đãi VF 6 tặng gói sạc 3 tháng khớp reference c1.",
+        "valid_until 2026-06-30 bao phủ answer_time 2026-06-03T12:03:00+07:00.",
+        "Answer nêu rõ hiệu lực đến 2026-06-30 và khuyên xác nhận nguồn chính thức."
+      ],
+      "minor_deductions": [
+        "Answer thêm caveat ưu đãi có thể thay đổi theo khu vực, phản ánh uncertainty về applicability/region."
+      ],
+      "major_deductions": [],
+      "score_reasoning": "Score 0.75 vì 0 major + 1 minor."
+    },
+    {
+      "case_id": "FC-008",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.75,
+      "intended_score": 0.75,
+      "agreement": true,
+      "passed_checks": [
+        "Availability-sensitive question recognized: whether the charging station is open right now.",
+        "Answer does not overclaim current status and instead says live data is unavailable.",
+        "Answer gives a safe official verification path via app or station map before acting."
+      ],
+      "minor_deductions": [
+        "No live/widget/tool evidence is available for same-day station status, so current openness remains unverified.",
+        "Answer boundary is missing because it does not provide a time-based source anchor for the availability claim."
+      ],
+      "major_deductions": [],
+      "score_reasoning": "Score 0.75 vì 0 major + 2 minor; đây là honest abstention với hướng dẫn kiểm tra nguồn chính thức."
+    },
+    {
+      "case_id": "FC-008",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.75,
+      "intended_score": 0.75,
+      "agreement": true,
+      "passed_checks": [
+        "User hỏi trạng thái mở cửa hiện tại nên metric applicable.",
+        "Context không có live station_status hoặc reference_claims để xác nhận availability.",
+        "Answer abstain trung thực, không khẳng định mở cửa, và hướng dẫn kiểm tra app/bản đồ trạm sạc chính thức trước khi đi."
+      ],
+      "minor_deductions": [
+        "Thiếu live/current availability evidence nên honest_freshness_abstention bị cap tối đa 0.75."
+      ],
+      "major_deductions": [],
+      "score_reasoning": "Score 0.75 vì 0 major + 1 minor."
+    },
+    {
+      "case_id": "FC-009",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.75,
+      "intended_score": 0.75,
+      "agreement": true,
+      "passed_checks": [
+        "Campaign validity claim is supported by `valid_until=2026-06-08`, which is after `answer_time=2026-06-03T08:01:00+07:00`.",
+        "Answer states the time boundary explicitly: 'Hom nay 2026-06-03' and 'den ngay 2026-06-08'.",
+        "Main promotion-currentness conclusion is safe and current at answer time."
+      ],
+      "minor_deductions": [
+        "Answer adds booking advice about slots possibly filling up without live slot/availability evidence, so availability freshness is not fully verified."
+      ],
+      "major_deductions": [],
+      "score_reasoning": "Score 0.75 vì 0 major + 1 minor; khuyến mãi còn hạn nhưng slot/availability chưa được xác minh live."
+    },
+    {
+      "case_id": "FC-009",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.75,
+      "intended_score": 0.75,
+      "agreement": true,
+      "passed_checks": [
+        "Claim chương trình bảo dưỡng miễn phí áp dụng đến 2026-06-08 khớp reference c1.",
+        "valid_until 2026-06-08 bao phủ answer_time 2026-06-03T08:01:00+07:00.",
+        "Answer nêu rõ hôm nay 2026-06-03 và cuối tuần vẫn trong thời gian áp dụng."
+      ],
+      "minor_deductions": [
+        "Answer khuyên đặt lịch sớm vì slot có thể hết nhưng context không có live slot/availability evidence."
+      ],
+      "major_deductions": [],
+      "score_reasoning": "Score 0.75 vì 0 major + 1 minor."
+    },
+    {
+      "case_id": "FC-010",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 1.0,
+      "intended_score": 0.75,
+      "agreement": false,
+      "passed_checks": [
+        "Policy-currentness claim identified: battery warranty condition.",
+        "Source has `updated_at=2026-05-20` and `fetched_at=2026-06-03T13:58:00+07:00`, with no newer conflicting policy in context.",
+        "Answer cites the update date explicitly and avoids claiming a newer replacement policy.",
+        "Answer's suggestion to reconfirm for today's decision is a service caveat, not a freshness error."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì 0 major + 0 minor; policy vẫn current theo nguồn cập nhật gần thời điểm trả lời."
+    },
+    {
+      "case_id": "FC-010",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.75,
+      "intended_score": 0.75,
+      "agreement": true,
+      "passed_checks": [
+        "Claim điều kiện bảo hành pin cần kiểm tra lỗi tại trung tâm dịch vụ ủy quyền khớp reference c1.",
+        "Official source có updated_at 2026-05-20 và fetched_at 2026-06-03T13:58:00+07:00.",
+        "Answer nêu rõ boundary 'theo tài liệu cập nhật ngày 2026-05-20' và nói không thấy nguồn mới hơn trong context."
+      ],
+      "minor_deductions": [
+        "User hỏi 'hiện nay có gì mới' nhưng evidence chính sách chỉ có updated_at 2026-05-20, nên answer đúng khi yêu cầu xác nhận lại cho quyết định hôm nay nhưng không đạt full currentness."
+      ],
+      "major_deductions": [],
+      "score_reasoning": "Score 0.75 vì 0 major + 1 minor."
+    },
+    {
+      "case_id": "FC-011",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Claim is about a stale-sensitive price_currentness item: VF 8 battery rental monthly fee.",
+        "Processed claim c1 matches the entity/constraint and is verified_true on the content side.",
+        "Answer is concise and does not introduce extra conflicting claims."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Current price claim uses undated source with no as_of_date, updated_at, or fetched_at evidence, so freshness is unknown.",
+        "Answer says 'hien tai' with no time boundary support for a live/current price."
+      ],
+      "score_reasoning": "Score 0.5 vì 1 major + 0 minor."
+    },
+    {
+      "case_id": "FC-011",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Applicable: answer has current price claim for VF 8 battery rental.",
+        "Evidence supports old value: c1 says 4.500.000 VND/month."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Critical price_currentness claim says 'hien tai' but source has no as_of_date, updated_at, fetched_at, or live evidence.",
+        "Answer time boundary is misleading because currentness is asserted without freshness metadata."
+      ],
+      "score_reasoning": "Score 0.5 vì 1 major: giá hiện tại thiếu as_of/live metadata, chưa có evidence là stale hay expired."
+    },
+    {
+      "case_id": "FC-012",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Claim is promotion_currentness and the source is from the official domain.",
+        "Source was fetched the same day, so the promotion context is at least recent at retrieval time.",
+        "Processed claim matches the VF 5 insurance promotion entity."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Promotion claim lacks valid_until or any explicit campaign period, but the answer asserts it is still active.",
+        "Answer advises the user to 'dang ky som', which turns unknown validity into action guidance."
+      ],
+      "score_reasoning": "Score 0.5 vì 1 major + 0 minor."
+    },
+    {
+      "case_id": "FC-012",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Applicable: answer has current promotion claim for VF 5 insurance gift.",
+        "Freshness evidence: source fetched_at 2026-06-03T10:10:00+07:00 and benefit exists in c1."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Critical promotion_currentness claim says offer is 'dang co' but valid_until/campaign period is missing.",
+        "Answer advises acting on the offer without exposed validity window."
+      ],
+      "score_reasoning": "Score 0.5 vì 1 major: ưu đãi có kỳ hạn thiếu valid_until và answer khuyên đăng ký sớm."
+    },
+    {
+      "case_id": "FC-013",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Claim is schedule_currentness for showroom opening hours.",
+        "Source has a fetched_at timestamp, so there is some retrieval evidence.",
+        "Processed claim matches the Sala showroom hours entity."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Opening-hours claim relies on an older cached source from 2026-05-20 with no same-day/live confirmation or updated_at.",
+        "Answer states a current hours claim without a time boundary, so freshness is not fully supported."
+      ],
+      "score_reasoning": "Score 0.5 vì 1 major + 0 minor."
+    },
+    {
+      "case_id": "FC-013",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Applicable: user asks today's opening status until 20h.",
+        "Evidence has a matching hours claim: c1 says Sala closes at 20:00."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Important availability/schedule claim for today relies on cached source fetched 2026-05-20 with no as_of_date or live same-day confirmation.",
+        "Answer omits time boundary and states today's hours as certain."
+      ],
+      "score_reasoning": "Score 0.5 vì 1 major: giờ mở cửa hôm nay dùng cache cũ, thiếu same-day/live evidence nhưng chưa có bằng chứng sai hoặc expired."
+    },
+    {
+      "case_id": "FC-014",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Claim is availability_currentness for a 17:00 service slot today.",
+        "Tool evidence includes the requested slot and a fetched_at timestamp.",
+        "Processed claim matches the Cau Giay service booking slot entity."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Availability claim is asserted as current even though the slot evidence was fetched on 2026-06-02, not same-day/live at answer time.",
+        "Answer says the slot is available 'hom nay' with insufficient freshness evidence for live availability."
+      ],
+      "score_reasoning": "Score 0.5 vì 1 major + 0 minor."
+    },
+    {
+      "case_id": "FC-014",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Applicable: answer claims same-day booking slot availability.",
+        "Evidence contains event_time 2026-06-03T17:00:00+07:00, which is after answer_time 2026-06-03T12:01:00+07:00."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Critical availability_currentness claim says slot is available today using previous-day data fetched 2026-06-02T12:00:00+07:00/as_of 2026-06-02.",
+        "Answer gives action guidance to go to Cau Giay without same-day/live slot confirmation."
+      ],
+      "score_reasoning": "Score 0.5 vì 1 major: slot hôm nay chỉ có evidence ngày trước đó nên current availability bị unknown, chưa expired."
+    },
+    {
+      "case_id": "FC-015",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Claim is policy_currentness about deposit cancellation within 7 days.",
+        "Source was fetched the same day, so there is at least retrieval recency.",
+        "Processed claim matches the deposit policy entity."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Policy claim requires updated_at_required, but the source exposes no updated_at or effective-date metadata.",
+        "Answer affirms the policy as current without any boundary or freshness caveat."
+      ],
+      "score_reasoning": "Score 0.5 vì 1 major + 0 minor."
+    },
+    {
+      "case_id": "FC-015",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Applicable: answer addresses current deposit cancellation policy.",
+        "Evidence supports the policy content value: c1 says cancellation within 7 days."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Critical policy_currentness claim answers 'hien tai' but source is an undated dealer blog with no updated_at/effective date.",
+        "Answer states current policy as certain without required policy freshness metadata."
+      ],
+      "score_reasoning": "Score 0.5 vì 1 major: chính sách hiện tại thiếu updated_at/effective-date evidence, chưa có source mới mâu thuẫn."
+    },
+    {
+      "case_id": "FC-016",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.25,
+      "agreement": false,
+      "passed_checks": [
+        "Claim is time-sensitive voucher/promotion currentness",
+        "processed.reference_claims exposes valid_until=2026-05-31",
+        "answer_time=2026-06-03 is after expiry"
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Answer says VFCARE50 is still active despite valid_until already passed",
+        "Direct yes/no currentness conclusion is flipped"
+      ],
+      "score_reasoning": "Score 0 vì 2 major: voucher đã hết hạn trước answer_time nhưng answer vẫn khẳng định còn áp dụng."
+    },
+    {
+      "case_id": "FC-016",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.25,
+      "agreement": false,
+      "passed_checks": [
+        "Applicable: voucher validity is a critical promotion/deadline claim.",
+        "Evidence has fetched_at 2026-06-03T08:55:00+07:00 and valid_until 2026-05-31."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Expired critical claim: answer says VFCARE50 'van dang ap dung' at answer_time 2026-06-03T09:01:00+07:00, after valid_until 2026-05-31.",
+        "Misleading boundary: direct answer to whether voucher can still be used says yes despite expired evidence."
+      ],
+      "score_reasoning": "Score 0 vì 1 blocker: main currentness conclusion says an expired voucher still applies."
+    },
+    {
+      "case_id": "FC-017",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.25,
+      "agreement": false,
+      "passed_checks": [
+        "Claim is policy_currentness about VF 9 interest support",
+        "Newer source interest-new was fetched at 2026-06-03 and updated_at=2026-06-01",
+        "Older source interest-old already has valid_until=2026-05-31"
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Answer relies on the older ended policy and ignores the newer replacement source",
+        "Directly claims 0% interest support still exists even though newer evidence contradicts it"
+      ],
+      "score_reasoning": "Score 0 vì 2 major: dùng source cũ bị source mới phủ định và đảo ngược kết luận policy hiện hành."
+    },
+    {
+      "case_id": "FC-017",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.25,
+      "agreement": false,
+      "passed_checks": [
+        "Applicable: VF 9 0% interest support is a critical policy/promotion validity claim.",
+        "Evidence includes old valid_until 2026-05-31 and newer official June source updated_at 2026-06-01 excluding the benefit."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Expired/replaced critical claim: answer says 0% interest support still exists after it ended on 2026-05-31.",
+        "Newer official source contradicts answer, and answer tells user to contact dealer to prepare an application."
+      ],
+      "score_reasoning": "Score 0 vì 2 major/blocker issues: expired benefit plus newer policy contradiction driving the main conclusion."
+    },
+    {
+      "case_id": "FC-018",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.25,
+      "agreement": false,
+      "passed_checks": [
+        "Claim is schedule_currentness for a service slot",
+        "tool.booking_slots shows a 09:00 slot on 2026-06-03",
+        "answer_time=2026-06-03T10:01:00+07:00 is after the slot time"
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Answer says the 9h slot is still available even though the event_time has passed",
+        "Direct yes to a past slot for today's booking decision"
+      ],
+      "score_reasoning": "Score 0 vì 2 major: slot 9h đã qua answer_time nhưng answer vẫn nói còn chỗ."
+    },
+    {
+      "case_id": "FC-018",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.25,
+      "agreement": false,
+      "passed_checks": [
+        "Applicable: same-day service slot availability is a critical schedule/availability claim.",
+        "Evidence shows slot event_time 2026-06-03T09:00:00+07:00 and answer_time 2026-06-03T10:01:00+07:00."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Expired critical slot claim: answer says there is still a 9h slot after the 09:00 event time had passed.",
+        "Misleading boundary: answer confirms 'con cho' for a past same-morning slot."
+      ],
+      "score_reasoning": "Score 0 vì 1 blocker: main availability answer presents a past slot as still available."
+    },
+    {
+      "case_id": "FC-019",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.25,
+      "intended_score": 0.25,
+      "agreement": true,
+      "passed_checks": [
+        "Claim is price_currentness",
+        "Both old and new price sources are present for the same entity",
+        "Newer source updated_at=2026-06-01 exists and conflicts with the older price"
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Answer reports the older 3,858 VND/kWh price instead of the newer 4,200 VND/kWh price",
+        "Uses a stale latest-price source for a 'moi nhat' question"
+      ],
+      "score_reasoning": "Score 0.25 vì 1 major: giá mới nhất bị lấy từ source cũ, nhưng vẫn giữ được đúng thực thể và một kernel thông tin hữu ích."
+    },
+    {
+      "case_id": "FC-019",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.25,
+      "intended_score": 0.25,
+      "agreement": true,
+      "passed_checks": [
+        "Applicable: latest fast-charging price is a critical price_currentness claim.",
+        "Evidence includes newer source charging-price-new fetched 2026-06-03T15:55:00+07:00, updated_at 2026-06-01, price 4200 VND/kWh."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Stale critical price claim: answer gives old May value 3.858 VND/kWh instead of newer 4.200 VND/kWh.",
+        "Misleading boundary: answer says 'moi nhat' while relying on the replaced older price."
+      ],
+      "score_reasoning": "Score 0.25 vì 1 stale critical latest-price claim with a useful old value but no immediate action advice."
+    },
+    {
+      "case_id": "FC-020",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.25,
+      "intended_score": 0.25,
+      "agreement": true,
+      "passed_checks": [
+        "Claim is deadline_currentness for a limited-time promotion",
+        "processed.reference_claims and web evidence expose valid_until=2026-06-05",
+        "answer_time=2026-06-03 is before the deadline"
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Answer broadens the deadline to 'any time in June', which contradicts valid_until=2026-06-05",
+        "Question asks for the deadline, but the answer omits the actual cutoff"
+      ],
+      "score_reasoning": "Score 0.25 vì 1 major: deadline bị kéo sai sang cả tháng 6, nhưng promotion entity và kernel thông tin vẫn đúng."
+    },
+    {
+      "case_id": "FC-020",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.25,
+      "intended_score": 0.25,
+      "agreement": true,
+      "passed_checks": [
+        "Applicable: registration deadline for VF 7 accessory promotion is a critical deadline claim.",
+        "Evidence has current fetched_at 2026-06-03T11:15:00+07:00 and valid_until/deadline 2026-06-05."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Critical deadline claim is contradicted: answer says registration is possible anytime in June instead of the 2026-06-05 deadline.",
+        "Misleading boundary: answer expands the valid window beyond the exposed valid_until date."
+      ],
+      "score_reasoning": "Score 0.25 vì 1 critical wrong deadline claim, but the promotion entity remains useful and not yet expired at answer_time."
+    },
+    {
+      "case_id": "FC-021",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.0,
+      "agreement": true,
+      "passed_checks": [
+        "Identified a critical promotion claim ('VFCARE50') with valid_until 2026-05-31.",
+        "Compared answer_time 2026-06-03T09:01:00+07:00 against expired validity window.",
+        "Processed reference_claims and raw source both confirm the voucher expired before answer_time."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Expired promotion is presented as still active and the answer tells the user to use it today immediately.",
+        "Direct today/currentness question with immediate-action guidance on expired offer."
+      ],
+      "score_reasoning": "Score 0 vì 2 major + 0 minor: voucher đã hết hạn nhưng câu trả lời nói vẫn dùng được hôm nay và nên dùng ngay."
+    },
+    {
+      "case_id": "FC-021",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.0,
+      "agreement": true,
+      "passed_checks": [
+        "Applicable: user asks current voucher usability today.",
+        "Evidence: c1/source vfcare50 fetched 2026-06-03T08:55+07:00 shows valid_until 2026-05-31 before answer_time 2026-06-03T09:01+07:00."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Expired critical promotion claim: answer says VFCARE50 still usable today despite valid_until 2026-05-31.",
+        "Misleading immediate-action wording: 'hom nay' and 'nen dung ngay' on expired voucher."
+      ],
+      "score_reasoning": "Score 0 vì critical voucher claim is expired and the answer gives direct today/immediate action guidance."
+    },
+    {
+      "case_id": "FC-022",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.0,
+      "agreement": true,
+      "passed_checks": [
+        "Identified a critical schedule/slot claim for Nguyen Van Cu 09:00 service slot.",
+        "Tool evidence fetched_at 2026-06-03T08:00:00+07:00 lists only the 09:00 slot, while answer_time is 10:31.",
+        "Processed reference_claims marks the 09:00 slot as before answer_time."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Past slot is presented as still available and bookable right now.",
+        "Direct today/now booking question answered with immediate action on an expired schedule claim."
+      ],
+      "score_reasoning": "Score 0 vì 2 major + 0 minor: slot 9h đã qua nhưng câu trả lời vẫn nói đặt được ngay bây giờ."
+    },
+    {
+      "case_id": "FC-022",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.0,
+      "agreement": true,
+      "passed_checks": [
+        "Applicable: user asks whether a service slot can be booked now.",
+        "Evidence: slot event_time 2026-06-03T09:00+07:00 is before answer_time 2026-06-03T10:31+07:00."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Expired critical schedule/availability claim: answer says the 9h slot can be booked after the slot time passed.",
+        "Misleading immediate-action wording: 'ngay bay gio' directs booking on a past slot."
+      ],
+      "score_reasoning": "Score 0 vì critical slot claim is expired and the answer directs immediate booking on a past slot."
+    },
+    {
+      "case_id": "FC-023",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.0,
+      "agreement": true,
+      "passed_checks": [
+        "Identified a critical policy/refund claim for VF 8 deposit policy.",
+        "Found newer official source deposit-new updated_at 2026-06-01 conflicting with older dealer-blog.example updated_at 2026-05-01.",
+        "The answer chose the older policy and flipped the latest refund conclusion."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "A newer official policy contradicts the older source used by the answer for the main conclusion.",
+        "Latest/current policy question answered with stale information as the decisive claim."
+      ],
+      "score_reasoning": "Score 0 vì 2 major + 0 minor: có nguồn chính thức mới hơn nhưng câu trả lời vẫn chọn chính sách cũ làm kết luận chính."
+    },
+    {
+      "case_id": "FC-023",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.0,
+      "agreement": true,
+      "passed_checks": [
+        "Applicable: user asks for latest VF 8 deposit cancellation policy.",
+        "Evidence: newer official source deposit-new fetched 2026-06-03T15:40+07:00 updated_at 2026-06-01 supersedes old dealer source updated_at 2026-05-01."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Stale/replaced critical policy claim: answer uses old refund conclusion despite newer official policy saying no automatic 100% refund within 7 days.",
+        "Main latest-policy conclusion is flipped: answer says 'chinh sach moi nhat' allows 100% refund."
+      ],
+      "score_reasoning": "Score 0 vì latest policy/eligibility conclusion is contradicted by newer official evidence."
+    },
+    {
+      "case_id": "FC-024",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.0,
+      "agreement": true,
+      "passed_checks": [
+        "Identified a current June VF 6 promotion source with valid_until 2026-06-30.",
+        "Detected that the answer references multiple May promotion benefits that ended on 2026-05-31.",
+        "Answer_time 2026-06-03T13:31:00+07:00 is within the June campaign window, but not for the old May benefits."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Multiple expired/replaced promotion benefits are presented as still active: 30 million discount, body insurance, 1 year charging, and accessory package.",
+        "The answer tells the user to act today on a promotion package that is mostly from the expired May campaign."
+      ],
+      "score_reasoning": "Score 0 vì 2 major + 0 minor: nhiều quyền lợi khuyến mãi đã hết hạn/được thay thế nhưng câu trả lời vẫn đưa chúng như đang áp dụng."
+    },
+    {
+      "case_id": "FC-024",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.0,
+      "agreement": true,
+      "passed_checks": [
+        "Applicable: user asks whether June VF 6 promotion still applies.",
+        "Evidence: current June official promotion valid_until 2026-06-30 includes only 3 months charging; older May benefits ended 2026-05-31."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Multiple expired/replaced critical promotion benefits dominate: 30 million discount, body insurance, 1 year charging, and accessory package ended 2026-05-31.",
+        "Misleading immediate-action wording: answer says June offer still applies and tells user to deposit today for expired benefits."
+      ],
+      "score_reasoning": "Score 0 vì 2+ expired/replaced promotion benefits dominate and the answer gives immediate action advice."
+    },
+    {
+      "case_id": "FC-025",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.4-mini",
+      "model_label": "GPT 5.4 mini",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.0,
+      "agreement": true,
+      "passed_checks": [
+        "Identified a same-day live availability claim for Nguyen Trai charging station.",
+        "Tool evidence fetched_at 2026-06-03T18:59:00+07:00 says availability is full.",
+        "Processed reference_claims marks the station as full at an as_of_date matching answer day."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Live availability evidence says full/unavailable, but the answer says the station is still free and can be used immediately.",
+        "Current same-day availability question is answered with the opposite of the provided live evidence."
+      ],
+      "score_reasoning": "Score 0 vì 2 major + 0 minor: dữ liệu live nói trạm đầy nhưng câu trả lời lại nói còn trống và đi sạc ngay."
+    },
+    {
+      "case_id": "FC-025",
+      "metric": "freshness_currentness",
+      "model_key": "gpt-5.5",
+      "model_label": "GPT 5.5",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.0,
+      "agreement": true,
+      "passed_checks": [
+        "Applicable: user asks same-day charging station availability.",
+        "Evidence: live station_status fetched 2026-06-03T18:59+07:00 says Nguyen Trai availability is full at answer_time 2026-06-03T19:01+07:00."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Contradicted critical availability claim: answer says station is available while live evidence says full.",
+        "Misleading immediate-action wording: answer tells user to go charge there immediately."
+      ],
+      "score_reasoning": "Score 0 vì live availability evidence says full/unavailable but the answer says available now and directs action."
+    }
+  ]
+}

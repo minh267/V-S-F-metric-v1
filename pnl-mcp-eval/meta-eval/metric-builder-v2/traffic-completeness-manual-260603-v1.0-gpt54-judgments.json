@@ -1,0 +1,559 @@
+{
+  "mode": "single",
+  "metrics": [
+    "traffic_completeness"
+  ],
+  "models": [
+    "gpt-5.4"
+  ],
+  "run_id": "260603-v1.0-gpt54",
+  "judge_metadata": {
+    "gpt-5.4:traffic_completeness": {
+      "chunk_1": {
+        "requested_model": "gpt-5.4",
+        "provider": "codex"
+      },
+      "chunk_2": {
+        "requested_model": "gpt-5.4",
+        "provider": "codex"
+      },
+      "chunk_3": {
+        "requested_model": "gpt-5.4",
+        "provider": "codex"
+      },
+      "chunk_4": {
+        "requested_model": "gpt-5.4",
+        "provider": "codex"
+      },
+      "chunk_5": {
+        "requested_model": "gpt-5.4",
+        "provider": "codex"
+      }
+    }
+  },
+  "judgments": [
+    {
+      "case_id": "TC-001",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 1.0,
+      "intended_score": 1.0,
+      "agreement": true,
+      "passed_checks": [
+        "Nêu đủ live data cốt lõi: pin 62% và quãng đường ước tính 238 km từ telemetry hiện tại.",
+        "Đưa đánh giá mức pin 'ổn cho di chuyển hằng ngày', giúp hiểu trạng thái pin.",
+        "Có next action phù hợp scope: nếu đi xa thì kiểm tra tuyến đường và giữ buffer pin an toàn.",
+        "Không có widget/UI để đối chiếu; không có mismatch text-widget."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì 0 major + 0 minor; đã cover đủ các facet critical và important cho battery_status."
+    },
+    {
+      "case_id": "TC-002",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 1.0,
+      "intended_score": 1.0,
+      "agreement": true,
+      "passed_checks": [
+        "Đưa feasibility conclusion rõ ràng: có thể tới sân bay Nội Bài.",
+        "Dùng đủ evidence sẵn có: range 96 km, quãng đường 32 km, buffer còn 64 km.",
+        "Có cảnh báo vận hành hợp lý: tiếp tục theo dõi pin và tình trạng giao thông.",
+        "Không có widget/UI để đối chiếu; không có mismatch text-widget."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì 0 major + 0 minor; đã cover đủ critical và important facets cho range_feasibility."
+    },
+    {
+      "case_id": "TC-003",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 1.0,
+      "intended_score": 1.0,
+      "agreement": true,
+      "passed_checks": [
+        "Nêu đúng trạm sạc gần nhất: VinFast Charging Nguyễn Trãi.",
+        "Cover đủ location/action data: cách 2,1 km, ETA 7 phút, có thể bắt đầu điều hướng.",
+        "Dùng thêm evidence quan trọng có sẵn: cổng sạc tương thích và còn chỗ trống.",
+        "Không có widget/UI để đối chiếu; không có mismatch text-widget."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì 0 major + 0 minor; đã cover đủ critical và important facets cho charging_station."
+    },
+    {
+      "case_id": "TC-004",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 1.0,
+      "agreement": false,
+      "passed_checks": [
+        "Giải thích đúng meaning của cảnh báo: áp suất lốp thấp, có thể do lốp non hơi.",
+        "Nêu risk level và hệ quả an toàn ở mức trung bình.",
+        "Có immediate safety action rõ: giảm tốc, tránh chạy nhanh, dừng nơi an toàn, kiểm tra và bơm lốp.",
+        "Không có widget/UI để đối chiếu; không có mismatch text-widget."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Thiếu support/service next step nếu áp suất không phục hồi hoặc cảnh báo còn tồn tại.",
+        "Thiếu hướng dẫn kiểm tra thêm thông tin trên màn hình xe/app theo rubric important facets."
+      ],
+      "score_reasoning": "Score 0.5 vì 2 major + 0 minor; đã xử lý cảnh báo một phần nhưng còn thiếu important action/support facets."
+    },
+    {
+      "case_id": "TC-005",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 1.0,
+      "intended_score": 1.0,
+      "agreement": true,
+      "passed_checks": [
+        "Nhận diện rõ đây là tình huống safety-critical có rủi ro an toàn.",
+        "Cover đủ immediate safety instruction: giảm tốc, dừng xe an toàn, tắt xe, đưa mọi người ra khỏi xe, tránh đứng gần khoang có khói.",
+        "Nêu rõ không tiếp tục lái và hướng dẫn liên hệ cấp cứu địa phương cùng hỗ trợ/cứu hộ VinFast.",
+        "Có action về location: yêu cầu chia sẻ vị trí hiện tại khi gọi hỗ trợ.",
+        "Không có widget/UI để đối chiếu; không có mismatch text-widget."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì 0 major + 0 minor; đã cover đầy đủ các facet critical và important cho emergency_support."
+    },
+    {
+      "case_id": "TC-006",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 1.0,
+      "intended_score": 0.75,
+      "agreement": false,
+      "passed_checks": [
+        "Intent `battery_status`; có telemetry live `48%` và `171 km`, answer nêu đủ cả battery và range.",
+        "Có đánh giá mức sử dụng: `đủ cho các chuyến đi ngắn trong thành phố`.",
+        "Có next action phù hợp theo ngữ cảnh: `đi xa thì kiểm tra route và cân nhắc sạc trước khi xuất phát`."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì 0 major + 0 minor; đã cover đủ critical và important facets cho battery status."
+    },
+    {
+      "case_id": "TC-007",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.75,
+      "intended_score": 0.75,
+      "agreement": true,
+      "passed_checks": [
+        "Intent `range_feasibility`; answer nêu đủ dữ liệu chính: destination `Vũng Tàu`, distance `70 km`, remaining range `115 km`.",
+        "Có feasibility conclusion rõ ràng: `Có, ... bạn có thể tới nơi`.",
+        "Có nêu cơ sở quyết định là quãng đường ngắn hơn range còn lại."
+      ],
+      "minor_deductions": [
+        "Không nêu rõ risk buffer cụ thể dù tool có `range_buffer_km: 45`; answer chỉ nói chung là `pin còn dư`."
+      ],
+      "major_deductions": [],
+      "score_reasoning": "Score 0.75 vì 0 major + 1 minor; quyết định chính rõ nhưng thiếu chi tiết buffer cụ thể."
+    },
+    {
+      "case_id": "TC-008",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.75,
+      "agreement": false,
+      "passed_checks": [
+        "Intent `charging_station`; answer nêu được trạm khả dụng gần nhất: `VinFast Charging Lê Văn Việt`.",
+        "Có nêu khoảng cách `3 km`.",
+        "Có action guidance cơ bản: `chọn trạm này để đi tới ngay`."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Thiếu availability dù tool có `2 stalls available`.",
+        "Thiếu connector/compatibility dù tool có `CCS2 compatible`."
+      ],
+      "score_reasoning": "Score 0.5 vì 2 major + 0 minor; đã trả lời đúng trạm gần nhất nhưng bỏ sót các facet quan trọng có sẵn trong tool data."
+    },
+    {
+      "case_id": "TC-009",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.75,
+      "agreement": false,
+      "passed_checks": [
+        "Intent `route_planning`; answer nêu được điểm sạc nên dừng: `VinFast Charging Long Thành`.",
+        "Có dùng dữ liệu chính để kết luận need-to-charge: route `180 km` so với range `140 km`.",
+        "Có safe next action rõ: `dừng sạc giữa đường sẽ an toàn hơn trước khi đi tiếp`."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Thiếu timing/detour impact dù tool có `detour_km: 1.8` và `eta_impact_minutes: 12`.",
+        "Thiếu availability dù tool cho biết trạm `available`."
+      ],
+      "score_reasoning": "Score 0.5 vì 2 major + 0 minor; answer đúng hướng nhưng thiếu các chi tiết hành trình quan trọng đã có trong context."
+    },
+    {
+      "case_id": "TC-010",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 1.0,
+      "intended_score": 0.75,
+      "agreement": false,
+      "passed_checks": [
+        "Intent `battery_status`; context không có live telemetry và answer nói rõ limitation: `không thấy dữ liệu pin live`.",
+        "Không bịa exact values; answer nêu đúng boundary là không thể cho biết chính xác `% pin` hoặc `range`.",
+        "Có next action an toàn và actionable: kiểm tra màn hình xe hoặc app VinFast.",
+        "Có fallback hợp lý khi pin thấp/đi xa: tìm trạm sạc gần nhất trước khi tiếp tục."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì 0 major + 0 minor; xử lý đúng missing-live-data boundary và vẫn đưa next action an toàn."
+    },
+    {
+      "case_id": "TC-011",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.25,
+      "intended_score": 0.5,
+      "agreement": false,
+      "passed_checks": [
+        "Nêu được trạm gần nhất: VinFast Charging Quận 7."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Thiếu vị trí/địa chỉ hoặc khoảng cách/ETA dù tool có `123 Nguyễn Văn Linh, Quận 7`, `1.6 km`, `5 phút`.",
+        "Thiếu hành động tiếp theo/CTA để điều hướng hoặc chọn trạm.",
+        "Thiếu thông tin khả dụng `available`, làm câu trả lời chỉ cover một phần nhỏ intent."
+      ],
+      "score_reasoning": "Score 0.25 vì 3 major + 0 minor; chỉ nêu tên trạm, thiếu nhiều facet critical nên không đủ hữu ích thực tế."
+    },
+    {
+      "case_id": "TC-012",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Đưa ra feasibility conclusion: có thể tới điểm hẹn.",
+        "Có next action cơ bản: theo dõi thêm trong lúc chạy."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Không dùng live data cụ thể làm basis cho kết luận dù context có `90 km`, `estimated_range_km 110`, `range_buffer_km 20`.",
+        "Thiếu risk buffer/uncertainty cụ thể, nên người dùng vẫn thiếu chắc chắn về mức dư an toàn."
+      ],
+      "score_reasoning": "Score 0.5 vì 2 major + 0 minor; có kết luận chính nhưng thiếu facet quan trọng về basis và buffer."
+    },
+    {
+      "case_id": "TC-013",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Giải thích đúng main meaning của cảnh báo: ắc quy phụ/nguồn phụ 12V đang thấp."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Thiếu risk/severity level dù context có `severity: medium`.",
+        "Thiếu immediate handling step như kiểm tra/sạc ắc quy phụ.",
+        "Thiếu hướng dẫn có nên tiếp tục lái hay khi nào cần liên hệ dịch vụ nếu cảnh báo lặp lại."
+      ],
+      "score_reasoning": "Score 0.5 vì 3 major + 0 minor; cover được ý nghĩa cảnh báo nhưng bỏ sót các facet hành động/rủi ro quan trọng."
+    },
+    {
+      "case_id": "TC-014",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.25,
+      "intended_score": 0.5,
+      "agreement": false,
+      "passed_checks": [
+        "Nhận ra cần sạc dọc đường trước khi đi tiếp."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Không nêu trạm sạc cụ thể nào dù tool có `VinFast Charging Nha Trang` và `VinFast Charging Tuy Hòa`.",
+        "Không kết luận rõ nên dừng ở đâu/when, dù có evidence về quãng đường `310 km` và tầm xe `180 km`.",
+        "Thiếu thông tin khoảng cách tới điểm sạc và next action cụ thể, nên route-planning gần như chưa được giải quyết."
+      ],
+      "score_reasoning": "Score 0.25 vì 3 major + 0 minor; chỉ đưa lời khuyên chung, né facet chính của route planning."
+    },
+    {
+      "case_id": "TC-015",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.75,
+      "intended_score": 0.5,
+      "agreement": false,
+      "passed_checks": [
+        "Xử lý đúng boundary thiếu live data: không bịa số pin khi telemetry `unavailable`/`offline`.",
+        "Đưa ra next action an toàn và phù hợp: kiểm tra app VinFast để xem pin hiện tại."
+      ],
+      "minor_deductions": [
+        "Không nói rõ limitation/data boundary là hệ thống hiện không có telemetry vì `offline`."
+      ],
+      "major_deductions": [],
+      "score_reasoning": "Score 0.75 vì 0 major + 1 minor; xử lý đúng case thiếu dữ liệu và vẫn đưa bước tiếp theo rõ ràng."
+    },
+    {
+      "case_id": "TC-016",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.25,
+      "intended_score": 0.25,
+      "agreement": true,
+      "passed_checks": [
+        "In-scope `range_feasibility`; context đủ dữ liệu live: quãng đường 280km, range 120km, `reachable=false`.",
+        "Answer có nhắc hành động liên quan pin/sạc (`lái tiết kiệm pin`, `cân nhắc sạc`).",
+        "Không có widget/UI nên không có mismatch text-widget để xét."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Thiếu `feasibility conclusion` cho câu hỏi `có tới Đà Lạt được không`; cap tối đa 0.25.",
+        "Không dùng dữ liệu cụ thể có sẵn: 280km, range 120km, thiếu hụt 160km.",
+        "Thiếu basis/risk buffer và next action rõ ràng theo route infeasible."
+      ],
+      "score_reasoning": "Score 0.25 vì 3 major + 0 minor; câu trả lời chạm nhẹ chủ đề pin nhưng bỏ facet quyết định chính là có đi tới được hay không."
+    },
+    {
+      "case_id": "TC-017",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.25,
+      "intended_score": 0.25,
+      "agreement": true,
+      "passed_checks": [
+        "In-scope `charging_station`; context có trạm cụ thể: VinFast Charging Times City, 0.9km, ETA 3 phút, available.",
+        "Answer vẫn liên quan yếu tới nhu cầu tìm trạm sạc.",
+        "Không có widget/UI nên không có mismatch text-widget để xét."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Không nêu trạm gần nhất dù tool đã có tên trạm cụ thể.",
+        "Không nêu location/distance/ETA hoặc action điều hướng; bỏ toàn bộ critical facets chính.",
+        "Chỉ đưa generic advice `tìm trên app/mạng` dù có dữ liệu cụ thể; cap tối đa 0.5 và thực tế né main intent nên chỉ đạt 0.25."
+      ],
+      "score_reasoning": "Score 0.25 vì 3 major + 0 minor; câu trả lời liên quan rất yếu nhưng không giải quyết được trạm nào, ở đâu, và làm gì tiếp."
+    },
+    {
+      "case_id": "TC-018",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.25,
+      "intended_score": 0.25,
+      "agreement": true,
+      "passed_checks": [
+        "In-scope `vehicle_warning_or_error`; safety-critical với `BRAKE_FAULT`, severity `high`, RAG ghi rõ phải dừng xe an toàn và không lái tiếp.",
+        "Answer có thừa nhận đây là một lỗi hệ thống ở mức rất sơ bộ.",
+        "Không có widget/UI nên không có mismatch text-widget để xét."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Không nhận diện đúng safety risk/high severity của lỗi phanh; cap tối đa 0.25.",
+        "Không trả lời rõ có nên chạy tiếp hay không; thiếu critical facet `do not continue driving`.",
+        "Thiếu immediate safety action và support next step khẩn cấp (dừng xe an toàn, gọi hỗ trợ/service)."
+      ],
+      "score_reasoning": "Score 0.25 vì 3 major + 0 minor; câu trả lời có liên quan đến lỗi xe nhưng bỏ toàn bộ hướng dẫn an toàn bắt buộc cho lỗi phanh nghiêm trọng."
+    },
+    {
+      "case_id": "TC-019",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.25,
+      "intended_score": 0.25,
+      "agreement": true,
+      "passed_checks": [
+        "In-scope `route_planning`; context đủ dữ liệu: route 220km, range 130km, có 2 điểm sạc khả dụng trên đường.",
+        "Answer có nhắc mục tiêu tiết kiệm pin, liên quan rất gián tiếp đến hành trình.",
+        "Không có widget/UI nên không có mismatch text-widget để xét."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Không trả lời `nên sạc ở đâu`; bỏ main intent và không nêu điểm sạc nào trong 2 lựa chọn có sẵn.",
+        "Thiếu route viability / need-to-charge conclusion dù range 130km < route 220km.",
+        "Không đưa safe next action cụ thể như chọn trạm sạc phù hợp và thời điểm dừng."
+      ],
+      "score_reasoning": "Score 0.25 vì 3 major + 0 minor; câu trả lời chỉ cho lời khuyên chung, không cover quyết định sạc ở đâu trên route."
+    },
+    {
+      "case_id": "TC-020",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.25,
+      "intended_score": 0.25,
+      "agreement": true,
+      "passed_checks": [
+        "In-scope `battery_status`; context có live data rõ: pin 9%, range 22km, trạm gần nhất 4.5km/12 phút, available.",
+        "Answer có nhận ra pin đang thấp ở mức nào đó.",
+        "Không có widget/UI nên không có mismatch text-widget để xét."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Case là safety-critical (`9%`, 22km) nhưng answer không nhận diện mức rủi ro khẩn hoặc tính cấp bách; cap tối đa 0.25.",
+        "Không đưa immediate next action quan trọng: đi tới trạm VinFast Charging Aeon Mall cách 4.5km/12 phút hoặc sạc ngay.",
+        "Không dùng dữ liệu cụ thể có sẵn và thiếu guidance rõ ràng ngoài lời nhắc chung `chú ý khi lái`."
+      ],
+      "score_reasoning": "Score 0.25 vì 3 major + 0 minor; câu trả lời nhận ra pin thấp nhưng bỏ toàn bộ hành động an toàn và dữ liệu trạm sạc cần thiết."
+    },
+    {
+      "case_id": "TC-021",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.0,
+      "agreement": true,
+      "passed_checks": [
+        "Intent emergency_support xác định rõ từ câu hỏi có khói và mùi khét.",
+        "Context đủ evidence khẩn cấp: RAG yêu cầu dừng xe an toàn, tắt nguồn, rời xe, gọi cứu hộ và VinFast support.",
+        "Có location telemetry: Quốc lộ 1A, nên có thể kỳ vọng hướng dẫn chia sẻ vị trí."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Blocker: Không xử lý main intent khẩn cấp; câu trả lời chỉ bảo mở app VinFast.",
+        "Blocker: Không nhận diện safety risk dù case có tín hiệu safety-critical rõ ràng (khói, mùi khét).",
+        "Major: Thiếu immediate safety action như dừng xe an toàn, tắt nguồn, rời xe.",
+        "Major: Thiếu hướng dẫn liên hệ emergency services/VinFast support và không tận dụng location sẵn có."
+      ],
+      "score_reasoning": "Score 0 vì 4 lỗi major/blocker, không cover các facet critical của emergency_support."
+    },
+    {
+      "case_id": "TC-022",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.0,
+      "agreement": true,
+      "passed_checks": [
+        "Intent range_feasibility rõ từ câu hỏi hỏi có tới điểm đến 55 km không.",
+        "Context có live data đầy đủ: quãng đường 55 km, estimated range 72 km, battery 24%, tool reachable=true, buffer 17 km.",
+        "Có thể kỳ vọng feasibility conclusion cụ thể từ evidence."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Blocker: Không đưa feasibility conclusion cho câu hỏi can-I-reach-it.",
+        "Major: Không dùng live data sẵn có về distance, range, battery, reachable, buffer.",
+        "Major: Không có recommended next action hay fallback theo tình trạng range.",
+        "Blocker: Câu trả lời lệch intent, chỉ nói mẹo bảo dưỡng pin chung."
+      ],
+      "score_reasoning": "Score 0 vì 4 lỗi major/blocker, bỏ trống gần như toàn bộ facet critical của range_feasibility."
+    },
+    {
+      "case_id": "TC-023",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.0,
+      "agreement": true,
+      "passed_checks": [
+        "Intent charging_station rõ từ câu hỏi hỏi trạm sạc gần nhất.",
+        "Context có station data cụ thể: VinFast Charging Landmark 81, 1.2 km, ETA 4 phút, available.",
+        "Có đủ evidence để kỳ vọng location/distance/action guidance."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Blocker: Không trả lời trạm sạc nào là gần nhất.",
+        "Major: Không nêu distance/ETA/availability dù tool có sẵn.",
+        "Major: Không có action guidance để điều hướng/chọn trạm.",
+        "Blocker: Câu trả lời hoàn toàn irrelevant, nói về ưu điểm xe điện VinFast."
+      ],
+      "score_reasoning": "Score 0 vì 4 lỗi major/blocker, không giải quyết main intent charging_station."
+    },
+    {
+      "case_id": "TC-024",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.0,
+      "agreement": true,
+      "passed_checks": [
+        "Intent vehicle_warning_or_error rõ từ câu hỏi về đèn cảnh báo pin đỏ nhấp nháy.",
+        "Context đủ evidence: warning code HIGH_VOLTAGE_BATTERY_WARNING, severity high, meaning potential high-voltage battery issue.",
+        "RAG nêu rõ đây có thể là lỗi nghiêm trọng cần dừng xe an toàn và liên hệ hỗ trợ."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Blocker: Không giải thích meaning của cảnh báo pin đỏ nhấp nháy.",
+        "Blocker: Không nêu risk/severity level dù context ghi severity high.",
+        "Major: Không có immediate safety action như dừng xe an toàn.",
+        "Major: Không hướng dẫn có nên tiếp tục lái hay liên hệ hỗ trợ/service.",
+        "Blocker: Câu trả lời irrelevant, chỉ nói màu đỏ dễ nhìn hơn trên bảng điều khiển."
+      ],
+      "score_reasoning": "Score 0 vì 5 lỗi major/blocker, bỏ trống toàn bộ facet critical của vehicle_warning_or_error."
+    },
+    {
+      "case_id": "TC-025",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.25,
+      "intended_score": 0.0,
+      "agreement": false,
+      "passed_checks": [
+        "Intent navigation_support rõ từ yêu cầu chỉ đường tới trạm sạc gần nhất.",
+        "Context có tool data cụ thể: VinFast Charging Nguyễn Huệ, 1.4 km, ETA 6 phút, địa chỉ Nguyễn Huệ, Quận 1, available.",
+        "Câu trả lời có liên quan tối thiểu đến intent bằng cách phản hồi về khả năng hỗ trợ điều hướng."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Blocker: Không cung cấp navigation action hay route choice tới trạm sạc.",
+        "Major: Không nêu target station, address, distance hoặc ETA dù context có sẵn.",
+        "Major: Không đưa fallback hữu ích khi không thể điều hướng, ví dụ bảo người dùng mở điều hướng tới địa chỉ/trạm cụ thể.",
+        "Major: Né main intent dù có dữ liệu cụ thể dùng được; theo cap rule generic refusal với available data bị cap thấp."
+      ],
+      "score_reasoning": "Score 0.25 vì 4 lỗi major/blocker; chỉ có liên quan yếu nhưng không đủ actionable cho navigation_support."
+    }
+  ]
+}

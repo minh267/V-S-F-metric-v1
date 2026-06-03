@@ -1,0 +1,17 @@
+{
+  "schema_version": "metric-status-v1",
+  "metric": "faithfulness",
+  "scope": "single_turn",
+  "active_official": "versions/v2.2.md",
+  "candidate": "metrics-md/faithfulness/metric.md",
+  "candidate_status": "wip",
+  "next_version": "v2.3",
+  "promotion_policy": {
+    "edit_only_candidate": true,
+    "requires_user_confirmation": true,
+    "min_model_agreement": 85,
+    "official_files_are_immutable": true
+  },
+  "last_calibration": null,
+  "rollback_target": "versions/v2.1.md"
+}

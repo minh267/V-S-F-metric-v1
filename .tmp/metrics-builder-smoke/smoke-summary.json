@@ -1,0 +1,7 @@
+{
+  "metric": "faithfulness",
+  "model": "gpt-5.4",
+  "cases": 5,
+  "report": ".tmp\\metrics-builder-smoke\\report-out\\calibration-matrix.html",
+  "summary": ".tmp\\metrics-builder-smoke\\report-out\\summary.json"
+}

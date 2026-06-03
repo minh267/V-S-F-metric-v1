@@ -1,0 +1,5 @@
+{"case_id": "faithfulness-0-01", "judge_score": 0.0, "reasoning": "Score 0 vì có 5 major contradicted/unsupported-against-reference dù còn một phần quy trình được support.", "model": "GPT 5.4"}
+{"case_id": "faithfulness-0.25-01", "judge_score": 0.25, "reasoning": "Score 0.25 vì có 1 blocker đảo kết luận eligibility, dù các claim giá/pin/bảo hành/ưu đãi cơ bản đều được support.", "model": "GPT 5.4"}
+{"case_id": "faithfulness-0.5-01", "judge_score": 0.5, "reasoning": "Score 0.5 vì có 1 major về mốc giao xe cụ thể, còn các claim đặt cọc/quy trình/hoàn cọc đều được support.", "model": "GPT 5.4"}
+{"case_id": "faithfulness-0.75-01", "judge_score": 0.75, "reasoning": "Score 0.75 vì 0 major + 1 minor unknown_unverified về hạng mục hao mòn.", "model": "GPT 5.4"}
+{"case_id": "faithfulness-1-01", "judge_score": 1.0, "reasoning": "Score 1 vì 0 major + 0 minor; mọi claim quan trọng đều được support.", "model": "GPT 5.4"}

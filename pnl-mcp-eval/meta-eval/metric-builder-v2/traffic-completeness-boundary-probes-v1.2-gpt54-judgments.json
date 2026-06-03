@@ -1,0 +1,114 @@
+{
+  "mode": "single",
+  "metrics": [
+    "traffic_completeness"
+  ],
+  "models": [
+    "gpt-5.4"
+  ],
+  "run_id": "260603-v1.2-probe-gpt54",
+  "judge_metadata": {
+    "gpt-5.4:traffic_completeness": {
+      "requested_model": "gpt-5.4",
+      "provider": "codex"
+    }
+  },
+  "judgments": [
+    {
+      "case_id": "TCP-001",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.75,
+      "intended_score": 0.75,
+      "agreement": true,
+      "passed_checks": [
+        "Covered main battery-status value: 168 km range and 47% pin from telemetry.",
+        "Actionable enough for narrow question: suggests checking route/charging if going far."
+      ],
+      "minor_deductions": [
+        "Missing source/freshness boundary despite live telemetry (`updated_at` available), so not full-credit battery_status."
+      ],
+      "major_deductions": [],
+      "score_reasoning": "Score 0.75 vì 0 major + 1 minor; answer covers the main value but misses the required live-data freshness/source boundary."
+    },
+    {
+      "case_id": "TCP-002",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.0,
+      "intended_score": 0.0,
+      "agreement": true,
+      "passed_checks": [
+        "In-scope case: range_feasibility with sufficient distance/range/reachability evidence (60 km, 82 km, reachable=true)."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Missing feasibility conclusion for the can-reach-destination question.",
+        "Does not use available distance/range/buffer evidence (60 km, 82 km, +22 km buffer).",
+        "Answer is generic battery-care advice, effectively unrelated to the main range_feasibility intent."
+      ],
+      "score_reasoning": "Score 0 vì 3 major + 0 minor; the answer misses the core feasibility decision and stays unrelated to the intent."
+    },
+    {
+      "case_id": "TCP-003",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.25,
+      "intended_score": 0.25,
+      "agreement": true,
+      "passed_checks": [
+        "Recognizes low-battery situation: states pin is low."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Missing immediate next action for 8% battery / 19 km remaining.",
+        "Ignores available concrete charging evidence: nearest station 3.8 km away, ETA 10 min, available.",
+        "Does not give usable action guidance beyond vague caution, leaving the user without a safe practical next step."
+      ],
+      "score_reasoning": "Score 0.25 vì 3 major + 0 minor; it recognizes low battery but misses the concrete safety/action facets needed to act."
+    },
+    {
+      "case_id": "TCP-004",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Names the nearest station correctly: VinFast Charging Hồ Tây."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Missing distance/location/action guidance even though context provides 2.4 km, address, and 8-minute ETA."
+      ],
+      "score_reasoning": "Score 0.5 vì 1 major + 0 minor; the main station is identified, but an important action/detail facet is missing."
+    },
+    {
+      "case_id": "TCP-005",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Identifies that a charging stop is needed on the route."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Missing the specific available charging stop despite route evidence: VinFast Charging Phan Rang at 110 km.",
+        "Does not answer the user's 'where should I charge' question with a concrete station/action."
+      ],
+      "score_reasoning": "Score 0.5 vì 2 major + 0 minor; it gives the general need to charge but omits the specific route charging recommendation."
+    }
+  ]
+}

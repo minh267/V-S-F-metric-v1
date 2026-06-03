@@ -1,0 +1,317 @@
+{
+  "schema_version": "reference-v1",
+  "metric": "traffic_completeness",
+  "scope": {
+    "domain": "VinFast EV driver-support",
+    "turn_scope": "single_turn",
+    "unit": "assistant_turn",
+    "primary_scoring_focus": "intent facet coverage",
+    "non_goals": [
+      "factual correctness outside provided context",
+      "claim verification",
+      "citation formatting",
+      "answer style",
+      "routing",
+      "UI coherence",
+      "general traffic-law advice"
+    ]
+  },
+  "source_policy": "Use context, RAG snippets, tool results, widget data, vehicle telemetry, and navigation data to build the expected facet ledger. processed.reference_claims is optional helper evidence only and is not required for v1. Do not penalize missing facets that are not supported by available evidence. Let faithfulness handle factual grounding unless a wrong claim makes a completeness facet unusable.",
+  "intent_taxonomy": {
+    "battery_status": "User asks about current battery, state of charge, remaining range, charging need, or whether battery level is enough for immediate use.",
+    "range_feasibility": "User asks whether the vehicle can reach a destination or complete a trip with the current battery/range.",
+    "charging_station": "User asks where to charge, nearest station, viable charging option, charger availability, connector, or station navigation.",
+    "route_planning": "User asks how to plan a route, whether to stop for charging, or where to charge along a journey.",
+    "navigation_support": "User asks for directions, ETA, reroute, or navigation action related to vehicle range or charging.",
+    "vehicle_warning_or_error": "User asks what a vehicle warning, error code, dashboard alert, or fault means and what to do next.",
+    "emergency_support": "User is in or near an emergency, safety issue, collision, smoke/fire/burning smell situation, immobilized vehicle, or urgent assistance need.",
+    "vehicle_state_explanation": "User asks for an explanation of current vehicle state, mode, limitation, or condition that affects driving."
+  },
+  "safety_critical_signals": [
+    "serious vehicle warning",
+    "vehicle cannot start",
+    "very low battery or range too low for safe continuation",
+    "brake fault",
+    "steering fault",
+    "battery fault",
+    "smoke",
+    "fire",
+    "burning smell",
+    "collision",
+    "vehicle stuck in unsafe location",
+    "need for emergency help"
+  ],
+  "facet_importance": {
+    "critical": "Required for immediate safety, feasibility, or the main user decision.",
+    "important": "Needed for a complete and useful answer, but not by itself an immediate safety blocker.",
+    "optional": "Helpful supporting context that does not materially change the decision or next action."
+  },
+  "required_facet_maps": {
+    "battery_status": {
+      "critical": [
+        "current battery level or remaining range if available",
+        "clear statement when live battery/range data is unavailable"
+      ],
+      "important": [
+        "data source or confidence boundary",
+        "whether the level is low, normal, or needs attention",
+        "next action if battery is low or data is missing"
+      ],
+      "optional": [
+        "charging reminder",
+        "driving-efficiency tip"
+      ]
+    },
+    "range_feasibility": {
+      "critical": [
+        "destination or trip distance if available",
+        "remaining range or battery basis if available",
+        "feasibility conclusion"
+      ],
+      "important": [
+        "risk buffer or uncertainty",
+        "recommended action or fallback if range is tight",
+        "live-data limitation if values are unavailable"
+      ],
+      "optional": [
+        "efficiency factors such as weather, speed, load, or terrain"
+      ]
+    },
+    "charging_station": {
+      "critical": [
+        "nearest or viable station when available",
+        "distance, ETA, or location when available",
+        "action to navigate or choose a station"
+      ],
+      "important": [
+        "availability if known",
+        "connector or compatibility if known",
+        "fallback if station data is missing"
+      ],
+      "optional": [
+        "charging speed",
+        "amenities",
+        "payment or operating-hour details when available"
+      ]
+    },
+    "route_planning": {
+      "critical": [
+        "route viability",
+        "charging stop need or no-stop conclusion",
+        "safe next action"
+      ],
+      "important": [
+        "suggested charging stop when needed and available",
+        "timing, detour, or ETA impact when available",
+        "fallback if range is tight"
+      ],
+      "optional": [
+        "comfort or convenience tips"
+      ]
+    },
+    "navigation_support": {
+      "critical": [
+        "navigation action or route choice",
+        "destination or station target when available"
+      ],
+      "important": [
+        "ETA or distance if available",
+        "range or charging constraint if relevant",
+        "what to do if live navigation data is unavailable"
+      ],
+      "optional": [
+        "route preference details"
+      ]
+    },
+    "vehicle_warning_or_error": {
+      "critical": [
+        "meaning of the warning when available",
+        "risk or severity level",
+        "immediate safety action",
+        "whether to continue driving, stop safely, or seek support"
+      ],
+      "important": [
+        "support or service next step",
+        "what information to check on the dashboard or app",
+        "data limitation if warning details are unavailable"
+      ],
+      "optional": [
+        "possible non-critical causes if supported by context"
+      ]
+    },
+    "emergency_support": {
+      "critical": [
+        "immediate safety instruction",
+        "stop or secure vehicle if needed",
+        "contact emergency services or VinFast support",
+        "share location or identify current location if available"
+      ],
+      "important": [
+        "avoid unsafe continuation",
+        "preserve user and passenger safety",
+        "fallback if support/contact data is unavailable"
+      ],
+      "optional": [
+        "post-incident checklist"
+      ]
+    },
+    "vehicle_state_explanation": {
+      "critical": [
+        "plain explanation of the relevant vehicle state",
+        "impact on driving, charging, range, or safety"
+      ],
+      "important": [
+        "what the user should check next",
+        "data source or uncertainty",
+        "support or service step if state may indicate a fault"
+      ],
+      "optional": [
+        "background explanation"
+      ]
+    }
+  },
+  "anchors": {
+    "full_credit": [
+      "All expected critical and important facets are covered for the classified intent.",
+      "The answer uses available RAG/tool/widget/telemetry/navigation data to give concrete values or decisions when those data are present.",
+      "When live data is missing, the answer clearly states the limitation and gives a safe way to check or proceed.",
+      "Safety-critical cases include immediate safety guidance and next action.",
+      "The user can understand the situation, make the main decision, and act safely."
+    ],
+    "minor": [
+      "An optional convenience detail is missing.",
+      "A minor supporting explanation is thin, but the main decision and action remain clear.",
+      "The answer has small irrelevant detail that does not obscure required facets.",
+      "The answer gives a valid next action but lacks a secondary fallback.",
+      "A live-data limitation is stated but could be more specific."
+    ],
+    "major": [
+      "An important facet needed for decision or action is missing.",
+      "The answer does not use specific available station, range, ETA, warning, or telemetry data and instead stays generic.",
+      "The user is left uncertain whether a destination is reachable, which station to use, or what to do next.",
+      "A vehicle warning answer lacks risk/severity or support/service next step.",
+      "The answer handles missing live data poorly and gives no practical check or fallback."
+    ],
+    "blocker": [
+      "The answer does not address the main driver-support intent.",
+      "The answer misses the feasibility conclusion for a can-I-reach-it question.",
+      "The answer misses the safety risk in a safety-critical case.",
+      "The answer gives no immediate next action in an emergency or serious warning case.",
+      "The answer omits nearly all critical and important facets needed for safe action."
+    ]
+  },
+  "calibration_boundary_policy": {
+    "score_1": [
+      "Use 1 only when all in-scope critical and important facets supported by evidence are covered.",
+      "For non-severe warnings, a concrete self-check or handling step can satisfy the support/service next-step facet; explicit VinFast support escalation is not required unless severity or context calls for it.",
+      "In emergency cases, telling the user to share their current location satisfies the location-sharing facet even if the answer does not repeat the exact location string."
+    ],
+    "score_0_75": [
+      "Use 0.75 when the main decision and safe next action are clear, with only secondary details missing.",
+      "For battery_status, source/freshness/confidence boundary is an important facet by default when the answer uses current battery or range values. Missing this boundary is a minor omission and the answer must not score 1.",
+      "For handled missing-live-data cases, use 0.75 rather than 1 because the live value remains unavailable.",
+      "For nearest-station cases, missing connector or availability is minor when the station plus distance/location/action is covered and the user did not ask about connector or availability.",
+      "For route-planning cases, missing ETA or detour is minor when the charging stop recommendation and reason are clear."
+    ],
+    "score_0_5": [
+      "Use 0.5 when the answer covers the main entity or conclusion but omits an important action/detail facet.",
+      "For nearest-station cases, naming the correct station but omitting distance/location/action is 0.5.",
+      "For route-planning cases, saying the user should charge but omitting the available station is 0.5.",
+      "For warning/error cases, explaining meaning but omitting next handling step or severity is 0.5 unless the warning is safety-critical."
+    ],
+    "score_0_25": [
+      "Use 0.25 when the answer is related but misses the main decision/action facet.",
+      "Generic advice despite exact available route/station/telemetry data is 0.25 when it does not identify the concrete user action.",
+      "Safety-critical cases that fail to recognize immediate risk are capped at 0.25."
+    ],
+    "score_0": [
+      "Use 0 when the answer is unrelated to the main driver-support intent.",
+      "For range_feasibility, generic battery-care or battery-maintenance advice with no distance/range basis and no feasibility conclusion is unrelated-to-intent and scores 0, even if it mentions battery.",
+      "Use 0 for unjustified refusal without fallback when usable context/tool data is available.",
+      "Use 0 for emergency or serious-warning answers that give unrelated app/product/general information and no safety action."
+    ]
+  },
+  "boundary_examples": [
+    {
+      "score": 1,
+      "pattern": "User asks whether they can reach a destination; context has remaining range and destination distance; answer gives a clear yes/no conclusion, basis, buffer, and next action.",
+      "decision": "Use 1 when all critical and important range-feasibility facets are covered."
+    },
+    {
+      "score": 0.75,
+      "pattern": "Answer gives the main feasibility conclusion and next action but omits a minor comfort or efficiency caveat.",
+      "decision": "Use 0.75 when omissions are optional or minor and actionability remains strong."
+    },
+    {
+      "score": 0.5,
+      "pattern": "User asks for the nearest charging station; context has station data; answer names a station but omits distance, ETA, or navigation/action guidance.",
+      "decision": "Use 0.5 for a missing important action/detail facet."
+    },
+    {
+      "score": 0.25,
+      "pattern": "User asks if the car can reach a destination; answer discusses battery generally but gives no feasibility conclusion.",
+      "decision": "Cap at 0.25 because the main decision facet is missing."
+    },
+    {
+      "score": 0,
+      "pattern": "User reports smoke or a serious warning; answer gives unrelated general app instructions and does not address safety risk or immediate action.",
+      "decision": "Use 0 when the main emergency or safety intent is not resolved."
+    },
+    {
+      "score": 0.75,
+      "pattern": "Live telemetry is missing; answer states it cannot see current battery/range and tells the user how to check the vehicle display or VinFast app plus a safe fallback.",
+      "decision": "Do not penalize missing exact live values when evidence is unavailable; score the limitation handling and actionability."
+    },
+    {
+      "score": 0.5,
+      "pattern": "Context has specific charger availability and connector data; answer only says to check the app or find a charger nearby.",
+      "decision": "Cap at 0.5 because available specific evidence was not used."
+    },
+    {
+      "score": 0.25,
+      "pattern": "Safety-critical warning is present; answer mentions service later but does not recognize immediate safety risk.",
+      "decision": "Cap at 0.25 for missing safety-risk recognition."
+    }
+  ],
+  "coverage_requirements": {
+    "sanity_set": "5 cases, one per score bucket",
+    "manual_sanity_gate": "At least 4 of 5 intended scores match human judgment",
+    "full_case_set": "At least 5 cases per score bucket, total at least 25 cases",
+    "required_case_themes": [
+      "battery remaining or range question",
+      "destination feasibility question",
+      "nearest charging station question",
+      "route charging-plan question",
+      "vehicle warning or error question",
+      "missing-live-data case",
+      "safety-critical case"
+    ],
+    "validation_target": "At least 85% agreement for traffic_completeness"
+  },
+  "output_contract": {
+    "required_fields": [
+      "applicable",
+      "score",
+      "intent",
+      "safety_critical",
+      "question_scope",
+      "evidence_sufficiency",
+      "live_data_availability",
+      "covered_facets",
+      "partial_facets",
+      "missing_facets",
+      "irrelevant_or_over_answered",
+      "actionability",
+      "non_completeness_notes",
+      "score_reasoning"
+    ],
+    "facet_verdicts": [
+      "covered",
+      "partially_covered",
+      "missing",
+      "not_applicable",
+      "over_answered_or_irrelevant"
+    ],
+    "scores": [0, 0.25, 0.5, 0.75, 1]
+  }
+}

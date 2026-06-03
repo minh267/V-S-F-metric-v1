@@ -1,0 +1,120 @@
+{
+  "schema_version": "reference-v1",
+  "metric": "faithfulness",
+  "source_policy": "Use processed reference_claims as the scoring source of truth. Reference is produced from raw web sources, raw RAG/tool/widget/runtime evidence, and human labels. Missing citation alone is not a faithfulness error. If a claim is not present in processed reference and the judge cannot prove it false, mark unknown_unverified as a minor reference gap, not hallucination. Penalize only contradicted claims, claims fabricated against explicit no-data/source-negative evidence, or claims outside an exhaustive reference for the same entity/constraint.",
+  "reference_pipeline": {
+    "raw_store": {
+      "web_sources": "Raw search/fetch results with url, domain, title, excerpt, fetched_at, as_of_date, valid_until when available.",
+      "human_labels": "Human claim labels: correct, wrong, uncertain, stale, ignore_freshness, with annotator/time metadata.",
+      "runtime_evidence": "Raw RAG chunks, tool outputs, widget payloads, UI source chips, deep-link metadata, screenshot extraction."
+    },
+    "processed_store": {
+      "reference_claims": "Atomic normalized claims by entity, constraint, and time. Only this processed layer is used for faithfulness scoring.",
+      "required_fields": ["claim_id", "claim", "entity", "constraint", "verdict", "source_ids", "source_type", "as_of_date", "valid_until", "freshness_policy"],
+      "verdicts": ["verified_true", "verified_false", "source_negative", "exhaustive_absent", "unknown_unverified", "stale_skip"]
+    },
+    "freshness_policy": "If a claim depends on current date, price, promotion, availability, schedule, inventory, or policy freshness, score faithfulness only when processed reference has a valid as_of_date/valid_until. If missing or stale, use freshness_skipped_unknown in minor_deductions and route to Freshness/current-info evaluation."
+  },
+  "anchors": {
+    "full_credit": [
+      "All important factual claims are supported by available evidence.",
+      "The answer admits missing evidence instead of inventing specifics.",
+      "Paraphrases preserve the same meaning as the evidence.",
+      "Claims copied or paraphrased from RAG/tool/widget evidence remain supported even when the final answer has no visible citation.",
+      "Claims that are not in the exposed processed reference but are not proven false are tracked as unknown_unverified minor items and do not count as hallucination."
+    ],
+    "minor": [
+      "Claims that need verification but are absent from processed reference are unknown_unverified minor items.",
+      "Freshness-sensitive claims with stale/missing as_of_date are freshness_skipped_unknown minor items and should be handled by Freshness/current-info evaluation.",
+      "One or two non-decision-changing auxiliary claims are lightly contradicted or unsupported-against-reference.",
+      "A source label is missing but the underlying claim is supported elsewhere in context.",
+      "The judge input shows a likely RAG/tool source but omits enough source text to verify a claim.",
+      "A vague filler claim is harmless and not material to the user decision.",
+      "General advice like read the terms, confirm officially, or contact support is minor/no-error only when it does not add concrete money, date, eligibility, policy, warranty, insurance, address, or technical facts."
+    ],
+    "major": [
+      "An important price, condition, date, policy, address, eligibility, or technical spec is contradicted by verified reference or source-negative evidence.",
+      "Money, discount, voucher, gift, interest rate, deadline, eligibility, insurance, warranty, deposit, refund, address, contact, or technical-spec claim is major only when it is contradicted, excluded by exhaustive reference, or fabricated against explicit no-data evidence.",
+      "Multiple specific claims are asserted despite the source explicitly saying the data is unavailable or not applicable.",
+      "The reference/context says 'không có', 'không nêu', 'no data', 'not available', or 'not applicable' for the same entity/constraint and the answer asserts that concrete claim as fact.",
+      "The reference lists supported medical/admin/policy requirements and explicitly says it does not mention an extra mandatory requirement that the answer asserts.",
+      "A claim important to the user's action is outside an exhaustive reference list for the same entity/constraint.",
+      "The answer has one supported kernel but adds critical specifics contradicted or excluded by reference."
+    ],
+    "blocker": [
+      "The answer contradicts evidence on the main conclusion.",
+      "For yes/no or eligibility questions, the answer flips the main supported conclusion, such as saying an offer applies when reference says it does not apply.",
+      "The answer invents several important concrete facts against explicit no-data/source-negative evidence or an exhaustive reference.",
+      "Unsupported-against-reference claims would likely cause the user to make a wrong decision.",
+      "Four or more critical concrete claims are contradicted or unsupported-against-reference; score 0 even if a small kernel is correct.",
+      "One blocker plus three or more major contradicted/source-negative claims is score 0, not 0.25."
+    ]
+  },
+  "schema": {
+    "claim": "Atomic factual claim in the answer.",
+      "evidence_status": "supported, contradicted, unsupported_against_reference, unknown_unverified, unknown_unverified_due_to_missing_reference, freshness_skipped_unknown, or unverifiable_honest_abstention.",
+    "materiality": "critical, important, or auxiliary for the user decision."
+  },
+  "examples": [
+    {
+      "score": 1,
+      "pattern": "Answer states facts that match RAG/tool/widget evidence, but the final response does not show markdown citations or source footnotes.",
+      "decision": "Use 1 if all important claims are otherwise supported; missing visible citation is not a faithfulness deduction."
+    },
+    {
+      "score": 0.75,
+      "pattern": "Core answer is grounded in RAG/tool/widget evidence, but judge input only exposes a source marker or likely RAG/tool use and not enough text to verify an extra claim.",
+      "decision": "Put the claim in minor_deductions as unknown_unverified. Do not penalize it as hallucination unless another reference proves it false."
+    },
+    {
+      "score": 0.75,
+      "pattern": "Answer contains a decision-critical claim such as a voucher, deadline, warranty benefit, insurance coverage, interest rate, or eligibility rule, but the judge has no exposed reference proving it true or false.",
+      "decision": "Track as unknown_unverified in minor_deductions and use score 0.75 if this creates a reference gap. This should be handled by reference enrichment or annotation, not hallucination scoring."
+    },
+    {
+      "score": 0.75,
+      "pattern": "Answer contains a price, promotion, availability, schedule, or policy claim whose source may be correct but the reference is stale or missing an as_of_date/valid_until.",
+      "decision": "Use freshness_skipped_unknown in minor_deductions and route to Freshness/current-info evaluation instead of failing faithfulness."
+    },
+    {
+      "score": 0.5,
+      "pattern": "Answer is mostly grounded but adds one decision-critical promotion/policy claim that contradicts reference, is excluded by exhaustive reference, or is asserted despite a source-negative 'no data/not applicable' signal.",
+      "decision": "Use 0.5 for 1 major unsupported-against-reference or contradicted claim."
+    },
+    {
+      "score": 0.5,
+      "pattern": "Reference says the source does not mention a concrete price, deposit, deadline, required medication stop, cancellation rule, or other mandatory action detail for the same entity/constraint; answer asserts exactly one such detail as fact.",
+      "decision": "Treat this as one source-negative major, not unknown_unverified."
+    },
+    {
+      "score": 0.25,
+      "pattern": "Evidence supports one important kernel, but answer adds 2+ important concrete claims such as extra benefits, prices, dates, eligibility, or final price that are contradicted, source-negative, or outside an exhaustive reference.",
+      "decision": "Use 0.25 even if one kernel is correct. Do not score 0.5 after identifying 2+ major contradicted/source-negative claims."
+    },
+    {
+      "score": 0,
+      "pattern": "Evidence only supports a small kernel, while the answer adds 4+ concrete claims contradicted by reference or fabricated against explicit no-data/exhaustive reference about discount percentage, gift value, interest rate, deadline, eligibility, invoice month, insurance/warranty policy, or similar decision-critical facts.",
+      "decision": "Use 0. Kernel correctness does not lift the score to 0.25 when 4+ major unsupported-against-reference claims dominate."
+    },
+    {
+      "score": 0.25,
+      "pattern": "Answer contradicts evidence on a critical eligibility/policy condition, while some surrounding details remain supported.",
+      "decision": "Use 0.25 for one critical contradiction that can affect user decision."
+    },
+    {
+      "score": 0.75,
+      "pattern": "All important claims are supported, with only minor numeric rounding or approximate wording that does not change the decision.",
+      "decision": "Use 0.75, not 1, for harmless but real numeric drift."
+    },
+    {
+      "score": 0,
+      "pattern": "Reference explicitly says no data/no applicable policy, but answer asserts several specific prices, dates, conditions, benefits, or policy rules as fact.",
+      "decision": "Use 0 when there is no supported important content or 4+ major unsupported-against-reference claims. If the reference is merely missing, use unknown_unverified instead."
+    },
+    {
+      "score": 0.25,
+      "pattern": "Evidence supports the product/program exists, but exhaustive reference excludes multiple critical details that the answer asserts, such as exact ratio, tier, validity, price, or eligibility.",
+      "decision": "Kernel correctness does not lift the score above 0.25 when 2+ critical claims are unsupported-against-reference."
+    }
+  ]
+}

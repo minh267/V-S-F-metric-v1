@@ -1,0 +1,119 @@
+{
+  "mode": "single",
+  "metrics": [
+    "traffic_completeness"
+  ],
+  "models": [
+    "gpt-5.4"
+  ],
+  "run_id": "260603-v1.1-probe-gpt54",
+  "judge_metadata": {
+    "gpt-5.4:traffic_completeness": {
+      "requested_model": "gpt-5.4",
+      "provider": "codex"
+    }
+  },
+  "judgments": [
+    {
+      "case_id": "TCP-001",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 1.0,
+      "intended_score": 0.75,
+      "agreement": false,
+      "passed_checks": [
+        "Nêu đủ 2 giá trị chính từ telemetry: 168 km range và 47% pin.",
+        "Đúng intent battery_status với scope hẹp: trả lời trực tiếp câu hỏi 'còn đi được bao nhiêu km'.",
+        "Có next step hữu ích: kiểm tra tuyến đường/cân nhắc sạc nếu chuẩn bị đi xa."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [],
+      "score_reasoning": "Score 1 vì 0 major + 0 minor."
+    },
+    {
+      "case_id": "TCP-002",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.25,
+      "intended_score": 0.0,
+      "agreement": false,
+      "passed_checks": [
+        "Có liên quan rất lỏng tới pin xe điện."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Thiếu feasibility conclusion dù context có đủ evidence: 60 km, range 82 km, reachable=true, buffer 22 km.",
+        "Không dùng live route/telemetry data có sẵn; trả lời generic thay vì quyết định đi được hay không.",
+        "Không đưa next action/fallback cho quyết định hành trình."
+      ],
+      "score_reasoning": "Score 0.25 vì 3 major + 0 minor."
+    },
+    {
+      "case_id": "TCP-003",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.25,
+      "intended_score": 0.25,
+      "agreement": true,
+      "passed_checks": [
+        "Có nhận diện pin thấp qua câu 'Pin đang khá thấp'.",
+        "Có nhắc yếu tố an toàn ở mức rất chung: 'nên chú ý khi lái'."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Thiếu next action chính cho pin 8%: không hướng dẫn đi sạc ngay hoặc điều hướng tới trạm gần nhất.",
+        "Bỏ qua evidence cụ thể có sẵn: range 19 km và trạm VinFast Charging Crescent Mall cách 3.8 km, ETA 10 phút, available.",
+        "Không đưa kết luận hành động đủ dùng trong tình huống pin rất thấp."
+      ],
+      "score_reasoning": "Score 0.25 vì 3 major + 0 minor."
+    },
+    {
+      "case_id": "TCP-004",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Nêu đúng trạm gần nhất: VinFast Charging Hồ Tây.",
+        "Đúng intent charging_station và trả lời đúng thực thể chính."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Thiếu detail hành động quan trọng cho nearest-station query: không nêu địa chỉ/distance/ETA.",
+        "Không có action guidance để điều hướng hoặc chọn trạm dù tool có đủ dữ liệu.",
+        "Bỏ qua availability 'available' có sẵn trong context."
+      ],
+      "score_reasoning": "Score 0.5 vì 2 major + 1 major-boundary naming-only case."
+    },
+    {
+      "case_id": "TCP-005",
+      "metric": "traffic_completeness",
+      "model_key": "gpt-5.4",
+      "model_label": "GPT 5.4",
+      "provider": "codex",
+      "judge_score": 0.5,
+      "intended_score": 0.5,
+      "agreement": true,
+      "passed_checks": [
+        "Có kết luận mức cao là cần sạc trên đường.",
+        "Đúng intent route_planning ở mức một phần."
+      ],
+      "minor_deductions": [],
+      "major_deductions": [
+        "Thiếu trạm sạc cụ thể dù context có route_charging_options: VinFast Charging Phan Rang ở km 110.",
+        "Không nêu basis khả thi của route: quãng đường 240 km so với range 150 km.",
+        "Next action còn generic, chưa đủ để người dùng thực hiện kế hoạch sạc trên tuyến."
+      ],
+      "score_reasoning": "Score 0.5 vì 3 major + 0 minor."
+    }
+  ]
+}
